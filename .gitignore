@@ -3,7 +3,9 @@ dist
 .env
 *.log
 .autoroute-sessions
-data
+data/*
+!data/jewish/
 e2e-profile2
 *.pdf
 tsconfig.tsbuildinfo
+.vercel

@@ -6,6 +6,7 @@
   "scripts": {
     "dev": "concurrently -k -n server,web -c green,cyan \"tsx --use-system-ca server/index.ts\" \"vite\"",
     "build": "vite build",
+    "build:vercel": "vite build && node scripts/build-vercel.mjs",
     "start": "tsx --use-system-ca server/index.ts",
     "typecheck": "tsc --noEmit",
     "jewish:world": "node --use-system-ca scripts/jewish-world.mjs"
@@ -32,6 +33,7 @@
     "@types/react-dom": "^19.3.0",
     "@vitejs/plugin-react": "^6.3.1",
     "concurrently": "^10.1.0",
+    "esbuild": "^0.28.2",
     "tailwindcss": "^4.3.5",
     "tsx": "^4.23.16",
     "typescript": "^7.0.2",

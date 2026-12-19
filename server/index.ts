@@ -3,7 +3,6 @@ import { randomUUID } from 'node:crypto';
 import { existsSync, mkdirSync, readFileSync, readdirSync, unlinkSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { EXAMPLE_STYLES } from '../shared/examples';
-import { parseFareRequest, scoutFares } from './fares';
 import { applyCommand, normalizeTrip } from '../shared/reducer';
 import type { ChatRequest, ServerEvent, Trip } from '../shared/types';
 import { fallbackReplies } from './replies';
@@ -25,7 +24,15 @@ const { roadBetween, warmRoads } = await import('./roads');
 const { restSpans, warmRest } = await import('./shabbat');
 const { jewishSites } = await import('./jewish');
 const { explainGeminiError, hasGeminiCredentials, runGeminiChat } = await import('./gemini');
-const { explainSubscriptionError, hasSubscriptionLogin, runSubscriptionChat } = await import('./subscription');
+// On Vercel there is no local Claude login, and the Agent SDK is far too large for a function: the subscription provider is left out there.
+const ON_VERCEL = Boolean(process.env.VERCEL);
+const { explainSubscriptionError, hasSubscriptionLogin, runSubscriptionChat } = ON_VERCEL
+  ? {
+      explainSubscriptionError: () => 'ההתחברות עם מנוי Claude זמינה רק כשמריצים את EasyTrip על המחשב שלכם.',
+      hasSubscriptionLogin: () => false,
+      runSubscriptionChat: async (_req: ChatRequest, emit: (e: ServerEvent) => void) => emit({ type: 'error', message: 'ההתחברות עם מנוי Claude זמינה רק כשמריצים את EasyTrip על המחשב שלכם.' }),
+    }
+  : await import('./subscription');
 
 const providers = {
   claude: { run: runChat, explain: explainError, ready: hasCredentials },
@@ -99,6 +106,7 @@ app.get('/api/my-trips/:id', (req, res) => {
 });
 // Saves a trip: a new one, or over the one with this id. The name is the user's; the trip is stored as the app holds it.
 app.put('/api/my-trips', (req, res) => {
+  if (ON_VERCEL) return void res.status(501).json({ error: 'Saving is not available on this deployment' });
   const { id: given, title, trip } = (req.body ?? {}) as { id?: string; title?: string; trip?: Trip };
   if (!trip || typeof trip !== 'object' || !trip.places || !Array.isArray(trip.days)) return void res.status(400).json({ error: 'Bad request' });
   const clean = normalizeTrip(trip);
@@ -130,6 +138,8 @@ app.post('/api/pdf', async (req, res) => {
 });
 
 app.post('/api/fare-scout', async (req, res) => {
+  if (ON_VERCEL) return void res.status(401).json({ error: 'no-login' });
+  const { parseFareRequest, scoutFares } = await import('./fares');
   const parsed = parseFareRequest(req.body);
   if (!parsed) return void res.status(400).json({ error: 'bad-request' });
   const abort = new AbortController();
@@ -306,6 +316,7 @@ app.get('/api/area/outline', async (req, res) => {
 
 // Photos of places the user closed: kept beside the server instead of inside one browser.
 app.post('/api/photos', async (req, res) => {
+  if (ON_VERCEL) return void res.status(501).json({ error: 'Photos are not kept on this deployment' });
   const url = await savePhoto(req.body?.dataUrl).catch(() => null);
   if (url) res.json({ url });
   else res.status(400).json({ error: 'Not a JPEG photo, or too large' });
@@ -498,7 +509,12 @@ if (existsSync(dist)) {
   app.get(/^(?!\/api).*/, (_req, res) => res.sendFile(path.join(dist, 'index.html')));
 }
 
-const port = Number(process.env.PORT) || 8787;
-app.listen(port, () => {
-  console.log(`EasyTrip server on http://localhost:${port}  (${Object.entries(providers).map(([id, p]) => `${id}: ${p.ready() ? 'ready' : 'not set'}`).join(', ')})`);
-});
+// On Vercel the app is not started here: scripts/build-vercel.mjs wraps it as a function.
+if (!ON_VERCEL) {
+  const port = Number(process.env.PORT) || 8787;
+  app.listen(port, () => {
+    console.log(`EasyTrip server on http://localhost:${port}  (${Object.entries(providers).map(([id, p]) => `${id}: ${p.ready() ? 'ready' : 'not set'}`).join(', ')})`);
+  });
+}
+
+export default app;
