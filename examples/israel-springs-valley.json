@@ -1,0 +1,459 @@
+{
+ "title": "יומיים של מעיינות בעמק",
+ "description": "יומיים רגועים בחורף, זוג ברכב מתל אביב: קלאב קאר בין המעיינות, הסחנה, בית שאן, רייזר בגלבוע ושקיעה. לכל יום שתי חלופות. נבנה ב-17.12.2026; שעות, מחירים וכשרות צריך לוודא.",
+ "builtAt": "2026-12-17",
+ "countries": [
+  "ישראל"
+ ],
+ "styles": [
+  "couple",
+  "nature",
+  "culture",
+  "adventure",
+  "relaxed",
+  "car"
+ ],
+ "trip": {
+  "destination": "עמק המעיינות",
+  "title": "יומיים של מעיינות בעמק",
+  "daysCount": 2,
+  "preferences": {
+   "party": "couple",
+   "pace": "relaxed",
+   "transport": "car",
+   "carDays": null,
+   "interests": [
+    "nature",
+    "food"
+   ],
+   "diet": "kosher",
+   "budget": null
+  },
+  "days": [
+   {
+    "number": 1,
+    "title": "מעיינות וקלאב קאר",
+    "stops": [
+     "p_em_springs",
+     "p_em_artichoke",
+     "p_em_sachne",
+     "p_em_basilia"
+    ],
+    "base": {
+     "name": "עין חרוד",
+     "searchArea": "Ein Harod, Israel",
+     "lat": 32.5625,
+     "lng": 35.3948
+    },
+    "nightSeparate": false,
+    "nightSkipped": false,
+    "startTime": "09:30"
+   },
+   {
+    "number": 2,
+    "title": "עיר רומית, רייזר ותצפית",
+    "stops": [
+     "p_em_beitshean",
+     "p_em_helena",
+     "p_em_rzr",
+     "p_em_katef",
+     "p_em_merino"
+    ],
+    "base": {
+     "name": "עין חרוד",
+     "searchArea": "Ein Harod, Israel",
+     "lat": 32.5625,
+     "lng": 35.3948
+    },
+    "nightSeparate": false,
+    "nightSkipped": false,
+    "startTime": "09:15"
+   }
+  ],
+  "places": {
+   "p_em_springs": {
+    "id": "p_em_springs",
+    "name": "פארק המעיינות ברכב קלאב קאר",
+    "area": "עמק המעיינות",
+    "description": "נוהגים לבד ברכב קטן בין המעיינות, ועוצרים בעין שוקק ובנחל הקיבוצים.",
+    "durationMinutes": 120,
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/20/Ein_Shokek_spring%2C_Israel_%2829627108655%29.jpg/960px-Ein_Shokek_spring%2C_Israel_%2829627108655%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "sourceUrl": "https://www.parks.org.il/reserve-park/%D7%A4%D7%90%D7%A8%D7%A7-%D7%94%D7%9E%D7%A2%D7%99%D7%99%D7%A0%D7%95%D7%AA/",
+    "status": "in_trip",
+    "lookup": "Ein Shokek",
+    "category": "nature",
+    "anchor": true,
+    "priority": "must",
+    "lat": 32.4975,
+    "lng": 35.4505,
+    "entry": {
+     "last": "13:45",
+     "closes": "15:45",
+     "season": "winter",
+     "source": "https://nirtours.co.il/pricing/",
+     "confirmed": true
+    },
+    "note": "180 ₪ לרכב של 4, לשעתיים. אין הזמנה מראש, אז כדאי לבוא קודם לכאן. צריך רישיון נהיגה. אפשר גם אופניים, 60 ₪"
+   },
+   "p_em_artichoke": {
+    "id": "p_em_artichoke",
+    "name": "ארוחת צהריים: ארטישוק",
+    "area": "עמק המעיינות",
+    "description": "מסעדה חלבית של אוכל טרי מהשדה, בצומת העלייה לגלבוע.",
+    "durationMinutes": 60,
+    "imageUrl": null,
+    "sourceUrl": "https://ontopo.com/he/il/page/82958140",
+    "status": "in_trip",
+    "lookup": "ארטישוק",
+    "category": "food",
+    "lat": 32.51135,
+    "lng": 35.44209,
+    "note": "חלבי, מפורסם ככשר. לבקש לראות תעודה ולוודא שעות: 054-9797005"
+   },
+   "p_em_sachne": {
+    "id": "p_em_sachne",
+    "name": "גן השלושה (הסחנה)",
+    "area": "עמק המעיינות",
+    "description": "בריכות מעיין טבעיות, חמימות כל השנה (כ-28 מעלות).",
+    "durationMinutes": 90,
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/13/Gan_HaShlosha_23.JPG/960px-Gan_HaShlosha_23.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "sourceUrl": "https://www.parks.org.il/reserve-park/%D7%92%D7%9F-%D7%9C%D7%90%D7%95%D7%9E%D7%99-%D7%92%D7%9F-%D7%94%D7%A9%D7%9C%D7%95%D7%A9%D7%94-%D7%94%D7%A1%D7%97%D7%A0%D7%94/",
+    "status": "in_trip",
+    "lookup": "Gan HaShlosha",
+    "category": "nature",
+    "priority": "must",
+    "lat": 32.50614,
+    "lng": 35.44681,
+    "entry": {
+     "last": "15:00",
+     "closes": "16:00",
+     "season": "winter",
+     "source": "https://www.parks.org.il/reserve-park/%D7%92%D7%9F-%D7%9C%D7%90%D7%95%D7%9E%D7%99-%D7%92%D7%9F-%D7%94%D7%A9%D7%9C%D7%95%D7%A9%D7%94-%D7%94%D7%A1%D7%97%D7%A0%D7%94/",
+     "confirmed": true
+    },
+    "note": "46 ₪, בלי הזמנה מראש. להביא בגד ים ומגבת. אורחי האירוח הכפרי בעין חרוד: לשאול בקבלה על כניסה חד-פעמית"
+   },
+   "p_em_basilia": {
+    "id": "p_em_basilia",
+    "name": "ארוחת ערב: בזיליה",
+    "area": "בית שאן",
+    "description": "מסעדת שף חלבית איטלקית בעיר העתיקה של בית שאן.",
+    "durationMinutes": 90,
+    "imageUrl": null,
+    "sourceUrl": "https://ontopo.com/he/il/page/90203954",
+    "status": "in_trip",
+    "lookup": "Basilia Beit Shean",
+    "category": "food",
+    "evening": true,
+    "lat": 32.49814,
+    "lng": 35.50273,
+    "note": "חלבי, למהדרין בד״ץ בית יוסף לפי אתר ההזמנות. באמצע השבוע פתוח מ-16:00. להזמין מקום: 052-2962560"
+   },
+   "p_em_guru": {
+    "id": "p_em_guru",
+    "name": "גן גורו",
+    "area": "עמק המעיינות",
+    "description": "גן חיות אוסטרלי: נכנסים לחצר ומאכילים קנגורו.",
+    "durationMinutes": 75,
+    "imageUrl": null,
+    "sourceUrl": "https://gangaroo.co.il/en/schedule/",
+    "status": "suggested",
+    "lookup": "Gan Guru",
+    "category": "nature",
+    "backupDay": 1,
+    "lat": 32.50747,
+    "lng": 35.44696,
+    "entry": {
+     "last": "14:00",
+     "closes": "15:00",
+     "season": null,
+     "source": "https://gangaroo.co.il/en/schedule/",
+     "confirmed": true
+    },
+    "note": "במקום הסחנה, אם לא בא לכם להיכנס למים. ממש ליד. 59 ₪ באתר, 69 ₪ בקופה"
+   },
+   "p_em_mosaic": {
+    "id": "p_em_mosaic",
+    "name": "פסיפס בית הכנסת העתיק בבית אלפא",
+    "area": "עמק המעיינות",
+    "description": "רצפת פסיפס שלמה מהמאה השישית, עם גלגל המזלות ועקדת יצחק.",
+    "durationMinutes": 45,
+    "imageUrl": null,
+    "sourceUrl": "https://www.parks.org.il/reserve-park/%D7%92%D7%9F-%D7%9C%D7%90%D7%95%D7%9E%D7%99-%D7%91%D7%99%D7%AA-%D7%90%D7%9C%D7%A4%D7%90/",
+    "status": "suggested",
+    "lookup": "Beit Alfa Synagogue",
+    "category": "culture",
+    "backupDay": 1,
+    "lat": 32.51859,
+    "lng": 35.42735,
+    "entry": {
+     "last": "15:00",
+     "closes": "16:00",
+     "season": "winter",
+     "source": "https://www.parks.org.il/reserve-park/%D7%92%D7%9F-%D7%9C%D7%90%D7%95%D7%9E%D7%99-%D7%91%D7%99%D7%AA-%D7%90%D7%9C%D7%A4%D7%90/",
+     "confirmed": true
+    },
+    "note": "במקום פארק המעיינות ביום גשום: האתר מקורה. 24 ₪, בתוך קיבוץ חפציבה"
+   },
+   "p_em_beitshean": {
+    "id": "p_em_beitshean",
+    "name": "גן לאומי בית שאן",
+    "area": "בית שאן",
+    "description": "עיר רומית שלמה: תיאטרון, רחוב עמודים, בתי מרחץ, ותצפית מהתל.",
+    "durationMinutes": 135,
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b3/Beit_shean_roman_ruins.jpg/960px-Beit_shean_roman_ruins.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "sourceUrl": "https://www.parks.org.il/reserve-park/%D7%92%D7%9F-%D7%9C%D7%90%D7%95%D7%9E%D7%99-%D7%91%D7%99%D7%AA-%D7%A9%D7%90%D7%9F/",
+    "status": "in_trip",
+    "lookup": "Beit She'an National Park",
+    "category": "culture",
+    "anchor": true,
+    "priority": "must",
+    "lat": 32.50155,
+    "lng": 35.501,
+    "entry": {
+     "last": "15:00",
+     "closes": "16:00",
+     "season": "winter",
+     "source": "https://www.parks.org.il/reserve-park/%D7%92%D7%9F-%D7%9C%D7%90%D7%95%D7%9E%D7%99-%D7%91%D7%99%D7%AA-%D7%A9%D7%90%D7%9F/",
+     "confirmed": true
+    },
+    "note": "מומלץ לשריין כניסה באתר. 31 או 55 ₪: באתר יש שני מחירים, לוודא בהזמנה"
+   },
+   "p_em_helena": {
+    "id": "p_em_helena",
+    "name": "ארוחת צהריים: הלנה",
+    "area": "בית שאן",
+    "description": "מסעדת בשרים במתחם הסראייה, מעל הגן הלאומי.",
+    "durationMinutes": 75,
+    "imageUrl": null,
+    "sourceUrl": "https://www.rest.co.il/rest/80364276/",
+    "status": "in_trip",
+    "lookup": "Helena Beit Shean",
+    "category": "food",
+    "lat": 32.49814,
+    "lng": 35.50273,
+    "note": "בשרי, מפורסם כלמהדרין. נפתח ב-12:00. ביקורות מעורבות. להתקשר לפני: 04-8877577"
+   },
+   "p_em_rzr": {
+    "id": "p_em_rzr",
+    "name": "רייזר במורדות הגלבוע",
+    "area": "גלבוע",
+    "description": "נהיגת שטח בין הר שאול למעיין יזרעאל, בחורף גם בבוץ.",
+    "durationMinutes": 75,
+    "imageUrl": null,
+    "sourceUrl": "https://www.weekend.co.il/attractions/rzr-experience-gilboa",
+    "status": "in_trip",
+    "lookup": "Nurit, Gilboa",
+    "category": "nature",
+    "lat": 32.543975,
+    "lng": 35.353163,
+    "note": "320 ₪ לזוג, 470 ₪ עד 4. הנהג מגיל 21. חובה לתאם מראש ולוודא שפועלים. להביא בגדים להחלפה"
+   },
+   "p_em_katef": {
+    "id": "p_em_katef",
+    "name": "תצפית כתף שאול לקראת שקיעה",
+    "area": "גלבוע",
+    "description": "הליכה קצרה ותצפית מראש הגלבוע על עמק חרוד.",
+    "durationMinutes": 45,
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cb/Katef_Shaul_Pano_%28151422233%29.jpeg/960px-Katef_Shaul_Pano_%28151422233%29.jpeg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "sourceUrl": null,
+    "status": "in_trip",
+    "lookup": "Katef Shaul",
+    "category": "nature",
+    "light": "sunset",
+    "lat": 32.52819,
+    "lng": 35.37248,
+    "note": "חינם. בחורף השקיעה סביב 16:40. בסוף פברואר ובמרץ האזור פורח"
+   },
+   "p_em_merino": {
+    "id": "p_em_merino",
+    "name": "ארוחת ערב בדרך הביתה: מרינו",
+    "area": "עפולה",
+    "description": "גריל בשרים בעפולה, על הדרך לכביש 6.",
+    "durationMinutes": 60,
+    "imageUrl": null,
+    "sourceUrl": "https://merinoafula.co.il/",
+    "status": "in_trip",
+    "lookup": "מרינו עפולה",
+    "category": "food",
+    "lat": 32.6107,
+    "lng": 35.294,
+    "approximate": true,
+    "note": "בשרי, כשר לפי האתר שלהם. לוודא תעודה ושעות: 04-6386141. שפרינצק 7"
+   },
+   "p_em_mishkan": {
+    "id": "p_em_mishkan",
+    "name": "המשכן לאמנות עין חרוד",
+    "area": "עין חרוד",
+    "description": "מוזיאון אמנות יפה עם אור טבעי, ליד הלינה.",
+    "durationMinutes": 75,
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b9/%D7%97%D7%96%D7%99%D7%AA_%D7%94%D7%9E%D7%A9%D7%9B%D7%9F.JPG/960px-%D7%97%D7%96%D7%99%D7%AA_%D7%94%D7%9E%D7%A9%D7%9B%D7%9F.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "sourceUrl": "https://ehm.smarticket.co.il/",
+    "status": "suggested",
+    "lookup": "Mishkan Museum of Art",
+    "category": "culture",
+    "backupDay": 2,
+    "lat": 32.561,
+    "lng": 35.39324,
+    "note": "במקום הרייזר, או ביום גשום. שני עד חמישי 9:00–16:00, שישי 10:00–14:00. בראשון כנראה סגור"
+   },
+   "p_em_harod": {
+    "id": "p_em_harod",
+    "name": "מעיין חרוד",
+    "area": "גלבוע",
+    "description": "המעיין שבו גדעון בחר את הלוחמים, עם דשאים ומערה.",
+    "durationMinutes": 60,
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e8/Ma%27ayan_Harod_National_Park%2C_Harod_Valley%2C_Israel_10.jpg/960px-Ma%27ayan_Harod_National_Park%2C_Harod_Valley%2C_Israel_10.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "sourceUrl": "https://www.parks.org.il/reserve-park/%D7%92%D7%9F-%D7%9C%D7%90%D7%95%D7%9E%D7%99-%D7%9E%D7%A2%D7%99%D7%99%D7%9F-%D7%97%D7%A8%D7%95%D7%93/",
+    "status": "suggested",
+    "lookup": "Ma'ayan Harod",
+    "category": "nature",
+    "backupDay": 2,
+    "lat": 32.55062,
+    "lng": 35.36416,
+    "entry": {
+     "last": "15:00",
+     "closes": "16:00",
+     "season": "winter",
+     "source": "https://www.parks.org.il/reserve-park/%D7%92%D7%9F-%D7%9C%D7%90%D7%95%D7%9E%D7%99-%D7%9E%D7%A2%D7%99%D7%99%D7%9F-%D7%97%D7%A8%D7%95%D7%93/",
+     "confirmed": true
+    },
+    "note": "במקום הרייזר, כמה דקות ממנו. 40 ₪, מומלץ להירשם מראש"
+   }
+  },
+  "destinationSpots": [
+   {
+    "name": "עמק המעיינות",
+    "lat": 32.5073,
+    "lng": 35.4468
+   }
+  ],
+  "origin": "תל אביב",
+  "startDate": null,
+  "startMonth": null,
+  "datesOpen": true,
+  "travelers": {
+   "adults": 2,
+   "children": 0,
+   "childAges": []
+  },
+  "arrival": {
+   "name": "תל אביב",
+   "searchArea": "Tel Aviv, Israel",
+   "lat": 32.078,
+   "lng": 34.79
+  },
+  "departure": {
+   "name": "תל אביב",
+   "searchArea": "Tel Aviv, Israel",
+   "lat": 32.078,
+   "lng": 34.79
+  },
+  "landingTime": null,
+  "takeoffTime": null,
+  "searchArea": null,
+  "stays": {
+   "s_em": {
+    "id": "s_em",
+    "name": "אירוח כפרי בעין חרוד",
+    "searchArea": "Ein Harod, Israel",
+    "style": "guesthouse",
+    "budget": null,
+    "description": "",
+    "nights": [
+     1
+    ],
+    "lat": 32.5625,
+    "lng": 35.3948,
+    "imageUrl": null,
+    "status": "in_trip",
+    "booked": true
+   }
+  },
+  "lodgingBrief": null,
+  "attractionsBrief": null,
+  "slotBriefs": {},
+  "observance": {
+   "shabbat": true,
+   "holidays": true,
+   "arriveHoursBefore": 3,
+   "outMinutes": 30,
+   "walkKm": 4,
+   "manualCandle": null,
+   "manualEnds": null,
+   "startWeekday": null
+  },
+  "flights": {
+   "out": {
+    "date": null,
+    "fromName": "",
+    "fromCode": null,
+    "toName": "",
+    "toCode": null,
+    "departTime": null,
+    "arriveTime": null,
+    "arriveDayOffset": 0,
+    "airline": "",
+    "number": "",
+    "booked": false
+   },
+   "back": {
+    "date": null,
+    "fromName": "",
+    "fromCode": null,
+    "toName": "",
+    "toCode": null,
+    "departTime": null,
+    "arriveTime": null,
+    "arriveDayOffset": 0,
+    "airline": "",
+    "number": "",
+    "booked": false
+   }
+  },
+  "logistics": [
+   {
+    "id": "l_rzr",
+    "kind": "booking",
+    "title": "לתאם את הרייזר",
+    "detail": "לוודא שהם פועלים ביום שלכם. אם לא, יש שתי חלופות מתחת ליום 2.",
+    "link": "https://www.weekend.co.il/attractions/rzr-experience-gilboa",
+    "day": 2
+   },
+   {
+    "id": "l_basilia",
+    "kind": "booking",
+    "title": "להזמין מקום בבזיליה",
+    "detail": "052-2962560",
+    "link": "https://ontopo.com/he/il/page/90203954",
+    "day": 1
+   },
+   {
+    "id": "l_bs",
+    "kind": "booking",
+    "title": "לשריין כניסה לגן לאומי בית שאן",
+    "detail": "",
+    "link": "https://www.parks.org.il/reserve-park/%D7%92%D7%9F-%D7%9C%D7%90%D7%95%D7%9E%D7%99-%D7%91%D7%99%D7%AA-%D7%A9%D7%90%D7%9F/",
+    "day": 2
+   },
+   {
+    "id": "l_food",
+    "kind": "booking",
+    "title": "להתקשר להלנה ולמרינו",
+    "detail": "שעות ותעודת כשרות. הלנה 04-8877577, מרינו 04-6386141",
+    "link": null,
+    "day": 2
+   },
+   {
+    "id": "l_bring",
+    "kind": "other",
+    "title": "לקחת בגד ים, מגבת, רישיון נהיגה ובגדים להחלפה",
+    "detail": "",
+    "link": null,
+    "day": 1
+   }
+  ],
+  "diary": {},
+  "stage": "summary"
+ }
+}

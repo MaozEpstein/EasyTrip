@@ -1,0 +1,1025 @@
+{
+ "title": "גאורגיה - הטיול גרסת אליהו",
+ "description": "שבוע באפריל, שני עד ראשון, 35 איש מגיל 80 ועד תינוקות בהסעה מאורגנת: קניון דשבשי וגשר הזכוכית, מרחצאות הגופרית של טביליסי, יום בגודאורי, מצחטה ועיר המערות, ג׳יפים בבורג׳ומי, מבצר רבאטי ובית הכנסת של אחלציחה, שבת בבקוריאני ואגם טבצקורי. שומרי שבת, האוכל מאורגן בנפרד. כתוב לפי תוכנית של מארגן מקומי; נבדק ב-19.12.2026 מול מקורות של 2026, וחלק מהפעילויות תלויות בשלג.",
+ "builtAt": "2026-12-19",
+ "countries": [
+  "גאורגיה"
+ ],
+ "styles": [
+  "family",
+  "nature",
+  "adventure",
+  "culture",
+  "packed",
+  "shabbat"
+ ],
+ "trip": {
+  "destination": "גאורגיה: טביליסי, גודאורי, בורג׳ומי ובקוריאני",
+  "title": "גאורגיה - הטיול גרסת אליהו",
+  "daysCount": 7,
+  "preferences": {
+   "party": "family",
+   "pace": "packed",
+   "transport": "car",
+   "carDays": null,
+   "interests": [
+    "nature",
+    "adventure",
+    "culture",
+    "kids"
+   ],
+   "diet": "kosher",
+   "budget": "mid"
+  },
+  "days": [
+   {
+    "number": 1,
+    "title": "קניון דשבשי, מתאצמינדה ומרחצאות הגופרית",
+    "stops": [
+     "g_dash",
+     "g_fall",
+     "g_mta",
+     "g_bath"
+    ],
+    "base": {
+     "name": "טביליסי",
+     "searchArea": "Tbilisi, Georgia",
+     "lat": 41.6938,
+     "lng": 44.8015
+    },
+    "nightSeparate": false,
+    "nightSkipped": false,
+    "startTime": null
+   },
+   {
+    "number": 2,
+    "title": "גודאורי: סקי לחלק, נופי הקווקז לכולם",
+    "stops": [
+     "g_gud",
+     "g_mon",
+     "g_cafe"
+    ],
+    "base": {
+     "name": "טביליסי",
+     "searchArea": "Tbilisi, Georgia",
+     "lat": 41.6938,
+     "lng": 44.8015
+    },
+    "nightSeparate": false,
+    "nightSkipped": false,
+    "startTime": "07:30"
+   },
+   {
+    "number": 3,
+    "title": "מצחטה, עיר המערות ובורג׳ומי, ועולים לבקוריאני",
+    "stops": [
+     "g_msk",
+     "g_jvari",
+     "g_upl",
+     "g_borj"
+    ],
+    "base": {
+     "name": "בקוריאני",
+     "searchArea": "Bakuriani, Georgia",
+     "lat": 41.751,
+     "lng": 43.529
+    },
+    "nightSeparate": false,
+    "nightSkipped": false,
+    "startTime": "08:30"
+   },
+   {
+    "number": 4,
+    "title": "ג׳יפים בהרים, ואחלציחה",
+    "stops": [
+     "g_jeep",
+     "g_rabati",
+     "g_syn",
+     "g_bazaar"
+    ],
+    "base": {
+     "name": "בקוריאני",
+     "searchArea": "Bakuriani, Georgia",
+     "lat": 41.751,
+     "lng": 43.529
+    },
+    "nightSeparate": false,
+    "nightSkipped": false,
+    "startTime": "08:30"
+   },
+   {
+    "number": 5,
+    "title": "רכבל, רפטינג וסוסים, והכנות לשבת",
+    "stops": [
+     "g_cable",
+     "g_raft",
+     "g_horse"
+    ],
+    "base": {
+     "name": "בקוריאני",
+     "searchArea": "Bakuriani, Georgia",
+     "lat": 41.751,
+     "lng": 43.529
+    },
+    "nightSeparate": false,
+    "nightSkipped": false,
+    "startTime": "09:00"
+   },
+   {
+    "number": 6,
+    "title": "שבת בבקוריאני",
+    "stops": [
+     "g_walk",
+     "g_show"
+    ],
+    "base": {
+     "name": "בקוריאני",
+     "searchArea": "Bakuriani, Georgia",
+     "lat": 41.751,
+     "lng": 43.529
+    },
+    "nightSeparate": false,
+    "nightSkipped": false,
+    "startTime": "11:00"
+   },
+   {
+    "number": 7,
+    "title": "כפר הדבש, אגם טבצקורי וחזרה לטביליסי",
+    "stops": [
+     "g_honey",
+     "g_taba"
+    ],
+    "base": {
+     "name": "בקוריאני",
+     "searchArea": "Bakuriani, Georgia",
+     "lat": 41.751,
+     "lng": 43.529
+    },
+    "nightSeparate": false,
+    "nightSkipped": false,
+    "startTime": "08:30"
+   }
+  ],
+  "places": {
+   "g_dash": {
+    "id": "g_dash",
+    "name": "קניון דשבשי וגשר היהלום",
+    "area": "צאלקה",
+    "category": "nature",
+    "description": "גשר זכוכית של 240 מטר שתלוי מעל קניון ירוק, עם \"יהלום\" שקוף באמצעו. הדרך לשם עולה מטביליסי לרמה גבוהה ופתוחה, מהיפות באזור.",
+    "durationMinutes": 90,
+    "lat": 41.594215,
+    "lng": 44.124291,
+    "imageUrl": null,
+    "sourceUrl": "https://kassland.com",
+    "status": "in_trip",
+    "lookup": "Dashbashi Canyon",
+    "anchor": true,
+    "priority": "must",
+    "entry": {
+     "last": null,
+     "closes": "18:00",
+     "season": "summer",
+     "source": "https://kassland.com",
+     "confirmed": false
+    },
+    "note": "כל יום 10:00–18:00 לפי האתר. כרטיס אחד לכל המתחם, 79 לארי למבוגר (מחיר לתיירים, 2026); מחיר ילד לא אומת. נסגר בגשם, שלג או ערפל כבד, והכרטיסים לא מוחזרים: לבדוק מזג אוויר בבוקר. במתחם רשומה מסעדה כשרה, ראשון עד שישי."
+   },
+   "g_fall": {
+    "id": "g_fall",
+    "name": "הירידה למפלים בקניון",
+    "area": "צאלקה",
+    "category": "nature",
+    "description": "שביל מדרגות ומעקות שיורד אל קרקעית הקניון, עד מפלים שיוצאים ישר מקיר הסלע בין טחב ושרכים. באפריל הזרימה בשיאה.",
+    "durationMinutes": 80,
+    "lat": 41.5915,
+    "lng": 44.1215,
+    "imageUrl": null,
+    "sourceUrl": "https://www.redfedoradiary.com/dashbashi-canyon/",
+    "status": "in_trip",
+    "lookup": "Dashbashi Canyon waterfall",
+    "priority": "must",
+    "note": "כ-1.5 ק״מ לכל כיוון, ירידה של כ-150 מטר והעלייה בחזרה; שעה עד שעה וחצי. שני מקורות מציינים שהכניסה לשביל מותרת מגובה 1.2 מטר: לברר מול המקום לגבי הקטנים במנשא. בפברואר 2026 דווח שהשביל התחתון היה סגור ורק הגשר פתוח."
+   },
+   "g_mta": {
+    "id": "g_mta",
+    "name": "פארק מתאצמינדה והגלגל הענק",
+    "area": "טביליסי",
+    "category": "city",
+    "description": "פארק שעשועים על ההר שמעל טביליסי: טיילת עם כל העיר מתחת, גלגל ענק על שפת המצוק, ומתקנים לכל הגילים. יורדים חזרה לעיר בפוניקולר, קרון שגולש במדרון.",
+    "durationMinutes": 90,
+    "lat": 41.6947,
+    "lng": 44.7858,
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f5/Mtatsminda_park_January_2013_11.jpg/960px-Mtatsminda_park_January_2013_11.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "sourceUrl": "https://wander-lush.org/mtatsminda-tbilisi-tv-tower-hike/",
+    "status": "in_trip",
+    "lookup": "Mtatsminda Park",
+    "priority": "must",
+    "note": "הכניסה לפארק חינם. למתקנים ולפוניקולר צריך \"כרטיס מתאצמינדה\" נטען (2 לארי, אפשר לחלוק). פוניקולר 10 לארי לכיוון, עד גיל 6 חינם; המתקנים 3–10 לארי. שעות אפריל לא אומתו באתר הרשמי: לפי מדריכים מהצהריים עד הערב."
+   },
+   "g_bath": {
+    "id": "g_bath",
+    "name": "מרחצאות הגופרית באבנותובני",
+    "area": "טביליסי",
+    "category": "city",
+    "description": "רובע המרחצאות העתיק, עם כיפות לבנים שעולות מהקרקע ואדים של מי גופרית. נכנסים לחדרים פרטיים שהוזמנו מראש.",
+    "durationMinutes": 75,
+    "lat": 41.6882,
+    "lng": 44.811,
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e7/2014_Tbilisi%2C_%C5%81a%C5%BAnie_siarkowe_w_Abanotubani_%2804%29.jpg/960px-2014_Tbilisi%2C_%C5%81a%C5%BAnie_siarkowe_w_Abanotubani_%2804%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "sourceUrl": "https://wander-lush.org/tbilisi-georgia-gulos-thermal-spa-bath-blog-review/",
+    "status": "in_trip",
+    "lookup": "Abanotubani",
+    "priority": "must",
+    "evening": true,
+    "note": "החדרים מושכרים לפי חדר ולפי שעה, 70–500 לארי. החדר הגדול ביותר שנמצא מתאים ל-8, אז ל-35 איש צריך כמה חדרים במקביל; כך גם מפרידים גברים ונשים. המים ב-38–40 מעלות: טובלים כמה דקות בכל פעם. על תינוקות לשאול את בית המרחץ בהזמנה."
+   },
+   "g_chron": {
+    "id": "g_chron",
+    "name": "האנדרטה \"כרוניקה של גאורגיה\"",
+    "area": "טביליסי",
+    "category": "culture",
+    "description": "",
+    "durationMinutes": 45,
+    "lat": 41.7697,
+    "lng": 44.8097,
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/63/Photos_taken_during_HGN_workshop_in_Tbilisi_in_May_2024_5.jpg/960px-Photos_taken_during_HGN_workshop_in_Tbilisi_in_May_2024_5.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "sourceUrl": null,
+    "status": "suggested",
+    "lookup": "Chronicle of Georgia",
+    "backupDay": 1,
+    "note": "במקום הקניון, אם דשבשי סגור בגלל מזג האוויר: עמודי ברונזה בגובה 30 מטר על גבעה מעל \"ים טביליסי\", עם נוף פתוח. חינם, רבע שעה מהמרכז, מתאים לכל הגילים."
+   },
+   "g_old": {
+    "id": "g_old",
+    "name": "העיר העתיקה ובית הכנסת הגדול",
+    "area": "טביליסי",
+    "category": "city",
+    "description": "",
+    "durationMinutes": 90,
+    "lat": 41.6905,
+    "lng": 44.8075,
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/09/%E1%83%97%E1%83%91%E1%83%98%E1%83%9A%E1%83%98%E1%83%A1%E1%83%98%E1%83%A1_%E1%83%93%E1%83%98%E1%83%93%E1%83%98_%E1%83%A1%E1%83%98%E1%83%9C%E1%83%90%E1%83%92%E1%83%9D%E1%83%92%E1%83%90.jpg/960px-%E1%83%97%E1%83%91%E1%83%98%E1%83%9A%E1%83%98%E1%83%A1%E1%83%98%E1%83%A1_%E1%83%93%E1%83%98%E1%83%93%E1%83%98_%E1%83%A1%E1%83%98%E1%83%9C%E1%83%90%E1%83%92%E1%83%9D%E1%83%92%E1%83%90.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "sourceUrl": "https://chabadtbilisi.ge/en/faq/",
+    "status": "suggested",
+    "lookup": "Great Synagogue, Tbilisi",
+    "backupDay": 1,
+    "note": "במקום פארק מתאצמינדה, למי שמעדיף עיר: סמטאות עם מרפסות עץ, ובית הכנסת הגדול ברחוב קוטה אפחזי 45–47 (פתוח למבקרים מחוץ לשעות התפילה, לפי מקור לא רשמי). בית חב״ד נמצא באותו אזור. עשר דקות הליכה מהמרחצאות."
+   },
+   "g_gud": {
+    "id": "g_gud",
+    "name": "גודאורי: סקי לקבוצה אחת, רכבלים ונוף לשנייה",
+    "area": "גודאורי",
+    "category": "nature",
+    "description": "אתר הסקי הגדול של הקווקז, בגובה 2,200 מטר. הקבוצה הראשונה שוכרת ציוד ועולה לגלוש; השנייה עולה בגונדולות לתצפיות, יושבת בבית קפה מול הפסגות, ואולי שוכרת רכבי שטח.",
+    "durationMinutes": 300,
+    "lat": 42.4785,
+    "lng": 44.48,
+    "imageUrl": null,
+    "sourceUrl": "https://wander-lush.org/visit-gudauri-travel-tips/",
+    "status": "in_trip",
+    "lookup": "Gudauri",
+    "anchor": true,
+    "priority": "must",
+    "entry": {
+     "last": null,
+     "closes": "16:00",
+     "season": "summer",
+     "source": "https://wander-lush.org/visit-gudauri-travel-tips/",
+     "confirmed": false
+    },
+    "note": "סוף העונה: בשלוש השנים האחרונות האתר נסגר ב-16, 17 ו-19 באפריל, ותאריך הסגירה של 2027 עוד לא פורסם. להחליט סופית לפי מצב הרכבלים באתר המפעיל שבוע לפני. במרץ–אפריל הרכבלים פועלים 9:00–16:00. סקיפס יומי 120 לארי למבוגר, 60 לילד, עד גיל 6 חינם; השכרת ציוד 50–70 לארי. השלג טוב בבוקר ונהיה רטוב בצהריים. אופנועי שלג: מפעיל אחד מציין דצמבר עד מרץ בלבד."
+   },
+   "g_mon": {
+    "id": "g_mon",
+    "name": "תצפית אנדרטת הידידות",
+    "area": "גודאורי",
+    "category": "nature",
+    "description": "מרפסת אבן עגולה עם פסיפס צבעוני, על שפת תהום מעל \"עמק השטן\", כמה דקות אחרי גודאורי. הנוף הגדול של היום למי שלא גולש.",
+    "durationMinutes": 30,
+    "lat": 42.4935,
+    "lng": 44.4553,
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1d/Russia%E2%80%93Georgia_Friendship_Monument_09.23.jpg/960px-Russia%E2%80%93Georgia_Friendship_Monument_09.23.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "sourceUrl": null,
+    "status": "in_trip",
+    "lookup": "Russia–Georgia Friendship Monument",
+    "priority": "spare",
+    "note": "חינם. הקטע שאחרי גודאורי נסגר לפעמים באפריל בגלל סכנת מפולות שלג (כך היה ב-10 וב-23 באפריל 2026): לבדוק את מצב הכביש בבוקר."
+   },
+   "g_cafe": {
+    "id": "g_cafe",
+    "name": "כולם יחד בבית קפה בגודאורי",
+    "area": "גודאורי",
+    "category": "city",
+    "description": "בסוף היום שתי הקבוצות נפגשות בבית קפה באתר, לפני הנסיעה חזרה לטביליסי.",
+    "durationMinutes": 45,
+    "lat": 42.476,
+    "lng": 44.479,
+    "imageUrl": null,
+    "sourceUrl": null,
+    "status": "in_trip",
+    "lookup": "New Gudauri",
+    "priority": "spare",
+    "note": "האוכל מאורגן בנפרד לקבוצה; כאן רק יושבים יחד. הנסיעה חזרה 2–2.5 שעות."
+   },
+   "g_ananuri": {
+    "id": "g_ananuri",
+    "name": "מבצר אננורי",
+    "area": "אננורי",
+    "category": "culture",
+    "description": "",
+    "durationMinutes": 40,
+    "lat": 42.1636,
+    "lng": 44.7031,
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/62/Georgian_Fortress_Ananuri.jpg/960px-Georgian_Fortress_Ananuri.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "sourceUrl": null,
+    "status": "suggested",
+    "lookup": "Ananuri",
+    "backupDay": 2,
+    "note": "במקום תצפית האנדרטה, אם הכביש שאחרי גודאורי סגור: מבצר עם חומות ומגדלים על שפת מאגר ז׳ינבלי הכחול, ממש על הדרך, כשעה מטביליסי. חינם; מטפסים על החומה או רק מצלמים מהחניה."
+   },
+   "g_old2": {
+    "id": "g_old2",
+    "name": "יום בטביליסי העתיקה",
+    "area": "טביליסי",
+    "category": "city",
+    "description": "",
+    "durationMinutes": 240,
+    "lat": 41.6895,
+    "lng": 44.8085,
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/45/Tbilisi_IMG_8846_1920.jpg/960px-Tbilisi_IMG_8846_1920.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "sourceUrl": null,
+    "status": "suggested",
+    "lookup": "Old Tbilisi",
+    "backupDay": 2,
+    "note": "במקום כל היום בגודאורי, אם האתר כבר נסגר או שהדרך חסומה: העיר העתיקה, מבצר נריקלה ברכבל, גשר השלום, בית הכנסת הגדול ורובע המרחצאות. הכול ברגל, בלי שעות באוטובוס."
+   },
+   "g_msk": {
+    "id": "g_msk",
+    "name": "העיר העתיקה של מצחטה",
+    "area": "מצחטה",
+    "category": "city",
+    "description": "הבירה העתיקה של גאורגיה, חצי שעה מטביליסי: רחובות אבן עם דוכני צ׳ורצ׳חלה ומזכרות סביב חומות הקתדרלה.",
+    "durationMinutes": 50,
+    "lat": 41.8421,
+    "lng": 44.7211,
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bd/Svetitskhoveli_Cathedral_09.23_%283%29.jpg/960px-Svetitskhoveli_Cathedral_09.23_%283%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "sourceUrl": null,
+    "status": "in_trip",
+    "lookup": "Mtskheta",
+    "priority": "must",
+    "note": "חונים מחוץ לחומות והולכים קטע קצר ושטוח. הקתדרלה היא כנסייה פעילה; הרחובות והחומה מבחוץ חופשיים."
+   },
+   "g_jvari": {
+    "id": "g_jvari",
+    "name": "תצפית ג׳ווארי על מפגש הנהרות",
+    "area": "מצחטה",
+    "category": "nature",
+    "description": "ראש גבעה מעל מצחטה, שממנו רואים את שני הנהרות, ארגווי ומטקווארי, נפגשים בשני צבעים, ואת העיר כולה מתחת.",
+    "durationMinutes": 30,
+    "lat": 41.8384,
+    "lng": 44.7335,
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/47/Georgia_Jvari_monastery_IMG_9345_2070.jpg/960px-Georgia_Jvari_monastery_IMG_9345_2070.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "sourceUrl": null,
+    "status": "in_trip",
+    "lookup": "Jvari Monastery",
+    "priority": "must",
+    "note": "חינם. התצפית היא במרפסת הפתוחה שמחוץ למנזר, כך שאין צורך להיכנס פנימה. חניה ליד, ושביל קצר בעלייה."
+   },
+   "g_upl": {
+    "id": "g_upl",
+    "name": "עיר המערות אופליסציחה",
+    "area": "אופליסציחה",
+    "category": "culture",
+    "description": "עיר שלמה חצובה בסלע מעל הנהר, בת 3,000 שנה: רחובות, אולמות, תיאטרון ומנהרת מילוט, הכול מאבן אחת.",
+    "durationMinutes": 90,
+    "lat": 41.9672,
+    "lng": 44.2072,
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3f/Middle_ages_Basilica_on_the_top_of_the_cave%2C_Uplistsikhe_20230920_%28II%29.jpg/960px-Middle_ages_Basilica_on_the_top_of_the_cave%2C_Uplistsikhe_20230920_%28II%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "sourceUrl": "https://wander-lush.org/uplistsikhe-cave-town-guide/",
+    "status": "in_trip",
+    "lookup": "Uplistsikhe",
+    "anchor": true,
+    "priority": "must",
+    "entry": {
+     "last": null,
+     "closes": "17:00",
+     "season": "summer",
+     "source": "https://wander-lush.org/uplistsikhe-cave-town-guide/",
+     "confirmed": false
+    },
+    "note": "עד 15 באפריל פתוח 10:00–17:00 (מה-16 עד 19:00), לפי מדריך מ-2023. 15 לארי למבוגר, עד גיל 6 חינם. עולים על סלע חשוף וחלק עם מדרגות תלולות: בלי עגלות, ונעליים עם אחיזה."
+   },
+   "g_borj": {
+    "id": "g_borj",
+    "name": "בורג׳ומי: האומגה והפארק",
+    "area": "בורג׳ומי",
+    "category": "nature",
+    "description": "פארק בתוך ערוץ מיוער, עם ביתן המעיין שממנו יוצאים המים המינרליים המפורסמים: טועמים מהברז, הולכים לאורך הנחל, ועושים את האומגה.",
+    "durationMinutes": 90,
+    "lat": 41.836,
+    "lng": 43.384,
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6a/Panorama_of_Borjomi_from_the_cable_car.jpg/960px-Panorama_of_Borjomi_from_the_cable_car.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "sourceUrl": null,
+    "status": "in_trip",
+    "lookup": "Borjomi Central Park",
+    "priority": "must",
+    "note": "כניסה כ-5 לארי, השעות לא אומתו. אומגה קיימת בפארק (ביקורת אחת מזכירה 80 לארי); מפעיל, מגבלות גיל ומשקל ופעילות באפריל לא אומתו. הרכבל שבפארק פועל לפי מקור אחד רק מאמצע מאי. אחרי אופליסציחה מגיעים לכאן לקראת ערב."
+   },
+   "g_gori": {
+    "id": "g_gori",
+    "name": "מבצר גורי",
+    "area": "גורי",
+    "category": "culture",
+    "description": "",
+    "durationMinutes": 40,
+    "lat": 41.9869,
+    "lng": 44.1094,
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/31/Gori_fortress_by_ArmAg_%281%29.JPG/960px-Gori_fortress_by_ArmAg_%281%29.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "sourceUrl": null,
+    "status": "suggested",
+    "lookup": "Gori Fortress",
+    "backupDay": 3,
+    "note": "במקום אופליסציחה, למי שלא עולה על סלע חלק: מבצר על גבעה באמצע העיר גורי, רבע שעה משם, עם שביל מסודר ונוף על העמק. חינם."
+   },
+   "g_bebris": {
+    "id": "g_bebris",
+    "name": "מצודת בבריסציחה",
+    "area": "מצחטה",
+    "category": "culture",
+    "description": "",
+    "durationMinutes": 30,
+    "lat": 41.8497,
+    "lng": 44.7225,
+    "imageUrl": null,
+    "sourceUrl": null,
+    "status": "suggested",
+    "lookup": "Bebris Tsikhe",
+    "backupDay": 3,
+    "note": "במקום הסיבוב בעיר העתיקה: חורבות מצודה על גבעה בקצה מצחטה, עם מבט על העיר והנהר. חינם וקצר; השביל לא מסודר."
+   },
+   "g_jeep": {
+    "id": "g_jeep",
+    "name": "טיול ג׳יפים בהרים מבורג׳ומי",
+    "area": "בורג׳ומי",
+    "category": "nature",
+    "description": "שלוש שעות ברכבי שטח אל ההרים שמעל בורג׳ומי: יערות, כרי מרעה, ביקור בבתים של תושבים מקומיים, ונופים מגובה רב.",
+    "durationMinutes": 180,
+    "lat": 41.842,
+    "lng": 43.392,
+    "imageUrl": null,
+    "sourceUrl": null,
+    "status": "in_trip",
+    "lookup": "Borjomi",
+    "anchor": true,
+    "priority": "must",
+    "note": "בתוכנית כתוב עד כ-2,800 מטר. באמצע אפריל הגובה הזה כנראה עוד מושלג: לשאול את המפעיל עד לאן מגיעים בפועל, ואם הרועים כבר עלו לבקתות (בדרך כלל מיוני). להתלבש חם."
+   },
+   "g_rabati": {
+    "id": "g_rabati",
+    "name": "מבצר רבאטי",
+    "area": "אחלציחה",
+    "category": "culture",
+    "description": "מתחם מבצר ענק ומשוחזר מעל העיר: חומות ומגדלים שעולים עליהם, מסגד עם כיפת זהב, ארמון, חצרות ובריכות. מרגיש כמו עיר קטנה.",
+    "durationMinutes": 90,
+    "lat": 41.6425,
+    "lng": 42.976,
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d1/Castell_de_Rabati_%28cropped%29.jpg/960px-Castell_de_Rabati_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "sourceUrl": "https://wander-lush.org/rabati-castle-akhaltsikhe/",
+    "status": "in_trip",
+    "lookup": "Rabati Castle",
+    "priority": "must",
+    "entry": {
+     "last": "17:30",
+     "closes": "18:00",
+     "season": "summer",
+     "source": "https://wander-lush.org/rabati-castle-akhaltsikhe/",
+     "confirmed": false
+    },
+    "note": "9:00–18:00 כל יום, 20 לארי למבוגר, עד גיל 6 חינם. החלק התחתון, עם הגנים והחנויות, חופשי. הרבה מדרגות בחלק העליון."
+   },
+   "g_syn": {
+    "id": "g_syn",
+    "name": "בית הכנסת העתיק של אחלציחה",
+    "area": "אחלציחה",
+    "category": "culture",
+    "description": "ברובע היהודי הישן שלמרגלות המבצר עומד בית כנסת משנת 1862, עם תקרת עץ מצוירת. מהקהילה הגדולה שהייתה כאן נשארו משפחות ספורות.",
+    "durationMinutes": 30,
+    "lat": 41.641,
+    "lng": 42.98,
+    "imageUrl": null,
+    "sourceUrl": "https://georgia.travel/akhaltsikhe-synagogue",
+    "status": "in_trip",
+    "lookup": "Akhaltsikhe Synagogue",
+    "priority": "must",
+    "note": "רחוב גורמישווילי 96. אין מניין קבוע, והמפתח אצל משפחה מקומית: לתאם מראש דרך המארגן."
+   },
+   "g_bazaar": {
+    "id": "g_bazaar",
+    "name": "השוק של אחלציחה",
+    "area": "אחלציחה",
+    "category": "city",
+    "description": "שוק מקומי ליד הכיכר המרכזית: פירות וירקות, תבלינים וקפה טחון במקום. בתוכנית גם ביקור בחוות דגים באזור.",
+    "durationMinutes": 45,
+    "lat": 41.639,
+    "lng": 42.982,
+    "imageUrl": null,
+    "sourceUrl": "https://travelguide.ge/en/what-to-do/akhaltsikhe-central-bazaar/",
+    "status": "in_trip",
+    "lookup": "Akhaltsikhe",
+    "priority": "spare",
+    "note": "כ-100 מטר מהכיכר, לאורך רחוב קוסטבה; ימים ושעות לא אומתו. חוות דגי פורל שפתוחה למבקרים לא נמצאה ברשת: המארגן מסדר. הנסיעה חזרה לבקוריאני כשעה ושלושה רבעים."
+   },
+   "g_daba": {
+    "id": "g_daba",
+    "name": "מסלול הג׳יפים הנמוך: דבדזוולי",
+    "area": "בורג׳ומי",
+    "category": "nature",
+    "description": "",
+    "durationMinutes": 180,
+    "lat": 41.87,
+    "lng": 43.43,
+    "imageUrl": null,
+    "sourceUrl": null,
+    "status": "suggested",
+    "lookup": "Dabadzveli",
+    "backupDay": 4,
+    "note": "במקום העלייה ל-2,800 מטר, אם ההרים הגבוהים עוד מושלגים: מסלול ג׳יפים מבורג׳ומי לכפר הררי בגובה כ-2,000 מטר, כארבע שעות, שנמכר כסיור קבוע."
+   },
+   "g_atskuri": {
+    "id": "g_atskuri",
+    "name": "מצודת אצקורי",
+    "area": "אצקורי",
+    "category": "culture",
+    "description": "",
+    "durationMinutes": 25,
+    "lat": 41.7306,
+    "lng": 43.1647,
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/83/Atsquri_fortress%2C_Georgia_01.jpg/960px-Atsquri_fortress%2C_Georgia_01.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "sourceUrl": null,
+    "status": "suggested",
+    "lookup": "Atskuri Fortress",
+    "backupDay": 4,
+    "note": "במקום השוק, אם הזמן קצר: חורבות מצודה על צוק מעל הנהר, ממש על הכביש בין בורג׳ומי לאחלציחה. עצירת צילום של רבע שעה; חינם."
+   },
+   "g_cable": {
+    "id": "g_cable",
+    "name": "רכבל בבקוריאני: תצפית על מסלולי הגלישה",
+    "area": "בקוריאני",
+    "category": "nature",
+    "description": "עולים ברכבל מעל היער ומסלולי הגלישה של בקוריאני, רואים את ההרים מלמעלה, ויושבים בבר שבראש ההר מול הנוף.",
+    "durationMinutes": 90,
+    "lat": 41.7265,
+    "lng": 43.513,
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cf/Bakurianiiiii.jpg/960px-Bakurianiiiii.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "sourceUrl": "https://wander-lush.org/visit-bakuriani-travel-tips/",
+    "status": "in_trip",
+    "lookup": "Didveli, Bakuriani",
+    "anchor": true,
+    "priority": "must",
+    "note": "הסיכון הגדול של היום: עונת 2025/26 נסגרה ב-29 במרץ, ואחריה הרכבלים בדרך כלל מושבתים לתחזוקה. לוודא מול המפעיל שהרכבל פועל ב-16 באפריל. מעיל לכולם: למעלה סביב אפס."
+   },
+   "g_raft": {
+    "id": "g_raft",
+    "name": "רפטינג על נהר המטקווארי",
+    "area": "בורג׳ומי",
+    "category": "nature",
+    "description": "שיט בסירות גומי בקטע של 14 ק״מ בערוץ הנהר, מצ׳יטחווי עד בורג׳ומי, כשעה וחצי, בדרגת קושי בינונית.",
+    "durationMinutes": 100,
+    "lat": 41.79,
+    "lng": 43.3,
+    "imageUrl": null,
+    "sourceUrl": "https://georgia.travel/rafting-chitakhevi-borjomi",
+    "status": "in_trip",
+    "lookup": "Chitakhevi",
+    "priority": "spare",
+    "note": "אפריל הוא תחילת העונה: מים גבוהים וקרים מהפשרת השלגים. גיל המינימום סותר בין מקורות (7 עם מבוגר, 16 או 18): לברר מול המפעיל. כ-80 לארי לאדם, עד 6 בסירה."
+   },
+   "g_horse": {
+    "id": "g_horse",
+    "name": "רכיבה על סוסים בבורג׳ומי",
+    "area": "בורג׳ומי",
+    "category": "nature",
+    "description": "רכיבה בשבילי היער שבשולי הפארק הלאומי, למי שלא יורד לנהר.",
+    "durationMinutes": 60,
+    "lat": 41.835,
+    "lng": 43.375,
+    "imageUrl": null,
+    "sourceUrl": null,
+    "status": "in_trip",
+    "lookup": "Borjomi-Kharagauli National Park",
+    "priority": "spare",
+    "note": "כ-120 לארי לרוכב לשעה לפי מחירון קיץ 2026; פעילות באפריל לא אומתה. חוזרים לבקוריאני ב-15:00–16:00; כניסת השבת ב-19:29."
+   },
+   "g_garden": {
+    "id": "g_garden",
+    "name": "הגן הבוטני האלפיני",
+    "area": "בקוריאני",
+    "category": "nature",
+    "description": "",
+    "durationMinutes": 45,
+    "lat": 41.7445,
+    "lng": 43.5235,
+    "imageUrl": null,
+    "sourceUrl": null,
+    "status": "suggested",
+    "lookup": "Bakuriani Botanical Garden",
+    "backupDay": 5,
+    "note": "במקום הרכבל, אם הוא מושבת: גן בוטני הררי משנת 1912, 17 הקטאר בקצה הכפר. שעות ומחיר לא אומתו, ובאמצע אפריל חלק מהערוגות עוד מתחת לשלג."
+   },
+   "g_crystal": {
+    "id": "g_crystal",
+    "name": "מעלית הסקי הפרטית \"קריסטל\"",
+    "area": "בקוריאני",
+    "category": "nature",
+    "description": "",
+    "durationMinutes": 45,
+    "lat": 41.747,
+    "lng": 43.518,
+    "imageUrl": null,
+    "sourceUrl": null,
+    "status": "suggested",
+    "lookup": "Bakuriani",
+    "backupDay": 5,
+    "note": "במקום הרכבל הגדול: מעלית קטנה בבעלות פרטית בתוך הכפר, 15 לארי לעלייה. לא אומת שהיא פועלת אחרי סוף העונה: לשאול במלון."
+   },
+   "g_walk": {
+    "id": "g_walk",
+    "name": "טיול שבת רגלי בבקוריאני",
+    "area": "בקוריאני",
+    "category": "nature",
+    "description": "אחרי הסעודה: הליכה רגועה בכפר ההררי, בין בתי עץ, יער אשוחים ואוויר צלול.",
+    "durationMinutes": 120,
+    "lat": 41.7505,
+    "lng": 43.529,
+    "imageUrl": null,
+    "sourceUrl": null,
+    "status": "in_trip",
+    "lookup": "Bakuriani",
+    "anchor": true,
+    "priority": "must",
+    "note": "באמצע אפריל השבילים רטובים ובוציים משלג נמס: נעליים סגורות. לא נמצא עירוב בבקוריאני, אז לצאת בלי לשאת דבר, ועגלות ותינוקות נשארים בשטח המלון, לפי מה שנוהגים."
+   },
+   "g_show": {
+    "id": "g_show",
+    "name": "מוצאי שבת: מופע פולקלור גאורגי",
+    "area": "בקוריאני",
+    "category": "culture",
+    "description": "להקת ריקודים ושירים לאומית מגיעה למלון במיוחד לקבוצה: ריקודי חרבות, קפיצות על קצות האצבעות ושירה רב-קולית.",
+    "durationMinutes": 90,
+    "lat": 41.7512,
+    "lng": 43.53,
+    "imageUrl": null,
+    "sourceUrl": "https://www.hebcal.com/shabbat?geo=pos&latitude=41.75&longitude=43.53&tzid=Asia/Tbilisi&gy=2027&gm=4&gd=16",
+    "status": "in_trip",
+    "lookup": "Bakuriani",
+    "priority": "must",
+    "evening": true,
+    "note": "צאת השבת ב-20:32 (שבת הגדול), אז המופע מתחיל בסביבות 21:15. מתקיים במלון."
+   },
+   "g_amirani": {
+    "id": "g_amirani",
+    "name": "הפארק של אמירני",
+    "area": "בקוריאני",
+    "category": "nature",
+    "description": "",
+    "durationMinutes": 60,
+    "lat": 41.742,
+    "lng": 43.527,
+    "imageUrl": null,
+    "sourceUrl": null,
+    "status": "suggested",
+    "lookup": "Amirani's Park, Bakuriani",
+    "backupDay": 6,
+    "note": "במקום הסיבוב בכפר: שבילי יער בקצה הדרומי של בקוריאני, חינם, כקילומטר מהמרכז."
+   },
+   "g_station": {
+    "id": "g_station",
+    "name": "תחנת הרכבת הישנה",
+    "area": "בקוריאני",
+    "category": "city",
+    "description": "",
+    "durationMinutes": 30,
+    "lat": 41.7515,
+    "lng": 43.5335,
+    "imageUrl": null,
+    "sourceUrl": null,
+    "status": "suggested",
+    "lookup": "Bakuriani railway station",
+    "backupDay": 6,
+    "note": "במקום הפארק, הליכה שטוחה לגמרי: תחנת הרכבת הצרה \"קוקושקה\", שחיברה את בקוריאני לבורג׳ומי. הרכבת מושבתת מאז 2020, והאזור נעים לסיבוב קצר."
+   },
+   "g_honey": {
+    "id": "g_honey",
+    "name": "כפר הדבש",
+    "area": "בקוריאני",
+    "category": "culture",
+    "description": "ביקור באחד מכפרי האזור: מכירים את הכוורות ואת תהליך הפקת הדבש, ושומעים על חיי הכפר והמסורת המקומית.",
+    "durationMinutes": 60,
+    "lat": 41.73,
+    "lng": 43.468,
+    "imageUrl": null,
+    "sourceUrl": null,
+    "status": "in_trip",
+    "lookup": "Bakuriani",
+    "priority": "must",
+    "note": "הכפר נקבע על ידי המארגן, והמיקום במפה משוער. באמצע אפריל, בגובה הזה, הדבורים רק יוצאות מהחורף: רואים כוורות והסבר, לא רדייה."
+   },
+   "g_taba": {
+    "id": "g_taba",
+    "name": "אגם טבצקורי ברכבי ריינג׳ר",
+    "area": "טבצקורי",
+    "category": "nature",
+    "description": "אגם הררי בגובה 1,991 מטר, מוקף הרי געש כבויים, ולידו כפר של רועים. אצל המשפחות לומדים להכין גבינה מסורתית, אופים לחם בתנור המקומי וטועמים ריבות ביתיות.",
+    "durationMinutes": 120,
+    "lat": 41.64583,
+    "lng": 43.62583,
+    "imageUrl": null,
+    "sourceUrl": "https://en.wikipedia.org/wiki/Tabatskuri_Lake",
+    "status": "in_trip",
+    "lookup": "Tabatskuri Lake",
+    "anchor": true,
+    "priority": "must",
+    "note": "הדרך מבקוריאני עוברת מעבר הרים של 2,454 מטר ואינה סלולה; לפי מדריך מקומי היא לא עבירה ברכב \"בחורף ובתחילת האביב\", והאגם קפוא עד מרץ. לוודא מול המפעיל שהריינג׳רים עולים ב-18 באפריל, ובאיזה רכב. סיור כזה נמשך 4–5 שעות. הגבינה, הלחם והריבות של המשפחות אינם בהשגחה: משתתפים בהכנה, ועל הטעימה מחליטים מראש. להגיע לטביליסי ב-19:00 פירושו לצאת מבקוריאני עד 15:45."
+   },
+   "g_surami": {
+    "id": "g_surami",
+    "name": "מצודת סוראמי",
+    "area": "סוראמי",
+    "category": "culture",
+    "description": "",
+    "durationMinutes": 30,
+    "lat": 42.0236,
+    "lng": 43.5553,
+    "imageUrl": null,
+    "sourceUrl": null,
+    "status": "suggested",
+    "lookup": "Surami Fortress",
+    "backupDay": 7,
+    "note": "במקום כפר הדבש, כעצירה בדרך לטביליסי: חורבות מצודה על גבעה מעל העיירה סוראמי, שעה ורבע מבקוריאני. חינם, עלייה קצרה."
+   },
+   "g_tbl": {
+    "id": "g_tbl",
+    "name": "אחר צהריים בטביליסי העתיקה",
+    "area": "טביליסי",
+    "category": "city",
+    "description": "",
+    "durationMinutes": 150,
+    "lat": 41.6915,
+    "lng": 44.808,
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5c/Mtkvari_-_panoramio.jpg/960px-Mtkvari_-_panoramio.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "sourceUrl": null,
+    "status": "suggested",
+    "lookup": "Old Tbilisi",
+    "backupDay": 7,
+    "note": "במקום האגם, אם הדרך לטבצקורי סגורה: יוצאים מבקוריאני בבוקר ומסיימים את הטיול בסמטאות העיר העתיקה, בגשר השלום ובבית הכנסת הגדול, עד 19:00."
+   }
+  },
+  "destinationSpots": [
+   {
+    "name": "טביליסי",
+    "lat": 41.6938,
+    "lng": 44.8015
+   },
+   {
+    "name": "גודאורי",
+    "lat": 42.4785,
+    "lng": 44.48
+   },
+   {
+    "name": "בקוריאני",
+    "lat": 41.751,
+    "lng": 43.529
+   },
+   {
+    "name": "אחלציחה",
+    "lat": 41.6425,
+    "lng": 42.976
+   }
+  ],
+  "origin": "תל אביב",
+  "startDate": "2027-04-12",
+  "startMonth": null,
+  "datesOpen": false,
+  "travelers": {
+   "adults": 20,
+   "children": 15,
+   "childAges": [
+    0,
+    1,
+    2,
+    4,
+    5,
+    7,
+    8,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17
+   ]
+  },
+  "arrival": {
+   "name": "נמל התעופה טביליסי",
+   "searchArea": "Tbilisi International Airport, Georgia",
+   "lat": 41.6692,
+   "lng": 44.9547
+  },
+  "departure": {
+   "name": "נמל התעופה טביליסי",
+   "searchArea": "Tbilisi International Airport, Georgia",
+   "lat": 41.6692,
+   "lng": 44.9547
+  },
+  "landingTime": "09:00",
+  "takeoffTime": null,
+  "searchArea": null,
+  "stays": {
+   "s_tb": {
+    "id": "s_tb",
+    "name": "מלון בטביליסי",
+    "searchArea": "Tbilisi, Georgia",
+    "style": "hotel",
+    "budget": null,
+    "description": "שני הלילות הראשונים במלון בטביליסי. משם יוצאים ליומיים של הלוך ושוב: דשבשי ביום שני וגודאורי ביום שלישי.",
+    "nights": [
+     1,
+     2
+    ],
+    "lat": 41.6938,
+    "lng": 44.8015,
+    "imageUrl": null,
+    "status": "in_trip",
+    "custom": true
+   },
+   "s_bk": {
+    "id": "s_bk",
+    "name": "מלון בבקוריאני",
+    "searchArea": "Bakuriani, Georgia",
+    "style": "hotel",
+    "budget": null,
+    "description": "ארבעה לילות במלון בעיירת ההרים בקוריאני, בגובה 1,700 מטר, עם בריכת שחייה וסאונה. כאן עושים את השבת: לברר מראש מפתחות רגילים במקום כרטיסים, חדרים בקומות נמוכות, דלתות אוטומטיות וחיישני תאורה, ומקום לתפילה ולסעודות.",
+    "nights": [
+     3,
+     4,
+     5,
+     6
+    ],
+    "lat": 41.751,
+    "lng": 43.529,
+    "imageUrl": null,
+    "status": "in_trip",
+    "custom": true
+   }
+  },
+  "lodgingBrief": {
+   "budget": "any",
+   "styles": [
+    "hotel"
+   ],
+   "needs": [
+    "parking"
+   ],
+   "customNeeds": [
+    "חדרים ל-35 איש",
+    "בשבת: מפתח רגיל וקומה נמוכה",
+    "אולם לסעודות ולתפילה"
+   ],
+   "location": "any"
+  },
+  "attractionsBrief": {
+   "stopsPerDay": 4,
+   "reach": 120,
+   "walking": "moderate",
+   "food": false,
+   "mustSee": [],
+   "notes": "משפחה מורחבת של 35 איש, מגיל 80 ועד תינוקות, בהסעה מאורגנת. האוכל מאורגן לקבוצה בנפרד, אז אין תחנות אוכל. שומרי שבת. המסלול כתוב לפי התוכנית של המארגן, יום ביום."
+  },
+  "slotBriefs": {},
+  "observance": {
+   "shabbat": true,
+   "holidays": true,
+   "arriveHoursBefore": 3,
+   "outMinutes": 30,
+   "walkKm": 3,
+   "manualCandle": null,
+   "manualEnds": null,
+   "startWeekday": null
+  },
+  "flights": {
+   "out": {
+    "date": "2027-04-12",
+    "fromName": "",
+    "fromCode": null,
+    "toName": "טביליסי",
+    "toCode": "TBS",
+    "departTime": null,
+    "arriveTime": "09:00",
+    "arriveDayOffset": 0,
+    "airline": "",
+    "number": "",
+    "booked": false
+   },
+   "back": {
+    "date": null,
+    "fromName": "",
+    "fromCode": null,
+    "toName": "",
+    "toCode": null,
+    "departTime": null,
+    "arriveTime": null,
+    "arriveDayOffset": 0,
+    "airline": "",
+    "number": "",
+    "booked": false
+   }
+  },
+  "logistics": [
+   {
+    "id": "lg_bus",
+    "kind": "other",
+    "title": "הסעה מאורגנת לכל הטיול",
+    "detail": "אוטובוס צמוד ל-35 איש. לוודא חגורות בכל המושבים וכיסאות בטיחות לתינוקות ולפעוטות. עם קבוצה בגודל הזה כל עצירה מוסיפה 10–15 דקות.",
+    "link": null,
+    "day": null
+   },
+   {
+    "id": "lg_food",
+    "kind": "other",
+    "title": "אוכל: מאורגן לקבוצה בנפרד",
+    "detail": "כל הארוחות מסודרות על ידי מי שאחראי על האוכל, ולכן אין במסלול תחנות אוכל. בטביליסי יש בית חב״ד ומסעדות כשרות; בבקוריאני, בבורג׳ומי ובאחלציחה אין.",
+    "link": "https://chabadtbilisi.ge/en/faq/",
+    "day": null
+   },
+   {
+    "id": "lg_ski",
+    "kind": "booking",
+    "title": "גודאורי: להחליט על הסקי שבוע לפני",
+    "detail": "האתר נסגר בשנים האחרונות ב-16–19 באפריל. לבדוק באתר המפעיל אילו רכבלים פועלים ב-13.4, ולסכם עם המארגן מראש מה עושים אם האתר סגור או הכביש חסום.",
+    "link": "https://mta.ski/en",
+    "day": 2
+   },
+   {
+    "id": "lg_road",
+    "kind": "other",
+    "title": "הדרך הצבאית לגודאורי: לבדוק בבוקר",
+    "detail": "הקטע שאחרי גודאורי נסגר לפעמים באפריל בגלל סכנת מפולות שלג. הקטע מטביליסי עד גודאורי נמצא לפניו. מצב הכבישים מתפרסם בדף של רשות הדרכים.",
+    "link": "https://www.facebook.com/georoad.ge",
+    "day": 2
+   },
+   {
+    "id": "lg_baths",
+    "kind": "booking",
+    "title": "מרחצאות הגופרית: כמה חדרים פרטיים במקביל",
+    "detail": "הוזמנו מראש. החדר הגדול ביותר מתאים לכשמונה איש, אז צריך כמה חדרים באותה שעה, ולחלק מראש מי בכל חדר.",
+    "link": "https://wander-lush.org/tbilisi-georgia-gulos-thermal-spa-bath-blog-review/",
+    "day": 1
+   },
+   {
+    "id": "lg_season",
+    "kind": "booking",
+    "title": "לאשר מול המארגן מה פועל באמצע אפריל",
+    "detail": "ארבעה דברים תלויים בשלג ובעונה: הרכבל בבקוריאני (העונה שם נגמרת בסוף מרץ), הג׳יפים ל-2,800 מטר, הדרך לאגם טבצקורי, והרפטינג (תחילת עונה, מים קרים, גיל מינימום). לכל אחד מהם יש חלופה ביום שלו.",
+    "link": null,
+    "day": null
+   },
+   {
+    "id": "lg_syn",
+    "kind": "booking",
+    "title": "לתאם את פתיחת בית הכנסת באחלציחה",
+    "detail": "אין מניין קבוע והמפתח אצל משפחה מקומית. לתאם ליום חמישי אחר הצהריים.",
+    "link": "https://georgia.travel/akhaltsikhe-synagogue",
+    "day": 4
+   },
+   {
+    "id": "lg_shabbat",
+    "kind": "other",
+    "title": "שבת בבקוריאני: 19:29 עד 20:32",
+    "detail": "הדלקת נרות ביום שישי 16.4 ב-19:29, צאת השבת ב-20:32, לפי לוח Hebcal לבקוריאני. שבת הגדול. לא נמצא עירוב. חוזרים מבורג׳ומי ביום שישי עד 16:00.",
+    "link": "https://www.hebcal.com/shabbat?geo=pos&latitude=41.75&longitude=43.53&tzid=Asia/Tbilisi&gy=2027&gm=4&gd=16",
+    "day": 5
+   },
+   {
+    "id": "lg_cold",
+    "kind": "other",
+    "title": "לבוש: אביב בטביליסי, חורף בהרים",
+    "detail": "בטביליסי 16–18 מעלות ביום. בגודאורי ובבקוריאני כ-5–10 ביום ומתחת לאפס בלילה, עם שלג בגבהים ובוץ בכפר. מעיל, כובע ונעליים סגורות לכל אחד, כולל התינוקות.",
+    "link": null,
+    "day": null
+   },
+   {
+    "id": "lg_end",
+    "kind": "other",
+    "title": "יום ראשון: מסיימים ב-19:00 בטביליסי",
+    "detail": "הפעילות המשותפת מסתיימת ב-19:00, ומשם כל משפחה ממשיכה לטיסה שלה. מבקוריאני לטביליסי כשלוש שעות ורבע באוטובוס: יוצאים עד 15:45.",
+    "link": null,
+    "day": 7
+   }
+  ],
+  "diary": {},
+  "stage": "summary"
+ }
+}

@@ -1,0 +1,579 @@
+{
+ "title": "מהזריחה לאלמוגים: ים המלח, הנגב ואילת",
+ "description": "ארבעה ימים בחורף, ראשון עד רביעי, שני חברים ברכב מתל אביב, קצב עמוס: נחל ערוגות, זריחה במצדה, מכתש רמון, הקניון האדום ואילת. נבנה ב-16.12.2026; שעות ומחירים עלולים להשתנות.",
+ "builtAt": "2026-12-16",
+ "countries": [
+  "ישראל"
+ ],
+ "styles": [
+  "friends",
+  "nature",
+  "adventure",
+  "car",
+  "packed"
+ ],
+ "trip": {
+  "destination": "ים המלח, הנגב ואילת",
+  "title": null,
+  "daysCount": 4,
+  "preferences": {
+   "party": "friends",
+   "pace": "packed",
+   "transport": "car",
+   "interests": [
+    "nature",
+    "hiking",
+    "beach",
+    "nightlife"
+   ],
+   "budget": null
+  },
+  "days": [
+   {
+    "number": 1,
+    "title": "נחל במדבר וציפה בים המלח",
+    "stops": [
+     "p_06726b7c",
+     "p_bf4fb5ff",
+     "p_2cc85cdc"
+    ],
+    "base": {
+     "name": "עין בוקק",
+     "searchArea": "Ein Bokek, Israel",
+     "lat": 31.2,
+     "lng": 35.3625
+    },
+    "nightSeparate": false,
+    "nightSkipped": false,
+    "startTime": "08:00"
+   },
+   {
+    "number": 2,
+    "title": "זריחה במצדה, לילה במכתש",
+    "stops": [
+     "p_d194bab2",
+     "p_2d53a3f4",
+     "p_3840cf4b",
+     "p_fb755f67",
+     "p_b8dc374f",
+     "p_43752ba2"
+    ],
+    "base": {
+     "name": "מצפה רמון",
+     "searchArea": "Mitzpe Ramon, Israel",
+     "lat": 30.6097,
+     "lng": 34.8011
+    },
+    "nightSeparate": false,
+    "nightSkipped": false,
+    "startTime": "05:00"
+   },
+   {
+    "number": 3,
+    "title": "מהמכתש לקניון האדום",
+    "stops": [
+     "p_682e5662",
+     "p_7fd7bb56",
+     "p_78ccaadc",
+     "p_c11961d8"
+    ],
+    "base": {
+     "name": "אילת",
+     "searchArea": "Eilat, Israel",
+     "lat": 29.5535,
+     "lng": 34.9545
+    },
+    "nightSeparate": false,
+    "nightSkipped": false,
+    "startTime": "07:30"
+   },
+   {
+    "number": 4,
+    "title": "שונית, תמנע והביתה",
+    "stops": [
+     "p_72bd80a6",
+     "p_e8043e4e",
+     "p_1845ff75"
+    ],
+    "base": {
+     "name": "אילת",
+     "searchArea": "Eilat, Israel",
+     "lat": 29.5535,
+     "lng": 34.9545
+    },
+    "nightSeparate": false,
+    "nightSkipped": false,
+    "startTime": "08:30"
+   }
+  ],
+  "places": {
+   "p_06726b7c": {
+    "id": "p_06726b7c",
+    "lookup": "Qumran",
+    "priority": "spare",
+    "note": "אם יצאתם מאוחר, מדלגים כאן: לנחל ערוגות צריך להיכנס עד 13:00",
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/c/c1/Kumeran4.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "sourceUrl": "https://en.wikipedia.org/wiki/Qumran",
+    "status": "in_trip",
+    "name": "קומראן",
+    "area": "צפון ים המלח",
+    "category": "culture",
+    "description": "המערות שבהן נמצאו מגילות ים המלח, עם תצפית על המצוק והים.",
+    "durationMinutes": 60,
+    "lat": 31.7414,
+    "lng": 35.4592
+   },
+   "p_bf4fb5ff": {
+    "id": "p_bf4fb5ff",
+    "lookup": "Nahal Arugot",
+    "priority": "must",
+    "note": "בחורף סוגרים ב-16:00, כניסה עד 13:00. להזמין מראש באתר רשות הטבע. 31 ₪ למבוגר",
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/33/Nahal_Arugot_Stream_%28151422213%29.jpeg/960px-Nahal_Arugot_Stream_%28151422213%29.jpeg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Nahal_Arugot_Stream_(151422213).jpeg",
+    "status": "in_trip",
+    "name": "נחל ערוגות",
+    "area": "עין גדי",
+    "category": "nature",
+    "description": "הליכה לאורך נחל זורם בלב המדבר, עם בריכות ומפל נסתר.",
+    "durationMinutes": 150,
+    "anchor": true,
+    "lat": 31.4558,
+    "lng": 35.3839,
+    "entry": {
+     "last": "13:00",
+     "closes": "16:00",
+     "season": "winter",
+     "source": "https://www.parks.org.il/reserve-park/%D7%A9%D7%9E%D7%95%D7%A8%D7%AA-%D7%98%D7%91%D7%A2-%D7%A2%D7%99%D7%9F-%D7%92%D7%93%D7%99/",
+     "confirmed": true
+    }
+   },
+   "p_2cc85cdc": {
+    "id": "p_2cc85cdc",
+    "lookup": "Ein Bokek beach",
+    "priority": "must",
+    "note": "לא להתגלח באותו יום. בחורף מחשיך סביב 17:00",
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/35/Ein_Bokek_beach_20180706-1.jpg/960px-Ein_Bokek_beach_20180706-1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ein_Bokek_beach_20180706-1.jpg",
+    "status": "in_trip",
+    "name": "ציפה בים המלח, חוף עין בוקק",
+    "area": "עין בוקק",
+    "category": "nature",
+    "description": "חוף חול מסודר וחינמי, ציפה לקראת השקיעה מול הרי מואב.",
+    "durationMinutes": 90,
+    "lat": 31.2003,
+    "lng": 35.364
+   },
+   "p_d194bab2": {
+    "id": "p_d194bab2",
+    "lookup": "Masada",
+    "priority": "must",
+    "note": "הכניסה ממזרח. השביל נפתח כשעה לפני הזריחה; להזמין מראש ולקחת פנס ומים. 37 ₪ למבוגר",
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/14/Israel-2013-Aerial_21-Masada.jpg/960px-Israel-2013-Aerial_21-Masada.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Israel-2013-Aerial_21-Masada.jpg",
+    "status": "in_trip",
+    "name": "זריחה במצדה דרך שביל הנחש",
+    "area": "מצדה",
+    "category": "nature",
+    "description": "עלייה ברגל לפני הזריחה, ואז סיור בארמונות של הורדוס כשעוד ריק.",
+    "durationMinutes": 210,
+    "anchor": true,
+    "lat": 31.312,
+    "lng": 35.363,
+    "light": "sunrise",
+    "lightLead": 75,
+    "entry": {
+     "last": null,
+     "closes": "16:00",
+     "season": "winter",
+     "source": "https://www.parks.org.il/reserve-park/%D7%92%D7%9F-%D7%9C%D7%90%D7%95%D7%9E%D7%99-%D7%9E%D7%A6%D7%93%D7%94/",
+     "confirmed": true
+    }
+   },
+   "p_2d53a3f4": {
+    "id": "p_2d53a3f4",
+    "lookup": "Ein Avdat National Park",
+    "priority": "must",
+    "note": "מהכניסה התחתונה הלוך וחזור. בחורף כניסה אחרונה למסלול הקצר 14:30. להזמין מראש, 31 ₪",
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/55/4891_%D7%9E%D7%91%D7%98_%D7%9E%D7%9C%D7%9E%D7%A2%D7%9C%D7%94_%D7%A2%D7%9C_%D7%A2%D7%99%D7%9F_%D7%A2%D7%91%D7%93%D7%AA.jpg/960px-4891_%D7%9E%D7%91%D7%98_%D7%9E%D7%9C%D7%9E%D7%A2%D7%9C%D7%94_%D7%A2%D7%9C_%D7%A2%D7%99%D7%9F_%D7%A2%D7%91%D7%93%D7%AA.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:4891_%D7%9E%D7%91%D7%98_%D7%9E%D7%9C%D7%9E%D7%A2%D7%9C%D7%94_%D7%A2%D7%9C_%D7%A2%D7%99%D7%9F_%D7%A2%D7%91%D7%93%D7%AA.jpg",
+    "status": "in_trip",
+    "name": "עין עבדת",
+    "area": "מדרשת בן גוריון",
+    "category": "nature",
+    "description": "קניון לבן עמוק עם בריכות מים ומעיין בלב הר הנגב.",
+    "durationMinutes": 90,
+    "anchor": true,
+    "lat": 30.8317,
+    "lng": 34.7707,
+    "entry": {
+     "last": "14:30",
+     "closes": "16:00",
+     "season": "winter",
+     "source": "https://www.parks.org.il/reserve-park/%D7%92%D7%9F-%D7%9C%D7%90%D7%95%D7%9E%D7%99-%D7%A2%D7%99%D7%9F-%D7%A2%D7%91%D7%93%D7%AA/",
+     "confirmed": true
+    }
+   },
+   "p_3840cf4b": {
+    "id": "p_3840cf4b",
+    "lookup": "Ben-Gurion's Tomb",
+    "priority": "spare",
+    "note": "חינם, נסיעה קצרה מעין עבדת",
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/67/Sde-Boker_Tomb_62-0885-002_9466a.jpg/960px-Sde-Boker_Tomb_62-0885-002_9466a.jpg",
+    "sourceUrl": "https://he.wikipedia.org/wiki/גן_לאומי_קבר_בן-גוריון",
+    "status": "in_trip",
+    "name": "קבר בן גוריון ותצפית נחל צין",
+    "area": "מדרשת בן גוריון",
+    "category": "culture",
+    "description": "גן שקט על שפת המצוק, עם יעלים ונוף פתוח לנחל צין.",
+    "durationMinutes": 40,
+    "lat": 30.8481,
+    "lng": 34.7822
+   },
+   "p_fb755f67": {
+    "id": "p_fb755f67",
+    "lookup": "Avdat National Park",
+    "priority": "spare",
+    "note": "לבדוק שעת סגירה. אם עייפים מהזריחה, מוותרים ונחים במלון עד השקיעה",
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cb/Avdat_260914_03.jpg/960px-Avdat_260914_03.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Avdat_260914_03.jpg",
+    "status": "in_trip",
+    "name": "גן לאומי עבדת",
+    "area": "הר הנגב",
+    "category": "culture",
+    "description": "עיר נבטית על ראש גבעה, ממש על הדרך למצפה רמון.",
+    "durationMinutes": 60,
+    "lat": 30.7943,
+    "lng": 34.7748
+   },
+   "p_b8dc374f": {
+    "id": "p_b8dc374f",
+    "lookup": "Makhtesh Ramon",
+    "priority": "must",
+    "note": "בחורף השקיעה סביב 16:40. קר שם בערב, לקחת מעיל",
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f7/Mitzpe_Ramon_Mitzpe_Ramon_Crater_with_black_rocks_%2815453728405%29.jpg/960px-Mitzpe_Ramon_Mitzpe_Ramon_Crater_with_black_rocks_%2815453728405%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Mitzpe_Ramon_Mitzpe_Ramon_Crater_with_black_rocks_(15453728405).jpg",
+    "status": "in_trip",
+    "name": "שקיעה על שפת מכתש רמון",
+    "area": "מצפה רמון",
+    "category": "nature",
+    "description": "הטיילת על שפת המכתש, ליד מרכז המבקרים, כשהאור נהיה כתום.",
+    "durationMinutes": 75,
+    "lat": 30.6082,
+    "lng": 34.8067,
+    "light": "sunset"
+   },
+   "p_43752ba2": {
+    "id": "p_43752ba2",
+    "lookup": "Makhtesh Ramon stargazing",
+    "priority": "must",
+    "note": "להזמין מדריך מראש ולתאם נקודת מפגש. הכי יפה בלילה בלי ירח מלא",
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d5/Perseids_meteor_over_HaHubarot_lookout_near_Ezuz%2C_western_Negev_desert%2C_Israel.jpg/960px-Perseids_meteor_over_HaHubarot_lookout_near_Ezuz%2C_western_Negev_desert%2C_Israel.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Perseids_meteor_over_HaHubarot_lookout_near_Ezuz,_western_Negev_desert,_Israel.jpg",
+    "status": "in_trip",
+    "name": "תצפית כוכבים במכתש רמון",
+    "area": "מצפה רמון",
+    "category": "nature",
+    "description": "מהשמיים החשוכים בארץ: תצפית עם מדריך וטלסקופ.",
+    "durationMinutes": 90,
+    "evening": true,
+    "lat": 30.6097,
+    "lng": 34.8011
+   },
+   "p_682e5662": {
+    "id": "p_682e5662",
+    "lookup": "HaMinsara",
+    "priority": "spare",
+    "note": "מסלול קצר וקל, חינם",
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4b/%D7%94%D7%9E%D7%A0%D7%A1%D7%A8%D7%94_%D7%91%D7%9E%D7%9B%D7%AA%D7%A9_%D7%A8%D7%9E%D7%95%D7%9F.jpg/960px-%D7%94%D7%9E%D7%A0%D7%A1%D7%A8%D7%94_%D7%91%D7%9E%D7%9B%D7%AA%D7%A9_%D7%A8%D7%9E%D7%95%D7%9F.jpg",
+    "sourceUrl": "https://he.wikipedia.org/wiki/המנסרה",
+    "status": "in_trip",
+    "name": "המנסרה",
+    "area": "מכתש רמון",
+    "category": "nature",
+    "description": "גבעה של אבנים שנראות כמו קורות עץ מנוסרות.",
+    "durationMinutes": 40,
+    "lat": 30.6181,
+    "lng": 34.8402
+   },
+   "p_7fd7bb56": {
+    "id": "p_7fd7bb56",
+    "lookup": "Ein Saharonim",
+    "priority": "must",
+    "note": "לצאת מכאן עד 11:30, כדי להגיע לקניון האדום באור. לבדוק שהדרך פנימה מתאימה לרכב שלכם",
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/32/Makhtesh-ramon-ein-saharonim-a.jpg/960px-Makhtesh-ramon-ein-saharonim-a.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Makhtesh-ramon-ein-saharonim-a.jpg",
+    "status": "in_trip",
+    "name": "עין סהרונים",
+    "area": "מכתש רמון",
+    "category": "nature",
+    "description": "המקום הנמוך במכתש: מעיין, צמחייה ובעלי חיים ליד דרך הבשמים.",
+    "durationMinutes": 90,
+    "lat": 30.6061,
+    "lng": 34.9382
+   },
+   "p_78ccaadc": {
+    "id": "p_78ccaadc",
+    "lookup": "Red Canyon",
+    "priority": "must",
+    "note": "המסלול הקצר, כשעה, חינם. לבדוק לפני היציאה שכביש 12 פתוח ושאין אזהרת שיטפונות",
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/03/Israel_Red_Canyon_5.jpg/960px-Israel_Red_Canyon_5.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Israel_Red_Canyon_5.jpg",
+    "status": "in_trip",
+    "name": "הקניון האדום",
+    "area": "הרי אילת",
+    "category": "nature",
+    "description": "קניון צר באדום וסגול, עם סולמות וידיות אחיזה.",
+    "durationMinutes": 75,
+    "anchor": true,
+    "lat": 29.6812,
+    "lng": 34.8755
+   },
+   "p_c11961d8": {
+    "id": "p_c11961d8",
+    "lookup": "Eilat promenade",
+    "priority": "must",
+    "note": "הבילוי של הטיול: כאן כדאי להישאר ערים",
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5a/Eilat_night_hotels_2016.jpg/960px-Eilat_night_hotels_2016.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Eilat_night_hotels_2016.jpg",
+    "status": "in_trip",
+    "name": "ערב בטיילת אילת",
+    "area": "אילת",
+    "category": "city",
+    "description": "ברים, מוזיקה והליכה על המים לאורך החוף הצפוני.",
+    "durationMinutes": 120,
+    "evening": true,
+    "lat": 29.5488,
+    "lng": 34.9632
+   },
+   "p_72bd80a6": {
+    "id": "p_72bd80a6",
+    "lookup": "Coral Beach Nature Reserve",
+    "priority": "must",
+    "note": "לאמת שעות ומחיר לפני שמגיעים (לפי מדריך: מ-9:00, 35 ₪). אפשר לשכור ציוד במקום",
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/da/Corals_in_Eilat_coral_reef_nature_reserve_1.jpg/960px-Corals_in_Eilat_coral_reef_nature_reserve_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Corals_in_Eilat_coral_reef_nature_reserve_1.jpg",
+    "status": "in_trip",
+    "name": "שנורקל בחוף האלמוגים",
+    "area": "אילת",
+    "category": "nature",
+    "description": "שונית צבעונית ממש ליד החוף, עם גשרים מעל האלמוגים.",
+    "durationMinutes": 120,
+    "lat": 29.5098,
+    "lng": 34.9225,
+    "entry": {
+     "last": null,
+     "closes": "18:00",
+     "season": null,
+     "source": "https://www.karamel.co.il/%D7%97%D7%95%D7%A3_%D7%90%D7%9C%D7%9E%D7%95%D7%92%D7%99%D7%9D.asp",
+     "confirmed": false
+    }
+   },
+   "p_e8043e4e": {
+    "id": "p_e8043e4e",
+    "lookup": "Timna Park",
+    "priority": "must",
+    "note": "סוגרים ב-16:00. אם עייפים, זו התחנה שמוותרים עליה",
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/02/Mushroom_in_Timna_Park_in_summer_2011_%281%29.JPG/960px-Mushroom_in_Timna_Park_in_summer_2011_%281%29.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Mushroom_in_Timna_Park_in_summer_2011_(1).JPG",
+    "status": "in_trip",
+    "name": "פארק תמנע",
+    "area": "הערבה",
+    "category": "nature",
+    "description": "עמודי שלמה, הפטרייה ומכרות נחושת עתיקים, ברכב בין התחנות.",
+    "durationMinutes": 150,
+    "lat": 29.7804,
+    "lng": 34.9801,
+    "entry": {
+     "last": null,
+     "closes": "16:00",
+     "season": null,
+     "source": "https://parktimna.co.il/before-visit/",
+     "confirmed": true
+    }
+   },
+   "p_1845ff75": {
+    "id": "p_1845ff75",
+    "lookup": "Yotvata",
+    "priority": "spare",
+    "note": "ממש על כביש 90",
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/09/Yotvata006.jpg/960px-Yotvata006.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Yotvata006.jpg",
+    "status": "in_trip",
+    "name": "עצירה ביוטבתה",
+    "area": "הערבה",
+    "category": "food",
+    "description": "גלידה ושוקו לפני הדרך הארוכה הביתה.",
+    "durationMinutes": 20,
+    "lat": 29.8953,
+    "lng": 35.0607
+   },
+   "p_0472b1db": {
+    "id": "p_0472b1db",
+    "lookup": "Nahal David",
+    "priority": "normal",
+    "note": "המפל נסגר אחרי השיטפון במאי 2025, ולא מצאתי אישור שנפתח. לכן בחרתי בנחל ערוגות",
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8c/Nahal-david-david-waterfall.JPG/960px-Nahal-david-david-waterfall.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Nahal-david-david-waterfall.JPG",
+    "status": "suggested",
+    "name": "נחל דוד",
+    "area": "עין גדי",
+    "category": "nature",
+    "description": "המסלול המוכר של עין גדי, עם מפל דוד בסופו.",
+    "durationMinutes": 90,
+    "lat": 31.471,
+    "lng": 35.389
+   },
+   "p_d509083c": {
+    "id": "p_d509083c",
+    "lookup": "Underwater Observatory Eilat",
+    "priority": "normal",
+    "note": "חלופה לשנורקל ביום סגרירי",
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a4/PikiWiki_Israel_8126_underwater_observatory_in_eilat.jpg/960px-PikiWiki_Israel_8126_underwater_observatory_in_eilat.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:PikiWiki_Israel_8126_underwater_observatory_in_eilat.jpg",
+    "status": "suggested",
+    "name": "המצפה התת-ימי באילת",
+    "area": "אילת",
+    "category": "culture",
+    "description": "לראות את השונית בלי להירטב, וגם כרישים וצבי ים.",
+    "durationMinutes": 150,
+    "lat": 29.5041,
+    "lng": 34.9192
+   }
+  },
+  "destinationSpots": [
+   {
+    "name": "עין בוקק",
+    "lat": 31.2,
+    "lng": 35.3625
+   },
+   {
+    "name": "מצפה רמון",
+    "lat": 30.6097,
+    "lng": 34.8011
+   },
+   {
+    "name": "אילת",
+    "lat": 29.5535,
+    "lng": 34.9545
+   }
+  ],
+  "origin": "תל אביב",
+  "startDate": null,
+  "startMonth": "2027-01",
+  "datesOpen": false,
+  "travelers": {
+   "adults": 2,
+   "children": 0,
+   "childAges": []
+  },
+  "arrival": {
+   "name": "תל אביב",
+   "searchArea": "Tel Aviv, Israel",
+   "lat": 32.078,
+   "lng": 34.79
+  },
+  "departure": {
+   "name": "תל אביב",
+   "searchArea": "Tel Aviv, Israel",
+   "lat": 32.078,
+   "lng": 34.79
+  },
+  "landingTime": null,
+  "takeoffTime": null,
+  "searchArea": null,
+  "stays": {},
+  "lodgingBrief": null,
+  "attractionsBrief": null,
+  "slotBriefs": {},
+  "observance": {
+   "shabbat": true,
+   "holidays": true,
+   "arriveHoursBefore": 3,
+   "outMinutes": 30,
+   "walkKm": 4,
+   "manualCandle": null,
+   "manualEnds": null,
+   "startWeekday": 0
+  },
+  "flights": {
+   "out": {
+    "date": null,
+    "fromName": "",
+    "fromCode": null,
+    "toName": "",
+    "toCode": null,
+    "departTime": null,
+    "arriveTime": null,
+    "arriveDayOffset": 0,
+    "airline": "",
+    "number": "",
+    "booked": false
+   },
+   "back": {
+    "date": null,
+    "fromName": "",
+    "fromCode": null,
+    "toName": "",
+    "toCode": null,
+    "departTime": null,
+    "arriveTime": null,
+    "arriveDayOffset": 0,
+    "airline": "",
+    "number": "",
+    "booked": false
+   }
+  },
+  "logistics": [
+   {
+    "id": "l_weather",
+    "kind": "other",
+    "title": "לבדוק תחזית ושיטפונות יום לפני",
+    "detail": "בחורף נחלים וקניונים נסגרים אחרי גשם: נחל ערוגות, עין עבדת והקניון האדום. לבדוק גם שכביש 12 פתוח.",
+    "link": "https://www.parks.org.il/",
+    "day": null
+   },
+   {
+    "id": "l_arugot",
+    "kind": "booking",
+    "title": "להזמין כניסה לנחל ערוגות",
+    "detail": "כניסה עד 13:00 בחורף.",
+    "link": "https://www.parks.org.il/reserve-park/%D7%A9%D7%9E%D7%95%D7%A8%D7%AA-%D7%98%D7%91%D7%A2-%D7%A2%D7%99%D7%9F-%D7%92%D7%93%D7%99/",
+    "day": 1
+   },
+   {
+    "id": "l_masada",
+    "kind": "booking",
+    "title": "להזמין כניסה למצדה בשביל הנחש",
+    "detail": "לבדוק את שעת הזריחה בתאריך שלכם ולהגיע כחצי שעה לפני שהשביל נפתח.",
+    "link": "https://www.parks.org.il/reserve-park/%D7%92%D7%9F-%D7%9C%D7%90%D7%95%D7%9E%D7%99-%D7%9E%D7%A6%D7%93%D7%94/",
+    "day": 2
+   },
+   {
+    "id": "l_avdat",
+    "kind": "booking",
+    "title": "להזמין כניסה לעין עבדת",
+    "detail": "המסלול הקצר, מהכניסה התחתונה.",
+    "link": "https://www.parks.org.il/reserve-park/%D7%92%D7%9F-%D7%9C%D7%90%D7%95%D7%9E%D7%99-%D7%A2%D7%99%D7%9F-%D7%A2%D7%91%D7%93%D7%AA/",
+    "day": 2
+   },
+   {
+    "id": "l_stars",
+    "kind": "booking",
+    "title": "להזמין תצפית כוכבים עם מדריך",
+    "detail": "מצפה רמון, אחרי 20:00. לבחור לילה בלי ירח מלא.",
+    "link": null,
+    "day": 2
+   },
+   {
+    "id": "l_timna",
+    "kind": "booking",
+    "title": "לבדוק שעות ומחיר בפארק תמנע ובחוף האלמוגים",
+    "detail": "לא מצאתי מחיר מאומת לתמנע, והדף הרשמי של חוף האלמוגים לא נפתח.",
+    "link": "https://parktimna.co.il/before-visit/",
+    "day": 4
+   }
+  ],
+  "diary": {},
+  "stage": "attractions"
+ }
+}

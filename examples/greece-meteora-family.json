@@ -1,0 +1,1328 @@
+{
+ "title": "יוון למשפחה: אתונה, דלפי, מטאורה ונאפליון",
+ "description": "שמונה ימים במאי, חמישי עד חמישי, הורים וארבעה ילדים בני 8–17 ברכב שכור: האקרופוליס, שבת בתיסיו ליד בית הכנסת, דלפי, יומיים במטאורה עם שביל הנזירים ושקיעה, תרמופילאי, נאפליון, מיקנה ואפידאורוס. שומרי שבת, אוכל כשר בלבד: דירות עם מטבח ומסעדות כשרות באתונה. נבנה ב-19.12.2026 לפי שעות קיץ 2026; שעות ומחירים עלולים להשתנות.",
+ "builtAt": "2026-12-19",
+ "countries": [
+  "יוון"
+ ],
+ "styles": [
+  "family",
+  "nature",
+  "culture",
+  "car",
+  "shabbat"
+ ],
+ "trip": {
+  "destination": "יוון: אתונה, מטאורה והפלופונס",
+  "title": "יוון למשפחה: אתונה, דלפי, מטאורה ונאפליון",
+  "daysCount": 8,
+  "preferences": {
+   "party": "family",
+   "pace": "balanced",
+   "transport": "car",
+   "carDays": null,
+   "interests": [
+    "nature",
+    "hiking",
+    "culture",
+    "city"
+   ],
+   "diet": "kosher",
+   "budget": "mid"
+  },
+  "days": [
+   {
+    "number": 1,
+    "title": "נוחתים באתונה: ערב מתחת לאקרופוליס",
+    "stops": [
+     "g_prom",
+     "g_gostijo",
+     "g_areo"
+    ],
+    "base": {
+     "name": "אתונה (תיסיו)",
+     "searchArea": "Thissio, Athens, Greece",
+     "lat": 37.9765,
+     "lng": 23.7195
+    },
+    "nightSeparate": false,
+    "nightSkipped": false,
+    "startTime": null
+   },
+   {
+    "number": 2,
+    "title": "האקרופוליס וקניות לשבוע",
+    "stops": [
+     "g_acro",
+     "g_kgroc",
+     "g_parakalo",
+     "g_museum",
+     "g_super"
+    ],
+    "base": {
+     "name": "אתונה (תיסיו)",
+     "searchArea": "Thissio, Athens, Greece",
+     "lat": 37.9765,
+     "lng": 23.7195
+    },
+    "nightSeparate": false,
+    "nightSkipped": false,
+    "startTime": "07:40"
+   },
+   {
+    "number": 3,
+    "title": "שבת באתונה, ברגל",
+    "stops": [
+     "g_shul",
+     "g_philo",
+     "g_thissio"
+    ],
+    "base": {
+     "name": "אתונה (תיסיו)",
+     "searchArea": "Thissio, Athens, Greece",
+     "lat": 37.9765,
+     "lng": 23.7195
+    },
+    "nightSeparate": false,
+    "nightSkipped": false,
+    "startTime": "08:45"
+   },
+   {
+    "number": 4,
+    "title": "דלפי, וצפונה למטאורה",
+    "stops": [
+     "g_arachova",
+     "g_delphi",
+     "g_deck"
+    ],
+    "base": {
+     "name": "קסטרקי (מטאורה)",
+     "searchArea": "Kastraki, Kalambaka, Greece",
+     "lat": 39.7147,
+     "lng": 21.617
+    },
+    "nightSeparate": false,
+    "nightSkipped": false,
+    "startTime": "07:45"
+   },
+   {
+    "number": 5,
+    "title": "מטאורה: שביל הנזירים, מנזרים ושקיעה",
+    "stops": [
+     "g_trail",
+     "g_trinity",
+     "g_meteoron",
+     "g_varlaam",
+     "g_psaro"
+    ],
+    "base": {
+     "name": "קסטרקי (מטאורה)",
+     "searchArea": "Kastraki, Kalambaka, Greece",
+     "lat": 39.7147,
+     "lng": 21.617
+    },
+    "nightSeparate": false,
+    "nightSkipped": false,
+    "startTime": "08:30"
+   },
+   {
+    "number": 6,
+    "title": "דרומה: תרמופילאי ומבצר פלמידי",
+    "stops": [
+     "g_stephen",
+     "g_thermo",
+     "g_palamidi",
+     "g_nafold"
+    ],
+    "base": {
+     "name": "נאפליון",
+     "searchArea": "Nafplio, Greece",
+     "lat": 37.5665,
+     "lng": 22.799
+    },
+    "nightSeparate": false,
+    "nightSkipped": false,
+    "startTime": "08:50"
+   },
+   {
+    "number": 7,
+    "title": "מיקנה, אפידאורוס והים",
+    "stops": [
+     "g_mycenae",
+     "g_epidaurus",
+     "g_karathona",
+     "g_arvanitia"
+    ],
+    "base": {
+     "name": "נאפליון",
+     "searchArea": "Nafplio, Greece",
+     "lat": 37.5665,
+     "lng": 22.799
+    },
+    "nightSeparate": false,
+    "nightSkipped": false,
+    "startTime": "08:45"
+   },
+   {
+    "number": 8,
+    "title": "התעלה, מבצר אחרון וטיסה",
+    "stops": [
+     "g_canal",
+     "g_acrocorinth",
+     "g_corinth",
+     "g_last"
+    ],
+    "base": {
+     "name": "נאפליון",
+     "searchArea": "Nafplio, Greece",
+     "lat": 37.5665,
+     "lng": 22.799
+    },
+    "nightSeparate": false,
+    "nightSkipped": false,
+    "startTime": "08:30"
+   }
+  ],
+  "places": {
+   "g_prom": {
+    "id": "g_prom",
+    "name": "הטיילת שמתחת לאקרופוליס",
+    "area": "אתונה",
+    "category": "city",
+    "description": "מדרחוב רחב שמקיף את גבעת האקרופוליס מתיסיו עד המוזיאון: נגנים, דוכנים, והפרתנון מעל הראש כל הדרך. הליכה ראשונה לשחרר רגליים אחרי הטיסה.",
+    "durationMinutes": 45,
+    "lat": 37.9703,
+    "lng": 23.7225,
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b9/20100410_athina009.JPG/960px-20100410_athina009.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "sourceUrl": null,
+    "status": "in_trip",
+    "lookup": "Apostolou Pavlou, Athens",
+    "priority": "spare",
+    "note": "חינם, שטוח, כקילומטר וחצי לכל האורך."
+   },
+   "g_gostijo": {
+    "id": "g_gostijo",
+    "name": "ארוחת ערב כשרה: Gostijo",
+    "area": "אתונה",
+    "category": "food",
+    "description": "המסעדה הבשרית של בית חב״ד ברובע פסירי: מטבח ספרדי-יווני, עשר דקות הליכה מהדירה.",
+    "durationMinutes": 75,
+    "lat": 37.9786,
+    "lng": 23.7243,
+    "imageUrl": null,
+    "sourceUrl": "https://www.chabad.gr/restaurant",
+    "status": "in_trip",
+    "lookup": "Gostijo, Aisopou 10, Athens",
+    "priority": "must",
+    "eats": {
+     "kosher": true
+    },
+    "note": "בשרי, גלאט מהדרין בהשגחת הרב מנדל הנדל, לפי אתר חב״ד אתונה. ראשון–חמישי 13:30–21:30, הזמנה אחרונה 21:00; סגור בשישי ובשבת. כדאי להזמין שולחן ל-8."
+   },
+   "g_areo": {
+    "id": "g_areo",
+    "name": "שקיעה על סלע האראופגוס",
+    "area": "אתונה",
+    "category": "nature",
+    "description": "סלע חשוף ממש מתחת לשער האקרופוליס, עם כל אתונה פרושה מסביב. בשקיעה יושבים כאן עשרות אנשים, והפרתנון נדלק מאחור.",
+    "durationMinutes": 45,
+    "lat": 37.9723,
+    "lng": 23.7236,
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/0/0d/Areopagus_hill.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "sourceUrl": null,
+    "status": "in_trip",
+    "lookup": "Areopagus",
+    "anchor": true,
+    "priority": "must",
+    "light": "sunset",
+    "note": "חינם ופתוח תמיד. הסלע חלק ואין מעקה: נעלי ספורט, ולהחזיק יד לקטן."
+   },
+   "g_sounion": {
+    "id": "g_sounion",
+    "name": "מקדש פוסידון בכף סוניון",
+    "area": "סוניון",
+    "category": "culture",
+    "description": "",
+    "durationMinutes": 75,
+    "lat": 37.6502,
+    "lng": 24.0246,
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/45/Greece_Cape_Sounion_BW_2017-10-09_10-12-43.jpg/960px-Greece_Cape_Sounion_BW_2017-10-09_10-12-43.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "sourceUrl": "https://hh.gr/en/destinations/sounion/",
+    "status": "suggested",
+    "lookup": "Temple of Poseidon, Sounion",
+    "entry": {
+     "last": null,
+     "closes": null,
+     "season": "summer",
+     "source": "https://hh.gr/en/destinations/sounion/",
+     "confirmed": true
+    },
+    "backupDay": 1,
+    "note": "במקום הערב באתונה, ישר משדה התעופה (כ-45 דקות נסיעה): עמודי שיש על צוק מעל הים, בשקיעה. פתוח מ-9:30 עד השקיעה, 20 אירו. Gostijo נסגר לפני שחוזרים, אז ארוחת הערב מהקניות. משם כשעה וחצי לדירה."
+   },
+   "g_lyca": {
+    "id": "g_lyca",
+    "name": "הר ליקבטוס ברכבל",
+    "area": "אתונה",
+    "category": "nature",
+    "description": "",
+    "durationMinutes": 75,
+    "lat": 37.9819,
+    "lng": 23.7433,
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6d/%CE%9B%CF%85%CE%BA%CE%B1%CE%B2%CE%B7%CF%84%CF%84%CF%8C%CF%82_-_Mount_Lycabettus.jpg/960px-%CE%9B%CF%85%CE%BA%CE%B1%CE%B2%CE%B7%CF%84%CF%84%CF%8C%CF%82_-_Mount_Lycabettus.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "sourceUrl": "https://www.lycabettushill.com/cable-car",
+    "status": "suggested",
+    "lookup": "Mount Lycabettus",
+    "backupDay": 1,
+    "note": "במקום האראופגוס, אם לא רוצים סלע חלק עם ילדים: רכבל בתוך ההר לנקודה הגבוהה בעיר. יוצא כל חצי שעה מרחוב אריסטיפו; המחיר לא אומת (10–13 אירו הלוך ושוב)."
+   },
+   "g_acro": {
+    "id": "g_acro",
+    "name": "האקרופוליס",
+    "area": "אתונה",
+    "category": "culture",
+    "description": "הפרתנון, הקריאטידות ושער הפרופילאה, על גבעה מעל העיר. נכנסים עם הפתיחה ב-8:00: האור רך, השיש עוד לא לוהט, והקבוצות הגדולות מגיעות רק בתשע וחצי.",
+    "durationMinutes": 150,
+    "lat": 37.9715,
+    "lng": 23.7257,
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2c/1029_Acropolis_of_Athens_in_Greece_at_night_Photo_by_Giles_Laurent.jpg/960px-1029_Acropolis_of_Athens_in_Greece_at_night_Photo_by_Giles_Laurent.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "sourceUrl": "https://hh.gr/en/destinations/acropolis-of-athens/",
+    "status": "in_trip",
+    "lookup": "Acropolis of Athens",
+    "anchor": true,
+    "priority": "must",
+    "entry": {
+     "last": "19:40",
+     "closes": "20:00",
+     "season": "summer",
+     "source": "https://hh.gr/en/destinations/acropolis-of-athens/",
+     "confirmed": true
+    },
+    "note": "30 אירו למבוגר. מחיר מלא למבוגר; לפי דיווחים מ-2025, ילדים עד 18 נכנסים חינם גם אם אינם אזרחי האיחוד, עם דרכון. לוודא באתר לפני שקונים. כרטיס עם שעת כניסה, לקנות מראש. אין צל ואין מים למעלה."
+   },
+   "g_kgroc": {
+    "id": "g_kgroc",
+    "name": "מכולת כשרה בבית חב״ד",
+    "area": "אתונה",
+    "category": "city",
+    "description": "בקומת הקרקע של בית חב״ד: בשר, גבינות, לחם, יין וחלות. כאן קונים את מה שאין בסופר רגיל, לשבת ולחמישה ימים בדרכים.",
+    "durationMinutes": 30,
+    "lat": 37.9786,
+    "lng": 23.7243,
+    "imageUrl": null,
+    "sourceUrl": "https://www.chabad.gr/restaurant",
+    "status": "in_trip",
+    "lookup": "Chabad of Athens, Aisopou 10",
+    "priority": "must",
+    "eats": {
+     "kosher": true
+    },
+    "note": "ראשון–חמישי 10:00–20:00, שישי 10:00–14:00, לפי אתר חב״ד (ייתכן שלא עדכני). אפשר להזמין מראש ב-e-kosher.gr. מחוץ לאתונה אין אוכל כשר: לקנות בנדיבות, ולהביא צידנית."
+   },
+   "g_parakalo": {
+    "id": "g_parakalo",
+    "name": "צהריים חלביים: Parakalo",
+    "area": "אתונה",
+    "category": "food",
+    "description": "בית קפה ומסעדה חלבית רחוב אחד מהמכולת: פיצה, פסטה, סלטים וקפה.",
+    "durationMinutes": 60,
+    "lat": 37.979,
+    "lng": 23.7238,
+    "imageUrl": null,
+    "sourceUrl": "https://www.chabad.gr/restaurant",
+    "status": "in_trip",
+    "lookup": "Parakalo, Mikonos 18, Athens",
+    "priority": "spare",
+    "eats": {
+     "kosher": true
+    },
+    "note": "חלבי, חלב ישראל, באותה השגחה. שישי 8:00–15:00; שני–חמישי 8:00–21:30; במוצאי שבת נפתח שעה אחרי צאת השבת עד חצות, למלווה מלכה."
+   },
+   "g_museum": {
+    "id": "g_museum",
+    "name": "מוזיאון האקרופוליס",
+    "area": "אתונה",
+    "category": "culture",
+    "description": "הפסלים המקוריים מההר, בבניין זכוכית שרצפתו שקופה מעל חפירות. הקומה העליונה בנויה בגודל הפרתנון ומביטה אליו. ממוזג, וזה מורגש אחרי הבוקר בשמש.",
+    "durationMinutes": 90,
+    "lat": 37.9684,
+    "lng": 23.7285,
+    "imageUrl": null,
+    "sourceUrl": "https://archaeologicalmuseums.culture.gov.gr/en/museum/5df34af3deca5e2d79e8c1d1",
+    "status": "in_trip",
+    "lookup": "Acropolis Museum",
+    "priority": "spare",
+    "entry": {
+     "last": "21:30",
+     "closes": "22:00",
+     "season": "summer",
+     "source": "https://archaeologicalmuseums.culture.gov.gr/en/museum/5df34af3deca5e2d79e8c1d1",
+     "confirmed": true
+    },
+    "note": "20 אירו. בשישי פתוח עד 22:00, אבל אתם יוצאים הרבה לפני שבת. כללי הכניסה לילדים שאינם מהאיחוד לא אומתו."
+   },
+   "g_super": {
+    "id": "g_super",
+    "name": "קניות לשבוע: סופרמרקט",
+    "area": "אתונה",
+    "category": "city",
+    "description": "סופר גדול ליד מוזיאון האקרופוליס: ירקות, פירות, ביצים, פסטה, שתייה ומים לשבת ולדרך.",
+    "durationMinutes": 60,
+    "lat": 37.9676,
+    "lng": 23.7301,
+    "imageUrl": null,
+    "sourceUrl": null,
+    "status": "in_trip",
+    "lookup": "AB Vassilopoulos, Athanasiou Diakou 8, Athens",
+    "priority": "must",
+    "note": "סניף AB Vassilopoulos ברחוב אתנסיו דיאקו 8; השעות (שישי בערך 8:00–21:00) לא אומתו, לבדוק באתר הרשת. ביום ראשון הסופרים ביוון סגורים, אז מה שלא קונים היום יחכה לקלמבקה ביום שני."
+   },
+   "g_agora": {
+    "id": "g_agora",
+    "name": "האגורה העתיקה ומקדש הפייסטוס",
+    "area": "אתונה",
+    "category": "culture",
+    "description": "",
+    "durationMinutes": 75,
+    "lat": 37.9747,
+    "lng": 23.722,
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b8/Agora_-_Ath%C3%A8nes_%28GRA1%29_-_2022-03-26_-_97.jpg/960px-Agora_-_Ath%C3%A8nes_%28GRA1%29_-_2022-03-26_-_97.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "sourceUrl": "https://hh.gr/en/?p=8667",
+    "status": "suggested",
+    "lookup": "Ancient Agora of Athens",
+    "entry": {
+     "last": "19:10",
+     "closes": "19:30",
+     "season": "summer",
+     "source": "https://hh.gr/en/?p=8667",
+     "confirmed": true
+    },
+    "backupDay": 2,
+    "note": "במקום המוזיאון, למי שמעדיף להישאר בחוץ: כיכר השוק של אתונה העתיקה, עם המקדש היווני השמור ביותר בעולם. 20 אירו. יש עצים וצל, וזה חמש דקות מהדירה."
+   },
+   "g_garden": {
+    "id": "g_garden",
+    "name": "הגן הלאומי וחילופי המשמר",
+    "area": "אתונה",
+    "category": "nature",
+    "description": "",
+    "durationMinutes": 60,
+    "lat": 37.9732,
+    "lng": 23.7375,
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d0/%CE%95%CE%B8%CE%BD%CE%B9%CE%BA%CF%8C%CF%82_%CE%9A%CE%AE%CF%80%CE%BF%CF%82.jpg/960px-%CE%95%CE%B8%CE%BD%CE%B9%CE%BA%CF%8C%CF%82_%CE%9A%CE%AE%CF%80%CE%BF%CF%82.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "sourceUrl": "https://www.cityofathens.gr/en/who/national-garden/",
+    "status": "suggested",
+    "lookup": "National Garden, Athens",
+    "backupDay": 2,
+    "note": "במקום המוזיאון, אם הילדים עייפים מאבנים: גן מוצל עם ברווזים וצבים, חינם, ולידו חיילי המשמר בחצאיות שמתחלפים בכל שעה עגולה מול הפרלמנט."
+   },
+   "g_shul": {
+    "id": "g_shul",
+    "name": "תפילת שבת בבית הכנסת בית שלום",
+    "area": "אתונה",
+    "category": "culture",
+    "description": "בית הכנסת הפעיל של קהילת אתונה, חזית שיש לבנה ברחוב שקט. ממול עומד בית הכנסת הישן עץ חיים, שנפתח רק בחגים.",
+    "durationMinutes": 150,
+    "lat": 37.9783,
+    "lng": 23.7189,
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/72/The_entrance_to_the_Synagogue_Beth_Shalom_in_Athens_on_March_20%2C_2020.jpg/960px-The_entrance_to_the_Synagogue_Beth_Shalom_in_Athens_on_March_20%2C_2020.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "sourceUrl": "https://athjcom.gr/",
+    "status": "in_trip",
+    "lookup": "Beth Shalom Synagogue, Melidoni 5, Athens",
+    "priority": "must",
+    "note": "חייבים לתאם מראש דרך הטופס באתר הקהילה, עם צילום דרכון, כמה ימים לפני. שעות התפילה לא מפורסמות: לשאול בתיאום. להביא דרכונים."
+   },
+   "g_philo": {
+    "id": "g_philo",
+    "name": "טיול שבת: גבעת פילופפוס והפניקס",
+    "area": "אתונה",
+    "category": "nature",
+    "description": "גבעה מיוערת מול האקרופוליס, עם שבילי אבן מתפתלים בין אורנים. בראש: אנדרטת פילופפוס והתצפית הטובה בעיר על הפרתנון, ובדרך חזרה הפניקס, המדרגה שממנה נאמו באספת העם.",
+    "durationMinutes": 120,
+    "lat": 37.9673,
+    "lng": 23.7214,
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/75/Philopappos_monument.jpg/960px-Philopappos_monument.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "sourceUrl": null,
+    "status": "in_trip",
+    "lookup": "Philopappos Hill",
+    "anchor": true,
+    "priority": "must",
+    "note": "חינם ופתוח תמיד. לולאה של כ-3 ק״מ מהדירה, עלייה מתונה. לקחת מים מהבית."
+   },
+   "g_thissio": {
+    "id": "g_thissio",
+    "name": "אחר הצהריים בטיילת תיסיו",
+    "area": "אתונה",
+    "category": "city",
+    "description": "הקטע הצפוני של המדרחוב, מול האגורה: אמני רחוב, ילדים על קורקינטים ונוף פתוח לאקרופוליס. מקום לשבת על ספסל ולתת ליום לעבור.",
+    "durationMinutes": 60,
+    "lat": 37.976,
+    "lng": 23.7205,
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f0/Ilia_Poulopoulou_Thiseio.jpg/960px-Ilia_Poulopoulou_Thiseio.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "sourceUrl": null,
+    "status": "in_trip",
+    "lookup": "Thissio, Athens",
+    "priority": "spare",
+    "note": "חמש דקות מהדירה."
+   },
+   "g_chabadshul": {
+    "id": "g_chabadshul",
+    "name": "מניין בבית חב״ד",
+    "area": "אתונה",
+    "category": "culture",
+    "description": "",
+    "durationMinutes": 150,
+    "lat": 37.9786,
+    "lng": 23.7243,
+    "imageUrl": null,
+    "sourceUrl": "https://www.chabad.gr/restaurant",
+    "status": "suggested",
+    "lookup": "Chabad of Athens, Aisopou 10",
+    "backupDay": 3,
+    "note": "במקום בית שלום, אם התיאום עם הקהילה לא אושר בזמן: בבית חב״ד ברובע פסירי יש תפילות שבת משלו. לוודא שעות כשמזמינים את סעודות השבת."
+   },
+   "g_anaf": {
+    "id": "g_anaf",
+    "name": "סמטאות אנפיוטיקה ופלאקה",
+    "area": "אתונה",
+    "category": "city",
+    "description": "",
+    "durationMinutes": 90,
+    "lat": 37.9722,
+    "lng": 23.7283,
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/6/6a/Anafiotika.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "sourceUrl": null,
+    "status": "suggested",
+    "lookup": "Anafiotika",
+    "backupDay": 3,
+    "note": "במקום גבעת פילופפוס, למי שרוצה סמטאות ולא יער: שכונה לבנה קטנה שנראית כמו אי, צמודה לסלע האקרופוליס, ומתחתיה רחובות פלאקה. חינם, כקילומטר וחצי מהדירה לכל כיוון."
+   },
+   "g_arachova": {
+    "id": "g_arachova",
+    "name": "עצירה באראכובה",
+    "area": "אראכובה",
+    "category": "city",
+    "description": "עיירת הרים תלויה על מדרון הפרנסוס, עשר דקות לפני דלפי: מגדל שעון על סלע ורחוב ראשי אחד. מקום למתוח רגליים אחרי שעתיים נסיעה.",
+    "durationMinutes": 30,
+    "lat": 38.4797,
+    "lng": 22.5867,
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5c/GR-arachova.jpg/960px-GR-arachova.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "sourceUrl": null,
+    "status": "in_trip",
+    "lookup": "Arachova",
+    "priority": "spare",
+    "note": "החניה ברחוב הראשי צפופה: יש מגרש גדול יותר בקצה הכפר."
+   },
+   "g_delphi": {
+    "id": "g_delphi",
+    "name": "דלפי: המקדש של האורקל",
+    "area": "דלפי",
+    "category": "culture",
+    "description": "כאן היה \"טבור העולם\" של היוונים: דרך קדושה שמטפסת בין אוצרות ערי המדינה למקדש אפולו, לתיאטרון ולאצטדיון, עם עמק של עצי זית עד הים מתחת. במוזיאון: הרכב מברונזה והספינקס.",
+    "durationMinutes": 180,
+    "lat": 38.4824,
+    "lng": 22.501,
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d5/Delphi%2C_Greece_-_panoramio.jpg/960px-Delphi%2C_Greece_-_panoramio.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "sourceUrl": "https://hh.gr/en/?p=4795",
+    "status": "in_trip",
+    "lookup": "Delphi Archaeological Site",
+    "anchor": true,
+    "priority": "must",
+    "entry": {
+     "last": "19:40",
+     "closes": "20:00",
+     "season": "summer",
+     "source": "https://hh.gr/en/?p=4795",
+     "confirmed": true
+    },
+    "note": "20 אירו לאתר ולמוזיאון יחד. מחיר מלא למבוגר; לפי דיווחים מ-2025, ילדים עד 18 נכנסים חינם גם אם אינם אזרחי האיחוד, עם דרכון. לוודא באתר לפני שקונים. העלייה לאצטדיון תלולה, כ-700 מ׳ לכל כיוון. להתחיל באתר לפני שמתחמם, ואז המוזיאון הממוזג."
+   },
+   "g_deck": {
+    "id": "g_deck",
+    "name": "שקיעה ראשונה מול הסלעים",
+    "area": "מטאורה",
+    "category": "nature",
+    "description": "מרפסת הסלע הראשית על כביש המנזרים: כל העמק, המנזרים על ראשי העמודים, והשמש יורדת מאחוריהם. המבט הראשון על מטאורה, אם מגיעים בזמן.",
+    "durationMinutes": 45,
+    "lat": 39.7205,
+    "lng": 21.6347,
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7c/Meteora%27s_monastery_2.jpg/960px-Meteora%27s_monastery_2.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "sourceUrl": null,
+    "status": "in_trip",
+    "lookup": "Meteora Observation Deck",
+    "priority": "spare",
+    "light": "sunset",
+    "note": "חניה לכמה רכבים בלבד בצד הכביש: להגיע חצי שעה לפני. מחר יש שקיעה נוספת, אז אם הדרך התארכה מוותרים בלי צער."
+   },
+   "g_tholos": {
+    "id": "g_tholos",
+    "name": "התולוס של אתנה פרונאיה",
+    "area": "דלפי",
+    "category": "culture",
+    "description": "",
+    "durationMinutes": 30,
+    "lat": 38.4802,
+    "lng": 22.5079,
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b6/Delphi_tholos_cazzul.JPG/960px-Delphi_tholos_cazzul.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "sourceUrl": null,
+    "status": "suggested",
+    "lookup": "Tholos of Delphi",
+    "backupDay": 4,
+    "note": "במקום אראכובה: המקדש העגול עם שלושת העמודים, הצילום המוכר ביותר של דלפי. הוא עומד מתחת לכביש, עשר דקות הליכה מהאתר הראשי, והכניסה אליו חופשית."
+   },
+   "g_livadia": {
+    "id": "g_livadia",
+    "name": "מעיינות קריה בליבדיה",
+    "area": "ליבדיה",
+    "category": "nature",
+    "description": "",
+    "durationMinutes": 40,
+    "lat": 38.432,
+    "lng": 22.874,
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7e/%CE%9B%CE%B9%CE%B2%CE%B1%CE%B4%CE%B5%CE%B9%CE%AC_1722-Pano.jpg/960px-%CE%9B%CE%B9%CE%B2%CE%B1%CE%B4%CE%B5%CE%B9%CE%AC_1722-Pano.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "sourceUrl": null,
+    "status": "suggested",
+    "lookup": "Krya Springs, Livadeia",
+    "backupDay": 4,
+    "note": "במקום אראכובה, אם הילדים צריכים הפסקה מוקדמת יותר: נחל, מפלונים וגלגלי מים בלב העיר, על הדרך מאתונה לדלפי. חינם."
+   },
+   "g_trail": {
+    "id": "g_trail",
+    "name": "מסלול: השביל העתיק לאגיה טריאדה",
+    "area": "מטאורה",
+    "category": "nature",
+    "description": "שביל אבן מרוצף שהנזירים עלו בו מאות שנים: מתחיל מאחורי הכנסייה הביזנטית של קלמבקה ומטפס ביער בין קירות הסלע עד רגלי המנזר. כך מגיעים למטאורה ברגל ולא דרך חניון.",
+    "durationMinutes": 100,
+    "lat": 39.7092,
+    "lng": 21.6308,
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/32/%D0%9C%D0%B5%D1%82%D0%B5%D0%BE%D1%80%D0%B0_-_panoramio_%2814%29.jpg/960px-%D0%9C%D0%B5%D1%82%D0%B5%D0%BE%D1%80%D0%B0_-_panoramio_%2814%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "sourceUrl": "https://www.travel.gr/en/experiences-ee/activities-en/a-guide-to-hiking-and-climbing-around-meteora/",
+    "status": "in_trip",
+    "lookup": "Church of the Dormition, Kalambaka",
+    "priority": "must",
+    "note": "כ-2.2 ק״מ לכל כיוון, עלייה רצופה של כ-400 מ׳, כשעה למעלה ו-40 דקות חזרה: 4.4 ק״מ בסך הכול. מוצל ברובו. מי שלא עולה נוסע ברכב ופוגש למעלה."
+   },
+   "g_trinity": {
+    "id": "g_trinity",
+    "name": "מנזר אגיה טריאדה",
+    "area": "מטאורה",
+    "category": "culture",
+    "description": "המנזר שעומד לבדו על עמוד סלע, זה מהסרט של ג׳יימס בונד. מהמרפסת רואים את קלמבקה ישר מתחת.",
+    "durationMinutes": 45,
+    "lat": 39.7139,
+    "lng": 21.6372,
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/76/1_meteora_holy_trinity_2026.jpg/960px-1_meteora_holy_trinity_2026.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "sourceUrl": "https://visitmeteora.travel/monasteries-opening-hours-and-days/",
+    "status": "in_trip",
+    "lookup": "Monastery of the Holy Trinity, Meteora",
+    "priority": "spare",
+    "entry": {
+     "last": null,
+     "closes": "16:00",
+     "season": "summer",
+     "source": "https://visitmeteora.travel/monasteries-opening-hours-and-days/",
+     "confirmed": false
+    },
+    "note": "5 אירו לאדם במזומן. נפתח ב-10:00, סגור בחמישי. כ-140 מדרגות חצובות בסלע. לבוש: מכנסיים ארוכים לגברים, חצאית מתחת לברך וכתפיים מכוסות לנשים."
+   },
+   "g_meteoron": {
+    "id": "g_meteoron",
+    "name": "המטאורון הגדול",
+    "area": "מטאורה",
+    "category": "culture",
+    "description": "הגדול והגבוה במנזרים, 600 מטר מעל העמק: מטבח עתיק מפויח, חדר גולגלות הנזירים, מגדל הרשת שבה העלו פעם אנשים ואספקה, וכנסייה מכוסה ציורי קיר.",
+    "durationMinutes": 90,
+    "lat": 39.7267,
+    "lng": 21.6268,
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/08/Megalo_Meteoro_panorama.jpg/960px-Megalo_Meteoro_panorama.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "sourceUrl": "https://visitmeteora.travel/monasteries-opening-hours-and-days/",
+    "status": "in_trip",
+    "lookup": "Great Meteoron Monastery",
+    "anchor": true,
+    "priority": "must",
+    "entry": {
+     "last": "14:30",
+     "closes": "15:00",
+     "season": "summer",
+     "source": "https://visitmeteora.travel/monasteries-opening-hours-and-days/",
+     "confirmed": false
+    },
+    "note": "5 אירו לאדם במזומן. 9:30–15:00, סגור בשלישי. יותר מ-300 מדרגות. אותו קוד לבוש; בכניסה משאילים בד לעטיפה."
+   },
+   "g_varlaam": {
+    "id": "g_varlaam",
+    "name": "מנזר ורלעם",
+    "area": "מטאורה",
+    "category": "culture",
+    "description": "חמש דקות מהמטאורון, ושקט ממנו: חבית יין ענקית של 12,000 ליטר, מגדל המנוף, ומרפסת עם המבט הטוב ביותר על המטאורון עצמו.",
+    "durationMinutes": 60,
+    "lat": 39.7257,
+    "lng": 21.6301,
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/86/%CE%9C%CE%BF%CE%BD%CE%AE_%CE%92%CE%B1%CF%81%CE%BB%CE%B1%CE%AC%CE%BC_%CE%9C%CE%B5%CF%84%CE%B5%CF%8E%CF%81%CF%89%CE%BD_%CE%B1%CF%80%CF%8C_%CE%BA%CE%AC%CF%84%CF%89.jpg/960px-%CE%9C%CE%BF%CE%BD%CE%AE_%CE%92%CE%B1%CF%81%CE%BB%CE%B1%CE%AC%CE%BC_%CE%9C%CE%B5%CF%84%CE%B5%CF%8E%CF%81%CF%89%CE%BD_%CE%B1%CF%80%CF%8C_%CE%BA%CE%AC%CF%84%CF%89.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "sourceUrl": "https://visitmeteora.travel/monasteries-opening-hours-and-days/",
+    "status": "in_trip",
+    "lookup": "Varlaam Monastery",
+    "priority": "spare",
+    "entry": {
+     "last": null,
+     "closes": "16:00",
+     "season": "summer",
+     "source": "https://visitmeteora.travel/monasteries-opening-hours-and-days/",
+     "confirmed": false
+    },
+    "note": "5 אירו במזומן. 9:00–16:00, סגור בשישי. כ-195 מדרגות."
+   },
+   "g_psaro": {
+    "id": "g_psaro",
+    "name": "שקיעה בפסרופטרה",
+    "area": "מטאורה",
+    "category": "nature",
+    "description": "מדף סלע שטוח מול העמק: רוסאנו, ורלעם והמטאורון בשורה, והשמש שוקעת ביניהם. הרגע שבשבילו באים למטאורה.",
+    "durationMinutes": 45,
+    "lat": 39.7178,
+    "lng": 21.638,
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c5/Kastraki1.jpg/960px-Kastraki1.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "sourceUrl": null,
+    "status": "in_trip",
+    "lookup": "Psaropetra Lookout, Meteora",
+    "priority": "must",
+    "light": "sunset",
+    "note": "חינם. חניה לכמה רכבים בצד הכביש, להגיע 40 דקות לפני. אין מעקה: להשגיח על הקטנים."
+   },
+   "g_theopetra": {
+    "id": "g_theopetra",
+    "name": "מערת תאופטרה",
+    "area": "קלמבקה",
+    "category": "culture",
+    "description": "",
+    "durationMinutes": 75,
+    "lat": 39.6817,
+    "lng": 21.6817,
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/52/%CE%A3%CF%80%CE%AE%CE%BB%CE%B1%CE%B9%CE%BF_%CE%98%CE%B5%CF%8C%CF%80%CE%B5%CF%84%CF%81%CE%B1%CF%82.jpg/960px-%CE%A3%CF%80%CE%AE%CE%BB%CE%B1%CE%B9%CE%BF_%CE%98%CE%B5%CF%8C%CF%80%CE%B5%CF%84%CF%81%CE%B1%CF%82.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "sourceUrl": null,
+    "status": "suggested",
+    "lookup": "Theopetra Cave",
+    "backupDay": 5,
+    "note": "במקום ורלעם, או ביום גשום: מערה שאנשים גרו בה 130 אלף שנה, עם הקיר הבנוי העתיק בעולם ומוזיאון קטן. רבע שעה מקלמבקה. נפתחה מחדש ב-2025: כל יום חוץ משלישי, 8:30–15:30, כ-5 אירו. לוודא לפני שנוסעים."
+   },
+   "g_mushroom": {
+    "id": "g_mushroom",
+    "name": "מוזיאון הטבע והפטריות",
+    "area": "קלמבקה",
+    "category": "culture",
+    "description": "",
+    "durationMinutes": 60,
+    "lat": 39.7016,
+    "lng": 21.623,
+    "imageUrl": null,
+    "sourceUrl": "https://visitmeteora.travel/meteora-natural-history-museum-and-mushroom-museum/",
+    "status": "suggested",
+    "lookup": "Natural History Museum of Meteora and Mushroom Museum",
+    "backupDay": 5,
+    "note": "במקום ורלעם, לילדים שמיצו מנזרים, או בגשם: פוחלצים של חיות האזור ואולם שלם של פטריות, בקלמבקה. שני–שישי 9:00–17:00, 7 אירו."
+   },
+   "g_roussanou": {
+    "id": "g_roussanou",
+    "name": "מנזר רוסאנו",
+    "area": "מטאורה",
+    "category": "culture",
+    "description": "",
+    "durationMinutes": 40,
+    "lat": 39.7218,
+    "lng": 21.6319,
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6d/Meteora_-_Rousanou_Monastery_1.jpg/960px-Meteora_-_Rousanou_Monastery_1.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "sourceUrl": "https://visitmeteora.travel/monasteries-opening-hours-and-days/",
+    "status": "suggested",
+    "lookup": "Roussanou Monastery",
+    "backupDay": 5,
+    "note": "במקום אגיה טריאדה, למי שלא עלה ברגל: מנזר נזירות קטן על סלע צר, שמגיעים אליו בגשר. פחות מדרגות (כ-140). 9:00–16:30, סגור ברביעי, 5 אירו במזומן."
+   },
+   "g_stephen": {
+    "id": "g_stephen",
+    "name": "מנזר אגיוס סטפנוס",
+    "area": "מטאורה",
+    "category": "culture",
+    "description": "המנזר היחיד בלי מדרגות: גשר קטן מהחניה. היה סגור אתמול, ונפתח ב-9:00, בדיוק בדרך החוצה. מבט אחרון על העמק מהמרפסת.",
+    "durationMinutes": 40,
+    "lat": 39.7093,
+    "lng": 21.6391,
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5d/Moni_Agiou_Stephanou_BW_2017-10-07_10-59-13.jpg/960px-Moni_Agiou_Stephanou_BW_2017-10-07_10-59-13.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "sourceUrl": "https://visitmeteora.travel/monasteries-opening-hours-and-days/",
+    "status": "in_trip",
+    "lookup": "Monastery of St. Stephen, Meteora",
+    "priority": "spare",
+    "entry": {
+     "last": null,
+     "closes": "13:30",
+     "season": "summer",
+     "source": "https://visitmeteora.travel/monasteries-opening-hours-and-days/",
+     "confirmed": false
+    },
+    "note": "5 אירו במזומן. 9:00–13:30 ושוב 15:30–17:30, סגור בשני. לא להתעכב: לפניכם חמש שעות נסיעה."
+   },
+   "g_thermo": {
+    "id": "g_thermo",
+    "name": "תרמופילאי: ליאונידס והמפל החם",
+    "area": "תרמופילאי",
+    "category": "nature",
+    "description": "המעבר שבו עצרו 300 הספרטנים את הצבא הפרסי: פסל ליאונידס על הכביש, ומולו גבעת הקרב האחרון. חמש דקות משם נשפך נחל של מים חמים, והילדים נכנסים בבגד ים באמצע יום נסיעה.",
+    "durationMinutes": 75,
+    "lat": 38.7964,
+    "lng": 22.5367,
+    "imageUrl": null,
+    "sourceUrl": "https://hh.gr/en/destinations/thermopylae/",
+    "status": "in_trip",
+    "lookup": "Thermopylae",
+    "priority": "must",
+    "note": "האנדרטה חינם ופתוחה תמיד. המעיינות חינם ולא מוסדרים: מים גופריתיים בכ-40 מעלות, בלי מציל ובלי מלתחות. להרחיק ילדים מהנביעה החמה ביותר; בגדי ים ומגבות בהישג יד."
+   },
+   "g_palamidi": {
+    "id": "g_palamidi",
+    "name": "מבצר פלמידי",
+    "area": "נאפליון",
+    "category": "culture",
+    "description": "מבצר ונציאני על צוק 216 מטר מעל העיר: שמונה בסטיונים, חומות שמטפסים עליהן, תא הכלא של קולוקוטרוניס, ומפרץ שלם מתחת. מגרש משחקים של אבן לילדים בכל גיל.",
+    "durationMinutes": 90,
+    "lat": 37.5617,
+    "lng": 22.8047,
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/1/17/Palamidi_fortress_%28Nafplio%2C_Greece%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "sourceUrl": "https://hh.gr/en/?p=8200",
+    "status": "in_trip",
+    "lookup": "Palamidi",
+    "anchor": true,
+    "priority": "must",
+    "entry": {
+     "last": "19:40",
+     "closes": "20:00",
+     "season": "summer",
+     "source": "https://hh.gr/en/?p=8200",
+     "confirmed": true
+    },
+    "note": "היום, 18 במאי, הכניסה לאתרי המדינה חינם (יום המוזיאונים הבין-לאומי); ביום רגיל 20 אירו. עולים ברכב עד השער, עשר דקות מהעיר. לקראת ערב האור יפה והחום נשבר."
+   },
+   "g_nafold": {
+    "id": "g_nafold",
+    "name": "ערב בעיר העתיקה של נאפליון",
+    "area": "נאפליון",
+    "category": "city",
+    "description": "סמטאות שיש עם בוגנוויליה, כיכר סינטגמה מרוצפת ומוארת, וטיילת הנמל מול מבצר הבורדזי שבים. העיר היפה ביוון היבשתית, ובערב כולם ברחוב.",
+    "durationMinutes": 60,
+    "lat": 37.5661,
+    "lng": 22.7975,
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ab/%CE%94%CE%B7%CE%BC%CE%B1%CF%81%CF%87%CE%B5%CE%AF%CE%BF_%CE%9D%CE%B1%CF%85%CF%80%CE%BB%CE%AF%CE%BF%CF%85%2C_Nafplio_Town_Hall.jpg/960px-%CE%94%CE%B7%CE%BC%CE%B1%CF%81%CF%87%CE%B5%CE%AF%CE%BF_%CE%9D%CE%B1%CF%85%CF%80%CE%BB%CE%AF%CE%BF%CF%85%2C_Nafplio_Town_Hall.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "sourceUrl": null,
+    "status": "in_trip",
+    "lookup": "Syntagma Square, Nafplio",
+    "priority": "spare",
+    "evening": true,
+    "note": "הכול ברגל מהדירה."
+   },
+   "g_centre": {
+    "id": "g_centre",
+    "name": "מרכז המבקרים של תרמופילאי",
+    "area": "תרמופילאי",
+    "category": "culture",
+    "description": "",
+    "durationMinutes": 45,
+    "lat": 38.7967,
+    "lng": 22.5352,
+    "imageUrl": null,
+    "sourceUrl": "https://culture.lamia.gr/en/node/128",
+    "status": "suggested",
+    "lookup": "Thermopylae Innovative Centre of Historical Information",
+    "backupDay": 6,
+    "note": "במקום המפל החם, בגשם או אם לא רוצים להירטב: סרט תלת-ממד ומסכי מגע על הקרב, ליד הפסל. 9:00–17:00, 3 אירו (העמוד של העירייה בלי תאריך: לוודא)."
+   },
+   "g_akro": {
+    "id": "g_akro",
+    "name": "תצפית אקרונאפליה",
+    "area": "נאפליון",
+    "category": "nature",
+    "description": "",
+    "durationMinutes": 40,
+    "lat": 37.5641,
+    "lng": 22.7975,
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cd/The_view_from_Palamidi_Castle.jpg/960px-The_view_from_Palamidi_Castle.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "sourceUrl": null,
+    "status": "suggested",
+    "lookup": "Akronafplia",
+    "backupDay": 6,
+    "note": "במקום פלמידי, אם הגעתם אחרי 18:30: המבצר התחתון, מעל העיר העתיקה. חינם ופתוח, עם מבט על הבורדזי, המפרץ ופלמידי מעל. את פלמידי עצמו אפשר אז לעשות מחר לפני הים."
+   },
+   "g_mycenae": {
+    "id": "g_mycenae",
+    "name": "מיקנה: שער האריות",
+    "area": "מיקנה",
+    "category": "culture",
+    "description": "העיר של אגממנון, בת 3,300 שנה: שער האריות, חומות מאבנים בגודל מכונית, בור מים תת-קרקעי שיורדים אליו עם פנס, וקבר הכוורת הענקי \"אוצר אטראוס\" שהקול מהדהד בו.",
+    "durationMinutes": 120,
+    "lat": 37.7308,
+    "lng": 22.7561,
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e2/Path_upto_the_Lion_Gate%2C_Mycenae_%2828693130016%29.jpg/960px-Path_upto_the_Lion_Gate%2C_Mycenae_%2828693130016%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "sourceUrl": "https://hh.gr/en/?p=2364",
+    "status": "in_trip",
+    "lookup": "Mycenae",
+    "priority": "must",
+    "entry": {
+     "last": "19:40",
+     "closes": "20:00",
+     "season": "summer",
+     "source": "https://hh.gr/en/?p=2364",
+     "confirmed": true
+    },
+    "note": "20 אירו לאתר, לאוצר אטראוס ולמוזיאון. מחיר מלא למבוגר; לפי דיווחים מ-2025, ילדים עד 18 נכנסים חינם גם אם אינם אזרחי האיחוד, עם דרכון. לוודא באתר לפני שקונים. באתר משרד התרבות נכתב בדצמבר 2026 שהמוזיאון סגור לעבודות: לבדוק. להביא פנס לבור המים. אין צל."
+   },
+   "g_epidaurus": {
+    "id": "g_epidaurus",
+    "name": "התיאטרון של אפידאורוס",
+    "area": "אפידאורוס",
+    "category": "culture",
+    "description": "תיאטרון של 14,000 מקומות, שלם כמעט כמו ביום שנבנה. אחד עומד במרכז הבמה ומפיל מטבע, והשאר שומעים אותו מהשורה העליונה. הילדים יעשו את הניסוי עשר פעמים.",
+    "durationMinutes": 100,
+    "lat": 37.5961,
+    "lng": 23.0792,
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5b/The_great_theater_of_Epidaurus%2C_designed_by_Polykleitos_the_Younger_in_the_4th_century_BC%2C_Sanctuary_of_Asklepeios_at_Epidaurus%2C_Greece_%2814015010416%29.jpg/960px-The_great_theater_of_Epidaurus%2C_designed_by_Polykleitos_the_Younger_in_the_4th_century_BC%2C_Sanctuary_of_Asklepeios_at_Epidaurus%2C_Greece_%2814015010416%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "sourceUrl": "https://hh.gr/en/?p=2352",
+    "status": "in_trip",
+    "lookup": "Ancient Theatre of Epidaurus",
+    "anchor": true,
+    "priority": "must",
+    "entry": {
+     "last": "19:40",
+     "closes": "20:00",
+     "season": "summer",
+     "source": "https://hh.gr/en/?p=2352",
+     "confirmed": true
+    },
+    "note": "20 אירו לתיאטרון, למקדש אסקלפיוס ולמוזיאון. מחיר מלא למבוגר; לפי דיווחים מ-2025, ילדים עד 18 נכנסים חינם גם אם אינם אזרחי האיחוד, עם דרכון. לוודא באתר לפני שקונים. יש חורשת אורנים מוצלת לפיקניק ליד החניה."
+   },
+   "g_karathona": {
+    "id": "g_karathona",
+    "name": "חוף קרתונה",
+    "area": "נאפליון",
+    "category": "nature",
+    "description": "מפרץ חול רחב ורדוד מאחורי פלמידי, עשר דקות נסיעה מהעיר: מים שקטים, מקום לרוץ. אחרי בוקר של אבנים עתיקות.",
+    "durationMinutes": 90,
+    "lat": 37.545,
+    "lng": 22.823,
+    "imageUrl": null,
+    "sourceUrl": null,
+    "status": "in_trip",
+    "lookup": "Karathona Beach",
+    "priority": "spare",
+    "note": "חינם, חניה גדולה. במאי המים עוד קרירים, בסביבות 19–20 מעלות. שביל החוף מהעיר לקרתונה נסגר במפולת בדצמבר 2025 ועדיין בשיקום: מגיעים ברכב."
+   },
+   "g_arvanitia": {
+    "id": "g_arvanitia",
+    "name": "טיילת ארבניטיה לפני השקיעה",
+    "area": "נאפליון",
+    "category": "nature",
+    "description": "שביל מרוצף שמקיף את הצוק של אקרונאפליה ממש מעל המים, מהנמל עד חוף ארבניטיה: צבר, סלעים אדומים וים פתוח. ההליכה הקלה והיפה של נאפליון.",
+    "durationMinutes": 45,
+    "lat": 37.5628,
+    "lng": 22.7985,
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cd/The_view_from_Palamidi_Castle.jpg/960px-The_view_from_Palamidi_Castle.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "sourceUrl": "https://www.tovima.com/travel/revitalization-begins-on-the-iconic-arvanitia-trail-in-nafplio/",
+    "status": "in_trip",
+    "lookup": "Arvanitia Promenade, Nafplio",
+    "priority": "spare",
+    "light": "sunset",
+    "note": "כקילומטר, שטוח, חינם. ההמשך מעבר לחוף ארבניטיה סגור בגלל המפולת."
+   },
+   "g_bourtzi": {
+    "id": "g_bourtzi",
+    "name": "שיט למבצר הבורדזי",
+    "area": "נאפליון",
+    "category": "culture",
+    "description": "",
+    "durationMinutes": 60,
+    "lat": 37.5697,
+    "lng": 22.7905,
+    "imageUrl": null,
+    "sourceUrl": null,
+    "status": "suggested",
+    "lookup": "Bourtzi, Nafplio",
+    "backupDay": 7,
+    "note": "במקום החוף, אם המים קרים מדי: סירה קטנה מהנמל למבצר הזעיר שבאמצע המפרץ. נפתח מחדש ב-2023; מחירי הסירה והכניסה (כ-5–7 אירו כל אחד) והשעות לא אומתו, לשאול בנמל."
+   },
+   "g_nafmuseum": {
+    "id": "g_nafmuseum",
+    "name": "המוזיאון הארכאולוגי של נאפליון",
+    "area": "נאפליון",
+    "category": "culture",
+    "description": "",
+    "durationMinutes": 45,
+    "lat": 37.5663,
+    "lng": 22.7972,
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/43/%CE%91%CF%81%CF%87%CE%B1%CE%B9%CE%BF%CE%BB%CE%BF%CE%B3%CE%B9%CE%BA%CF%8C_%CE%9C%CE%BF%CF%85%CF%83%CE%B5%CE%AF%CE%BF_%CE%9D%CE%B1%CF%85%CF%80%CE%BB%CE%AF%CE%BF%CF%85_7711.jpg/960px-%CE%91%CF%81%CF%87%CE%B1%CE%B9%CE%BF%CE%BB%CE%BF%CE%B3%CE%B9%CE%BA%CF%8C_%CE%9C%CE%BF%CF%85%CF%83%CE%B5%CE%AF%CE%BF_%CE%9D%CE%B1%CF%85%CF%80%CE%BB%CE%AF%CE%BF%CF%85_7711.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "sourceUrl": "https://archaeologicalmuseums.culture.gov.gr/en/museum/5df34af3deca5e2d79e8c1be",
+    "status": "suggested",
+    "lookup": "Archaeological Museum of Nafplio",
+    "backupDay": 7,
+    "note": "במקום החוף ביום גשום: שריון הברונזה השלם העתיק באירופה, מדנדרה, בבניין ונציאני בכיכר סינטגמה. 8:30–15:30, סגור בשלישי, 10 אירו."
+   },
+   "g_canal": {
+    "id": "g_canal",
+    "name": "תעלת קורינתוס מהגשר הישן",
+    "area": "קורינתוס",
+    "category": "nature",
+    "description": "חריץ ישר של שישה קילומטרים חצוב בסלע, 80 מטר עומק ו-25 רוחב. הולכים על מדרכת הגשר הישן ומביטים ישר למטה; עם מזל עוברת ספינה שנראית כמו צעצוע.",
+    "durationMinutes": 25,
+    "lat": 37.9267,
+    "lng": 22.9957,
+    "imageUrl": null,
+    "sourceUrl": "https://corinthcanal.com/corinth-canal-reopening-dear-partners/?lang=en",
+    "status": "in_trip",
+    "lookup": "Corinth Canal",
+    "priority": "must",
+    "note": "חינם, חניה ליד הגשר. התעלה נסגרה במפולות בנובמבר 2025 ונפתחה לשיט ביוני 2026; העבודות נמשכות."
+   },
+   "g_acrocorinth": {
+    "id": "g_acrocorinth",
+    "name": "מבצר אקרוקורינתוס",
+    "area": "קורינתוס",
+    "category": "culture",
+    "description": "מבצר ענק על הר של 575 מטר: שלושה שערים זה אחרי זה, חומות של יוונים, ביזנטים, צלבנים, ונציאנים ועות׳מאנים, ונוף על שני מפרצים. כמעט בלי מבקרים.",
+    "durationMinutes": 75,
+    "lat": 37.8911,
+    "lng": 22.87,
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/88/Akrokorinth_nordmauern.jpg/960px-Akrokorinth_nordmauern.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "sourceUrl": "https://hh.gr/en/?p=12192",
+    "status": "in_trip",
+    "lookup": "Acrocorinth",
+    "anchor": true,
+    "priority": "spare",
+    "entry": {
+     "last": "15:10",
+     "closes": "15:30",
+     "season": "summer",
+     "source": "https://hh.gr/en/?p=12192",
+     "confirmed": true
+    },
+    "note": "5 אירו. 8:30–15:30. נוסעים עד השער; בפנים שבילי אבן תלולים, נעליים סגורות. מוותרים עליו אם יצאתם מאוחר: השדה לא מחכה."
+   },
+   "g_last": {
+    "id": "g_last",
+    "name": "ארוחת סיום כשרה: Gostijo",
+    "area": "אתונה",
+    "category": "food",
+    "description": "אחרי ארבעה ימים של בישול בדירות: ארוחה בשרית אחרונה בפסירי, על הדרך לשדה.",
+    "durationMinutes": 75,
+    "lat": 37.9787,
+    "lng": 23.7244,
+    "imageUrl": null,
+    "sourceUrl": "https://www.chabad.gr/restaurant",
+    "status": "in_trip",
+    "lookup": "Gostijo, Aisopou 10, Athens",
+    "priority": "spare",
+    "eats": {
+     "kosher": true
+    },
+    "note": "נפתח ב-13:30. חניון בתשלום ליד כיכר מונסטירקי; לא להשאיר מזוודות גלויות ברכב. לצאת לשדה עד 16:00."
+   },
+   "g_corinth": {
+    "id": "g_corinth",
+    "name": "קורינתוס העתיקה",
+    "area": "קורינתוס",
+    "category": "culture",
+    "description": "למרגלות ההר: מקדש אפולו עם שבעת עמודי האבן, מהעתיקים ביוון, והשוק הרומי שבו נאם פאולוס. שטוח וקצר, חמש דקות מהמבצר.",
+    "durationMinutes": 50,
+    "lat": 37.9059,
+    "lng": 22.8793,
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/4/41/Ravel_1008.2.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "sourceUrl": "https://hh.gr/en/?p=8390",
+    "status": "in_trip",
+    "lookup": "Ancient Corinth",
+    "priority": "spare",
+    "entry": {
+     "last": "19:40",
+     "closes": "20:00",
+     "season": "summer",
+     "source": "https://hh.gr/en/?p=8390",
+     "confirmed": true
+    },
+    "note": "15 אירו לאתר ולמוזיאון. מי שלא רוצה לטפס באקרוקורינתוס עושה רק את זה. לצאת לאתונה עד 12:30."
+   },
+   "g_flea": {
+    "id": "g_flea",
+    "name": "שוק מונסטירקי: מזכרות אחרונות",
+    "area": "אתונה",
+    "category": "city",
+    "description": "",
+    "durationMinutes": 45,
+    "lat": 37.9762,
+    "lng": 23.7257,
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/03/Monastiraki_Square_on_June_6%2C_2020.jpg/960px-Monastiraki_Square_on_June_6%2C_2020.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "sourceUrl": null,
+    "status": "suggested",
+    "lookup": "Monastiraki Flea Market",
+    "backupDay": 8,
+    "note": "במקום קורינתוס העתיקה, אם רוצים עוד שעה באתונה: סמטת דוכנים של סנדלי עור, שש-בש, שמן זית ומזכרות, שלוש דקות מ-Gostijo. חינם, פתוח כל היום."
+   },
+   "g_isthmia": {
+    "id": "g_isthmia",
+    "name": "הגשר השוקע באיסתמיה",
+    "area": "קורינתוס",
+    "category": "nature",
+    "description": "",
+    "durationMinutes": 20,
+    "lat": 37.9176,
+    "lng": 23.0059,
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e7/Le_canal_de_Corinthe_en_juillet_2009_-_2.jpg/960px-Le_canal_de_Corinthe_en_juillet_2009_-_2.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "sourceUrl": null,
+    "status": "suggested",
+    "lookup": "Isthmia Bridge",
+    "backupDay": 8,
+    "note": "במקום הגשר הישן, או בנוסף אם יש זמן: בקצה המזרחי של התעלה הגשר לא נפתח אלא שוקע מתחת למים כשעוברת ספינה, ועולה חזרה עם דגים עליו. חינם; תלוי אם עוברת ספינה."
+   }
+  },
+  "destinationSpots": [
+   {
+    "name": "אתונה",
+    "lat": 37.9838,
+    "lng": 23.7275
+   },
+   {
+    "name": "מטאורה",
+    "lat": 39.7217,
+    "lng": 21.6306
+   },
+   {
+    "name": "נאפליון",
+    "lat": 37.5673,
+    "lng": 22.8016
+   }
+  ],
+  "origin": "תל אביב",
+  "startDate": "2027-05-13",
+  "startMonth": null,
+  "datesOpen": false,
+  "travelers": {
+   "adults": 2,
+   "children": 4,
+   "childAges": [
+    8,
+    11,
+    14,
+    17
+   ]
+  },
+  "arrival": {
+   "name": "נמל התעופה של אתונה",
+   "searchArea": "Athens International Airport",
+   "lat": 37.9364,
+   "lng": 23.9445
+  },
+  "departure": {
+   "name": "נמל התעופה של אתונה",
+   "searchArea": "Athens International Airport",
+   "lat": 37.9364,
+   "lng": 23.9445
+  },
+  "landingTime": "14:00",
+  "takeoffTime": "21:00",
+  "searchArea": null,
+  "stays": {
+   "s_ath": {
+    "id": "s_ath",
+    "name": "דירה בתיסיו או בפסירי",
+    "searchArea": "Thissio, Athens, Greece",
+    "style": "apartment",
+    "budget": null,
+    "description": "דירה עם מטבח לשישה, בין תחנת תיסיו לרחוב מלידוני: חמש דקות הליכה לבית הכנסת בית שלום, עשר לבית חב״ד ולמסעדות הכשרות, והטיילת שמתחת לאקרופוליס מתחילה בקצה הרחוב. לשבת: קומה נמוכה או חדר מדרגות, מפתח רגיל ולא קוד או כרטיס, ולשאול על פלטה. חניה ברחוב כמעט אין: לחפש דירה עם חניה או חניון קרוב.",
+    "nights": [
+     1,
+     2,
+     3
+    ],
+    "lat": 37.9765,
+    "lng": 23.7195,
+    "imageUrl": null,
+    "status": "in_trip",
+    "custom": true
+   },
+   "s_kal": {
+    "id": "s_kal",
+    "name": "בית בקסטרקי",
+    "searchArea": "Kastraki, Kalambaka, Greece",
+    "style": "apartment",
+    "budget": null,
+    "description": "כפר קטן צמוד לסלעים, שקט יותר מקלמבקה ושלוש דקות ממנה: בית עם מטבח, חצר ונוף לעמודי הסלע מהחלון. סופרמרקטים בקלמבקה, פתוחים ביום שני.",
+    "nights": [
+     4,
+     5
+    ],
+    "lat": 39.7147,
+    "lng": 21.617,
+    "imageUrl": null,
+    "status": "in_trip",
+    "custom": true
+   },
+   "s_naf": {
+    "id": "s_naf",
+    "name": "דירה בעיר העתיקה של נאפליון",
+    "searchArea": "Nafplio, Greece",
+    "style": "apartment",
+    "budget": null,
+    "description": "דירה עם מטבח בסמטאות העיר העתיקה או בשוליה. העיר העתיקה סגורה לרכב: חונים במגרש הגדול של הנמל והולכים חמש דקות, אז לארוז תיק קטן לשני הלילות.",
+    "nights": [
+     6,
+     7
+    ],
+    "lat": 37.5665,
+    "lng": 22.799,
+    "imageUrl": null,
+    "status": "in_trip",
+    "custom": true
+   }
+  },
+  "lodgingBrief": {
+   "budget": "any",
+   "styles": [
+    "apartment"
+   ],
+   "needs": [
+    "kitchen",
+    "parking"
+   ],
+   "customNeeds": [
+    "מטבח מלא",
+    "בשבת: מפתח רגיל וקומה נמוכה"
+   ],
+   "location": "any"
+  },
+  "attractionsBrief": {
+   "stopsPerDay": 4,
+   "reach": 90,
+   "walking": "active",
+   "food": true,
+   "mustSee": [
+    "מטאורה"
+   ],
+   "notes": "משפחה עם ארבעה ילדים בני 8–17. מסלולי הליכה עד 6 ק״מ ולא קשים, אטרקציות, דברים מגניבים ונופים. שומרי שבת; אוכל כשר בלבד: מבשלים בדירות, ומסעדה כשרה באתונה מדי פעם."
+  },
+  "slotBriefs": {},
+  "observance": {
+   "shabbat": true,
+   "holidays": true,
+   "arriveHoursBefore": 2,
+   "outMinutes": 30,
+   "walkKm": 3,
+   "manualCandle": null,
+   "manualEnds": null,
+   "startWeekday": null
+  },
+  "flights": {
+   "out": {
+    "date": "2027-05-13",
+    "fromName": "",
+    "fromCode": null,
+    "toName": "אתונה",
+    "toCode": "ATH",
+    "departTime": null,
+    "arriveTime": "14:00",
+    "arriveDayOffset": 0,
+    "airline": "",
+    "number": "",
+    "booked": false
+   },
+   "back": {
+    "date": "2027-05-20",
+    "fromName": "אתונה",
+    "fromCode": "ATH",
+    "toName": "",
+    "toCode": null,
+    "departTime": "21:00",
+    "arriveTime": null,
+    "arriveDayOffset": 0,
+    "airline": "",
+    "number": "",
+    "booked": false
+   }
+  },
+  "logistics": [
+   {
+    "id": "lg_car",
+    "kind": "car",
+    "title": "רכב שכור משדה התעופה: מיניוואן ל-6",
+    "detail": "שישה נוסעים, מזוודות וצידנית: מיניוואן של 7 או 9 מקומות. להזמין עם הרכב מושב מגביה לילד בן 8 (חובה ביוון מתחת ל-135 ס״מ). כ-1,150 ק״מ. אפשרות זולה יותר: לקחת את הרכב רק ביום ראשון בבוקר, ולהגיע מהשדה במטרו או במונית גדולה; אז מוותרים על החלופה של סוניון.",
+    "link": null,
+    "day": 1
+   },
+   {
+    "id": "lg_acro",
+    "kind": "booking",
+    "title": "כרטיסים לאקרופוליס לשישי 14.5, כניסה ב-8:00",
+    "detail": "כרטיס עם שעת כניסה, באתר הרשמי. גם ילדים שנכנסים חינם צריכים כרטיס במחיר אפס. להביא דרכונים להוכחת גיל.",
+    "link": "https://hh.gr/en/destinations/acropolis-of-athens/",
+    "day": 2
+   },
+   {
+    "id": "lg_shul",
+    "kind": "booking",
+    "title": "לתאם ביקור בבית הכנסת בית שלום",
+    "detail": "טופס באתר הקהילה היהודית של אתונה, עם צילומי דרכון, לפחות כמה ימים לפני השבת. לשאול שם על שעות התפילה. טלפון משרד הקהילה: ‎+30 210 220 7070.",
+    "link": "https://athjcom.gr/",
+    "day": 3
+   },
+   {
+    "id": "lg_shabbat",
+    "kind": "booking",
+    "title": "להזמין סעודות שבת בבית חב״ד",
+    "detail": "סעודות ליל שבת ויום שבת בבית חב״ד (Aisopou 10) רק בהזמנה מראש, בטופס באתר. המחיר ומועד הסגירה לא מפורסמים: להזמין מוקדם. מי שמעדיף לאכול בדירה קונה ביום שישי במכולת הכשרה.",
+    "link": "https://www.chabad.gr/shabbatform",
+    "day": 2
+   },
+   {
+    "id": "lg_food",
+    "kind": "other",
+    "title": "אוכל לדרך: קונים הכול באתונה ביום שישי",
+    "detail": "מחוץ לאתונה אין מסעדה או חנות כשרה. ביום שישי: בשר, גבינות ולחם במכולת של חב״ד (עד 14:00), ואת השאר בסופר. ביום ראשון הסופרים ביוון סגורים. להביא צידנית רכה וקרחומים, סיר, מחבת וסכין מהבית, ולבדוק שבכל דירה יש מקפיא.",
+    "link": "https://e-kosher.gr",
+    "day": 2
+   },
+   {
+    "id": "lg_stays",
+    "kind": "booking",
+    "title": "שלוש דירות עם מטבח",
+    "detail": "אתונה (תיסיו/פסירי) 13–16.5, קסטרקי 16–18.5, נאפליון 18–20.5. בכולן: מטבח מלא, מקום ל-6, חניה או חניון קרוב. באתונה גם התאמה לשבת: מפתח רגיל, קומה נמוכה.",
+    "link": null,
+    "day": null
+   },
+   {
+    "id": "lg_meteora",
+    "kind": "other",
+    "title": "למנזרים: מזומן ולבוש",
+    "detail": "5 אירו לאדם בכל מנזר, במזומן בלבד. מכנסיים ארוכים לגברים ולבנים; חצאית מתחת לברך וכתפיים מכוסות לנשים ולבנות. כל מנזר סגור ביום אחר, והשעות משתנות בלי הודעה: לבדוק ערב קודם.",
+    "link": "https://visitmeteora.travel/monasteries-opening-hours-and-days/",
+    "day": 5
+   },
+   {
+    "id": "lg_free",
+    "kind": "other",
+    "title": "שלישי 18.5: כניסה חינם לאתרי המדינה",
+    "detail": "יום המוזיאונים הבין-לאומי. בגלל זה פלמידי ביום הזה, כשמגיעים לנאפליון. באתרים המפורסמים צפוי עומס.",
+    "link": null,
+    "day": 6
+   },
+   {
+    "id": "lg_tolls",
+    "kind": "other",
+    "title": "כבישי אגרה",
+    "detail": "בכל הדרכים הארוכות יש עמדות אגרה, כמה אירו בכל אחת: אתונה–למיה כ-15 אירו, קורינתוס–טריפולי 5.65, ועוד. משלמים במזומן או בכרטיס. המחירים עולים ב-1.1.2027.",
+    "link": null,
+    "day": 4
+   },
+   {
+    "id": "lg_flight",
+    "kind": "flight",
+    "title": "טיסה חזרה ב-21:00",
+    "detail": "להחזיר את הרכב ולהיות בטרמינל עד 18:00. מפסירי לשדה כ-45 דקות, יותר בשעות העומס של אחר הצהריים.",
+    "link": null,
+    "day": 8
+   }
+  ],
+  "diary": {},
+  "stage": "summary"
+ }
+}

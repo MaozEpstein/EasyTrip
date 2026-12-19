@@ -1,0 +1,42 @@
+{
+  "prague": {
+    "author": "A.Savin",
+    "licence": "FAL",
+    "source": "https://commons.wikimedia.org/wiki/File:Prague_07-2016_view_from_Lesser_Town_Tower_of_Charles_Bridge_img3.jpg"
+  },
+  "budapest": {
+    "author": "Kilyann Le Hen",
+    "licence": "CC BY 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Hungarian_Parliament_Building_from_across_the_Danube,_2025-01-11.jpg"
+  },
+  "rome": {
+    "author": "FeaturedPics",
+    "licence": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Colosseo_2020.jpg"
+  },
+  "lisbon": {
+    "author": "Arne Müseler",
+    "licence": "CC BY-SA 3.0 de",
+    "source": "https://commons.wikimedia.org/wiki/File:Lisbon_alfalma.jpg"
+  },
+  "dolomites": {
+    "author": "Tiia Monto",
+    "licence": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:2019_Tre_Cime.jpg"
+  },
+  "santorini": {
+    "author": "TomasEE",
+    "licence": "CC BY 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Oia_sunset_-_panoramio_(2).jpg"
+  },
+  "barcelona": {
+    "author": "ProtoplasmaKid",
+    "licence": "CC BY 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Fachada_de_la_Sagrada_Familia_-_2026_-_a.jpg"
+  },
+  "bled": {
+    "author": "Canadianhockey91",
+    "licence": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Lake_Bled_from_the_Mountain.jpg"
+  }
+}

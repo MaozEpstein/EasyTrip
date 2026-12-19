@@ -1,0 +1,9 @@
+node_modules
+dist
+.env
+*.log
+.autoroute-sessions
+data
+e2e-profile2
+*.pdf
+tsconfig.tsbuildinfo

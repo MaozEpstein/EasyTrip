@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>EasyTrip · הדמיה: טיול בפרקים</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --sand-50:#fbf9f5; --sand-100:#f5f0e8; --sand-200:#ebe3d6; --sand-300:#dcd1bf;
+    --ink-900:#1b2430; --ink-700:#364152; --ink-500:#556275; --ink-400:#6b7789; --ink-300:#b4bcc9;
+    --brand-50:#e9f6f3; --brand-100:#cdebe5; --brand-500:#0e8a7d; --brand-700:#09594f;
+    --coral-50:#fef2ed; --coral-500:#f0714a;
+    --card:0 1px 2px rgb(27 36 48/.04),0 6px 20px -6px rgb(27 36 48/.1);
+    --c1:#0e8a7d; --c2:#7a5cc7; --c3:#2f7fd1; --c4:#f0714a; --c5:#c98a12; --c6:#c4477a;
+  }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:'Heebo',system-ui,sans-serif; background:var(--sand-50); color:var(--ink-900); }
+  header { padding:18px 28px 0; display:flex; align-items:baseline; gap:14px; flex-wrap:wrap; }
+  header h1 { font-size:20px; margin:0; font-weight:700; }
+  header span { color:var(--ink-400); font-size:13px; }
+  .note { margin:6px 28px 0; font-size:12.5px; color:var(--ink-400); }
+  nav { display:flex; gap:6px; padding:14px 28px; border-bottom:1px solid var(--sand-200); position:sticky; top:0; background:var(--sand-50); z-index:5; }
+  nav button { font:inherit; font-size:14px; font-weight:500; border:1px solid var(--sand-200); background:#fff; color:var(--ink-500); padding:7px 16px; border-radius:999px; cursor:pointer; }
+  nav button.on { background:var(--ink-900); color:#fff; border-color:var(--ink-900); }
+  main { padding:22px 28px 60px; max-width:1180px; margin:0 auto; }
+  section { display:none; } section.on { display:block; }
+  h2 { font-size:16px; margin:0 0 4px; } .sub { color:var(--ink-400); font-size:13px; margin:0 0 16px; }
+  .grid { display:grid; grid-template-columns:1.15fr 1fr; gap:20px; align-items:start; }
+  .card { background:#fff; border:1px solid var(--sand-200); border-radius:16px; box-shadow:var(--card); }
+
+  /* chapter cards (skeleton) */
+  .chap { display:flex; gap:12px; padding:12px 14px; align-items:center; cursor:pointer; }
+  .chap + .hop { }
+  .dot { width:10px; height:38px; border-radius:6px; flex:none; }
+  .chap b { font-size:15px; font-weight:600; display:block; }
+  .chap small { color:var(--ink-400); font-size:12.5px; }
+  .chap .n { margin-inline-start:auto; text-align:center; font-size:12px; color:var(--ink-400); line-height:1.2; }
+  .chap .n strong { display:block; font-size:17px; color:var(--ink-900); font-weight:700; }
+  .hop { display:flex; align-items:center; gap:8px; padding:5px 26px; color:var(--ink-400); font-size:12px; }
+  .hop::before { content:''; width:1px; height:16px; background:var(--sand-300); }
+  .stops { padding:0 14px 12px 14px; margin-inline-start:22px; display:none; }
+  .open .stops { display:block; }
+  .stop { display:flex; justify-content:space-between; font-size:13.5px; padding:7px 10px; border-radius:10px; background:var(--sand-50); margin-top:5px; }
+  .stop span { color:var(--ink-400); font-size:12.5px; }
+  .wrap { margin-bottom:2px; }
+  .wrap.open { border-color:var(--ink-300); }
+
+  /* map */
+  .map { height:520px; position:relative; overflow:hidden; background:linear-gradient(160deg,#dcecf0,#e9f1ea); }
+  .map svg { position:absolute; inset:0; width:100%; height:100%; }
+  .legend { position:absolute; bottom:12px; inset-inline-start:12px; background:#fff; border-radius:12px; padding:8px 12px; font-size:12px; box-shadow:var(--card); display:grid; gap:4px; }
+  .legend i { display:inline-block; width:9px; height:9px; border-radius:50%; margin-inline-end:6px; }
+  .pill { position:absolute; top:12px; inset-inline-start:12px; background:#fff; border-radius:999px; padding:6px 14px; font-size:12.5px; box-shadow:var(--card); }
+
+  /* chapter strip (attractions) */
+  .strip { display:flex; gap:8px; margin-bottom:16px; flex-wrap:wrap; }
+  .tab { background:#fff; border:1px solid var(--sand-200); border-radius:14px; padding:8px 12px 9px; min-width:150px; cursor:pointer; }
+  .tab.on { border-color:var(--ink-900); box-shadow:var(--card); }
+  .tab b { font-size:13.5px; font-weight:600; display:flex; align-items:center; gap:6px; }
+  .tab b i { width:8px; height:8px; border-radius:50%; }
+  .tab small { color:var(--ink-400); font-size:11.5px; }
+  .bar { height:4px; border-radius:4px; background:var(--sand-200); margin-top:7px; overflow:hidden; }
+  .bar u { display:block; height:100%; border-radius:4px; }
+  .days { display:grid; gap:10px; }
+  .day { padding:12px 14px; }
+  .day h4 { margin:0 0 8px; font-size:14px; display:flex; gap:8px; align-items:baseline; }
+  .day h4 span { color:var(--ink-400); font-weight:400; font-size:12.5px; }
+  .it { display:flex; gap:8px; align-items:center; font-size:13.5px; padding:6px 0; border-top:1px solid var(--sand-100); }
+  .it time { color:var(--ink-400); font-size:12px; width:42px; flex:none; }
+  .tag { font-size:11px; padding:1px 8px; border-radius:999px; margin-inline-start:auto; }
+  .must { background:var(--brand-50); color:var(--brand-700); } .opt { background:var(--sand-100); color:var(--ink-500); } .bk { background:var(--coral-50); color:#b8492a; }
+  .chat { padding:14px; display:grid; gap:10px; }
+  .msg { font-size:13.5px; line-height:1.55; padding:9px 12px; border-radius:14px; max-width:92%; }
+  .me { background:var(--ink-900); color:#fff; justify-self:start; }
+  .ai { background:var(--sand-100); justify-self:end; }
+  .chips { display:flex; gap:6px; flex-wrap:wrap; }
+  .chips span { font-size:12.5px; border:1px solid var(--brand-100); color:var(--brand-700); background:var(--brand-50); padding:5px 12px; border-radius:999px; }
+
+  /* summary */
+  .over { padding:6px 16px; }
+  .row { display:grid; grid-template-columns:14px 170px 110px 1fr 90px; gap:12px; align-items:center; padding:11px 0; border-top:1px solid var(--sand-100); font-size:13.5px; cursor:pointer; }
+  .row:first-child { border-top:0; }
+  .row i { width:10px; height:10px; border-radius:50%; }
+  .row b { font-weight:600; } .row .d { color:var(--ink-400); font-size:12.5px; }
+  .row .st { font-size:11.5px; text-align:center; padding:2px 8px; border-radius:999px; }
+  .full { background:var(--brand-50); color:var(--brand-700); } .part { background:#fff6e0; color:#8a5d00; } .none { background:var(--sand-100); color:var(--ink-400); }
+  .detail { display:none; padding:4px 26px 14px; color:var(--ink-700); font-size:13px; line-height:1.7; }
+  .row.open + .detail { display:block; }
+  @media (max-width:900px){ .grid{grid-template-columns:1fr;} .row{grid-template-columns:14px 1fr 80px;} .row .d,.row .m{display:none;} }
+</style>
+</head>
+<body>
+<header><h1>טיול בפרקים</h1><span>הדמיה בלבד · תאילנד + וייטנאם, 30 יום</span></header>
+<p class="note">זו הדמיה סטטית של הרעיון, לא המערכת עצמה. אפשר ללחוץ על פרקים כדי לפתוח ולסגור.</p>
+<nav>
+  <button class="on" data-s="s1">1 · שלד</button>
+  <button data-s="s2">2 · אטרקציות</button>
+  <button data-s="s3">3 · סיכום</button>
+</nav>
+<main>
+
+<section id="s1" class="on">
+  <h2>השלד מוצג כשישה פרקים</h2>
+  <p class="sub">במקום פס של 12 עצירות. לחיצה על פרק פותחת את העצירות שלו, ובין הפרקים רואים את המעבר.</p>
+  <div class="grid">
+    <div id="chapters"></div>
+    <div class="card map">
+      <div class="pill">כל הטיול · 30 יום</div>
+      <svg viewBox="0 0 400 520">
+        <path d="M120 250 L112 215 L100 120 L118 95 L128 110 L122 240 L95 380 L80 400 L250 330 L262 345 L330 215 L322 190 L305 95 L330 80" fill="none" stroke="#9aa6b5" stroke-width="1.5" stroke-dasharray="4 5"/>
+        <g font-family="Heebo" font-size="11" fill="#364152">
+          <circle cx="120" cy="250" r="9" fill="var(--c1)"/><text x="136" y="254">בנגקוק</text>
+          <circle cx="112" cy="215" r="6" fill="var(--c1)"/>
+          <circle cx="100" cy="120" r="9" fill="var(--c2)"/><text x="62" y="124">צ'יאנג מאי</text>
+          <circle cx="82" cy="100" r="6" fill="var(--c2)"/><circle cx="118" cy="95" r="6" fill="var(--c2)"/>
+          <circle cx="95" cy="380" r="9" fill="var(--c3)"/><text x="60" y="384">קראבי</text>
+          <circle cx="80" cy="400" r="6" fill="var(--c3)"/>
+          <circle cx="250" cy="330" r="9" fill="var(--c4)"/><text x="266" y="334">הו צ'י מין</text>
+          <circle cx="238" cy="350" r="6" fill="var(--c4)"/>
+          <circle cx="330" cy="215" r="9" fill="var(--c5)"/><text x="346" y="219">הוי אן</text>
+          <circle cx="322" cy="190" r="6" fill="var(--c5)"/>
+          <circle cx="305" cy="95" r="9" fill="var(--c6)"/><text x="262" y="99">האנוי</text>
+          <circle cx="330" cy="80" r="6" fill="var(--c6)"/>
+        </g>
+      </svg>
+      <div class="legend" id="legend"></div>
+    </div>
+  </div>
+</section>
+
+<section id="s2">
+  <h2>עובדים על פרק אחד בכל פעם</h2>
+  <p class="sub">פס הפרקים מראה מה מלא ומה ריק. הלוח וההצעות מציגים רק את הפרק הפתוח.</p>
+  <div class="strip" id="strip"></div>
+  <div class="grid">
+    <div class="days">
+      <div class="card day"><h4>יום 5 <span>צ'יאנג מאי · יום ג׳</span></h4>
+        <div class="it"><time>09:00</time>וואט פרה סינג <span class="tag must">חובה</span></div>
+        <div class="it"><time>11:00</time>וואט צ'די לואנג <span class="tag must">חובה</span></div>
+        <div class="it"><time>15:00</time>שוק וורורוט <span class="tag opt">אם נספיק</span></div>
+        <div class="it"><time>19:00</time>הבזאר הלילי <span class="tag must">ערב</span></div>
+        <div class="it"><time></time>מוזיאון לאנה <span class="tag bk">חלופה לשוק</span></div>
+      </div>
+      <div class="card day"><h4>יום 6 <span>צ'יאנג מאי · יום ד׳</span></h4>
+        <div class="it"><time>08:00</time>מקלט פילים (חצי יום) <span class="tag must">חובה</span></div>
+        <div class="it"><time>16:00</time>דוי סוטפ בשקיעה <span class="tag must">חובה</span></div>
+      </div>
+      <div class="card day"><h4>יום 7 <span>פאי · יום ה׳</span></h4>
+        <div class="it" style="color:var(--ink-400)"><time></time>עוד לא מולא</div>
+      </div>
+    </div>
+    <div class="card chat">
+      <div class="msg me">תמלא את צפון תאילנד</div>
+      <div class="msg ai">מילאתי את ימים 5–10: שלושה ימים בצ'יאנג מאי, שניים בפאי ואחד בצ'יאנג ראי. מקלט הפילים ביום 6 בבוקר, והמקדש הלבן ביום 10 לפני הטיסה לקראבי. לכל יום יש שתי חלופות.</div>
+      <div class="chips"><span>המשך לאיים</span><span>תקל על יום 6</span><span>מבט-על של הטיול</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="s3">
+  <h2>מבט-על: שורה לכל פרק</h2>
+  <p class="sub">כל הטיול בעמוד אחד. לחיצה על שורה פותחת את ימי הפרק.</p>
+  <div class="card over" id="over"></div>
+</section>
+
+</main>
+<script>
+const C = [
+  { n:'בנגקוק והסביבה', d:'ימים 1–4', nights:4, c:'var(--c1)', p:100, st:'full', stops:[['בנגקוק','3 לילות'],['איותאיה','לילה 1']], hop:'✈ טיסה לצ\'יאנג מאי · כ-4 שעות כולל שדות תעופה', m:'הארמון המלכותי · וואט ארון · שיט בצ\'או פראיה' },
+  { n:'צפון תאילנד', d:'ימים 5–10', nights:6, c:'var(--c2)', p:65, st:'part', stops:[["צ'יאנג מאי",'3 לילות'],['פאי','2 לילות'],["צ'יאנג ראי",'לילה 1']], hop:'✈ טיסה לקראבי · כ-5 שעות כולל שדות תעופה', m:'מקלט פילים · דוי סוטפ · המקדש הלבן' },
+  { n:'האיים', d:'ימים 11–16', nights:6, c:'var(--c3)', p:0, st:'none', stops:[['קראבי','3 לילות'],['קו לנטה','3 לילות']], hop:'✈ טיסה להו צ\'י מין · כ-6 שעות, דרך בנגקוק', m:'ריילי · שיט לארבעת האיים' },
+  { n:'דרום וייטנאם', d:'ימים 17–20', nights:4, c:'var(--c4)', p:0, st:'none', stops:[["הו צ'י מין",'3 לילות'],['דלתת המקונג','לילה 1']], hop:'✈ טיסה לדא נאנג · כ-4 שעות', m:'מנהרות קו צ\'י · שיט במקונג' },
+  { n:'מרכז וייטנאם', d:'ימים 21–25', nights:5, c:'var(--c5)', p:0, st:'none', stops:[['הוי אן','3 לילות'],['הואה','2 לילות']], hop:'✈ טיסה להאנוי · כ-4 שעות', m:'העיר העתיקה · מעבר האי ואן · העיר האסורה' },
+  { n:'צפון וייטנאם', d:'ימים 26–30', nights:5, c:'var(--c6)', p:0, st:'none', stops:[['האנוי','3 לילות'],['מפרץ הא לונג','2 לילות']], hop:'', m:'הרובע העתיק · לילה על ספינה' },
+];
+const ST = { full:'מלא', part:'בתהליך', none:'ריק' };
+document.getElementById('chapters').innerHTML = C.map((c,i)=>`
+  <div class="card wrap ${i===1?'open':''}">
+    <div class="chap"><span class="dot" style="background:${c.c}"></span>
+      <div><b>${c.n}</b><small>${c.d} · ${c.stops.map(s=>s[0]).join(' ← ')}</small></div>
+      <div class="n"><strong>${c.nights}</strong>לילות</div></div>
+    <div class="stops">${c.stops.map(s=>`<div class="stop">${s[0]}<span>${s[1]}</span></div>`).join('')}</div>
+  </div>${c.hop?`<div class="hop">${c.hop}</div>`:''}`).join('');
+document.getElementById('legend').innerHTML = C.map(c=>`<div><i style="background:${c.c}"></i>${c.n}</div>`).join('');
+document.getElementById('strip').innerHTML = C.map((c,i)=>`
+  <div class="tab ${i===1?'on':''}"><b><i style="background:${c.c}"></i>${c.n}</b><small>${c.d} · ${ST[c.st]}</small>
+  <div class="bar"><u style="width:${c.p}%;background:${c.c}"></u></div></div>`).join('');
+document.getElementById('over').innerHTML = C.map((c,i)=>`
+  <div class="row ${i===0?'open':''}"><i style="background:${c.c}"></i><b>${c.n}</b><span class="d">${c.d} · ${c.nights} לילות</span><span class="m">${c.m}</span><span class="st ${c.st}">${ST[c.st]}</span></div>
+  <div class="detail">${c.stops.map(s=>`<b>${s[0]}</b> (${s[1]})`).join(' · ')}<br>${c.st==='none'?'הפרק עוד לא מולא.':'כאן נפתחים ימי הפרק, באותו מבנה של הסיכום היום: חובה, אם נספיק, חלופות.'}${c.hop?`<br><span style="color:var(--ink-400)">${c.hop}</span>`:''}</div>`).join('');
+document.querySelectorAll('.wrap .chap').forEach(e=>e.onclick=()=>e.parentElement.classList.toggle('open'));
+document.querySelectorAll('.row').forEach(e=>e.onclick=()=>e.classList.toggle('open'));
+document.querySelectorAll('.tab').forEach(e=>e.onclick=()=>{document.querySelectorAll('.tab').forEach(t=>t.classList.remove('on'));e.classList.add('on');});
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('nav button').forEach(x=>x.classList.remove('on')); b.classList.add('on');
+  document.querySelectorAll('section').forEach(s=>s.classList.toggle('on', s.id===b.dataset.s)); });
+</script>
+</body>
+</html>

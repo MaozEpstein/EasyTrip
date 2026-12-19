@@ -1,0 +1,1150 @@
+{
+ "title": "משפחה גדולה: וינה לשבת, כפר בהונגריה ועיירת כורים בסלובקיה",
+ "description": "שמונה ימים באוגוסט, חמישי עד חמישי, שישה אנשים: שלושה לילות בדירה ברובע השני של וינה, בלי רכב, ואז ארבעה לילות בבית בכפר בצפון-מזרח הונגריה, עם רכב שכור וכיוון אחר בכל יום: מערת נטיפים, לילאפירד, קרסטיר ופארק זמפלן, ובדרך חזרה עיירת כורים בסלובקיה. שומרי שבת, מבשלים בדירות. נבנה לפי טיול שנעשה באמת באוגוסט 2026, עם מה שלמדנו בו; נבדק ב-19.12.2026, ושעות ומחירים עלולים להשתנות.",
+ "builtAt": "2026-12-19",
+ "countries": [
+  "אוסטריה",
+  "הונגריה",
+  "סלובקיה"
+ ],
+ "styles": [
+  "family",
+  "nature",
+  "adventure",
+  "car",
+  "shabbat",
+  "relaxed"
+ ],
+ "trip": {
+  "destination": "וינה, צפון-מזרח הונגריה וסלובקיה",
+  "title": "וינה לשבת, כפר בהונגריה ועיירת כורים בסלובקיה",
+  "daysCount": 8,
+  "preferences": {
+   "party": "family",
+   "pace": "relaxed",
+   "transport": "car",
+   "carDays": [
+    4,
+    5,
+    6,
+    7,
+    8
+   ],
+   "interests": [
+    "nature",
+    "kids",
+    "adventure",
+    "city"
+   ],
+   "diet": "kosher",
+   "budget": "mid"
+  },
+  "days": [
+   {
+    "number": 1,
+    "title": "נחיתה בברטיסלבה, לילה ראשון בווינה",
+    "stops": [
+     "a_ice"
+    ],
+    "base": {
+     "name": "וינה (הרובע השני)",
+     "searchArea": "Leopoldstadt, Vienna, Austria",
+     "lat": 48.2165,
+     "lng": 16.3825
+    },
+    "nightSeparate": false,
+    "nightSkipped": false,
+    "startTime": null
+   },
+   {
+    "number": 2,
+    "title": "מגדל הדנובה, שדרת הרינג והכנות לשבת",
+    "stops": [
+     "a_shop",
+     "a_tower",
+     "a_park",
+     "a_ring",
+     "a_dom"
+    ],
+    "base": {
+     "name": "וינה (הרובע השני)",
+     "searchArea": "Leopoldstadt, Vienna, Austria",
+     "lat": 48.2165,
+     "lng": 16.3825
+    },
+    "nightSeparate": false,
+    "nightSkipped": false,
+    "startTime": "08:30"
+   },
+   {
+    "number": 3,
+    "title": "שבת בווינה",
+    "stops": [
+     "a_shul",
+     "a_old"
+    ],
+    "base": {
+     "name": "וינה (הרובע השני)",
+     "searchArea": "Leopoldstadt, Vienna, Austria",
+     "lat": 48.2165,
+     "lng": 16.3825
+    },
+    "nightSeparate": false,
+    "nightSkipped": false,
+    "startTime": "08:30"
+   },
+   {
+    "number": 4,
+    "title": "דרך סלובקיה אל הכפר בהונגריה",
+    "stops": [
+     "s_zvolen",
+     "h_ruda",
+     "h_coop"
+    ],
+    "base": {
+     "name": "אבוד (צפון-מזרח הונגריה)",
+     "searchArea": "Abod, Hungary",
+     "lat": 48.3917,
+     "lng": 20.7917
+    },
+    "nightSeparate": false,
+    "nightSkipped": false,
+    "startTime": "08:30"
+   },
+   {
+    "number": 5,
+    "title": "מערת הנטיפים ואגם לשחייה",
+    "stops": [
+     "h_baradla",
+     "h_tenger",
+     "h_rakaca"
+    ],
+    "base": {
+     "name": "אבוד (צפון-מזרח הונגריה)",
+     "searchArea": "Abod, Hungary",
+     "lat": 48.3917,
+     "lng": 20.7917
+    },
+    "nightSeparate": false,
+    "nightSkipped": false,
+    "startTime": "09:30"
+   },
+   {
+    "number": 6,
+    "title": "לילאפירד: רכבל, מפל וסירות",
+    "stops": [
+     "h_libego",
+     "h_szinva",
+     "h_hamori",
+     "h_cave"
+    ],
+    "base": {
+     "name": "אבוד (צפון-מזרח הונגריה)",
+     "searchArea": "Abod, Hungary",
+     "lat": 48.3917,
+     "lng": 20.7917
+    },
+    "nightSeparate": false,
+    "nightSkipped": false,
+    "startTime": "09:30"
+   },
+   {
+    "number": 7,
+    "title": "קרסטיר והפארק של זמפלן",
+    "stops": [
+     "h_kerestir",
+     "h_bob",
+     "h_lift",
+     "h_bridge"
+    ],
+    "base": {
+     "name": "אבוד (צפון-מזרח הונגריה)",
+     "searchArea": "Abod, Hungary",
+     "lat": 48.3917,
+     "lng": 20.7917
+    },
+    "nightSeparate": false,
+    "nightSkipped": false,
+    "startTime": "09:00"
+   },
+   {
+    "number": 8,
+    "title": "עיירת הכורים, והטיסה הביתה",
+    "stops": [
+     "s_mine",
+     "s_town"
+    ],
+    "base": {
+     "name": "אבוד (צפון-מזרח הונגריה)",
+     "searchArea": "Abod, Hungary",
+     "lat": 48.3917,
+     "lng": 20.7917
+    },
+    "nightSeparate": false,
+    "nightSkipped": false,
+    "startTime": "08:00"
+   }
+  ],
+  "places": {
+   "a_ice": {
+    "id": "a_ice",
+    "name": "גלידה כשרה בליל ההגעה: Milano",
+    "area": "וינה",
+    "category": "food",
+    "description": "גלידרייה חלבית ברחוב הראשי של הרובע השני, כ-400 מטר מהדירה (כחמש דקות הליכה): למי שעוד ער אחרי הנסיעה מהשדה.",
+    "durationMinutes": 25,
+    "lat": 48.21985,
+    "lng": 16.38112,
+    "imageUrl": null,
+    "sourceUrl": "https://kosherwien.com/restaurants-hamadrich-wien/",
+    "status": "in_trip",
+    "lookup": "Milano Cafe & Gelato, Taborstraße 41, Vienna",
+    "priority": "spare",
+    "evening": true,
+    "eats": {
+     "kosher": true
+    },
+    "note": "כשר חלבי: ברשימת המקומות שבהשגחת \"ועד הכשרות וינה\" (Komitee Kosher Wien) וגם על מפת הקהילה. חלב ישראל לא צוין באף מקור. השעות סותרות בין אתרים: עד 22:00 לפי אחד ועד 20:00 לפי אחר; מגיעים בסביבות 22:00, אז לוודא בטלפון אחרי הנחיתה."
+   },
+   "a_shop": {
+    "id": "a_shop",
+    "name": "קניות לשבת בסופרים הכשרים",
+    "area": "וינה",
+    "category": "city",
+    "description": "ברובע השני יש כמה סופרים ומאפיות כשרים במרחק הליכה זה מזה: קונים בשר, נקניקים, חלות, יין ומוצרי חלב לשבת ולימים בהונגריה.",
+    "durationMinutes": 60,
+    "lat": 48.2158,
+    "lng": 16.379,
+    "imageUrl": null,
+    "sourceUrl": "https://www.ikg-wien.at/en/experience/drink-and-dine",
+    "status": "in_trip",
+    "lookup": "Hollandstraße, Vienna",
+    "priority": "must",
+    "note": "לפי מפת הקהילה: Fetman's (Hollandstraße 10), Ohel Moshe (Lilienbrunngasse 18), Shefa Markt (Heinestraße 24–28), LaMehadrin (Taborstraße 48a). שעות יום שישי וההכשר של כל חנות לא אומתו: לבדוק במקום. בהונגריה אין חנויות כשרות בדרך, אז קונים כאן גם לשבוע."
+   },
+   "a_tower": {
+    "id": "a_tower",
+    "name": "מגדל הדנובה",
+    "area": "וינה",
+    "category": "culture",
+    "description": "מגדל של 252 מטר מעל הדנובה: מרפסת תצפית פתוחה על כל וינה, קפה שמסתובב לאט סביב עצמו, ומגלשה סגורה שיוצאת מהמגדל בגובה 165 מטר וחוזרת אליו.",
+    "durationMinutes": 120,
+    "lat": 48.24,
+    "lng": 16.41083,
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/d/d5/Donauturm_NW.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "sourceUrl": "https://www.donauturm.at/en/",
+    "status": "in_trip",
+    "lookup": "Donauturm",
+    "anchor": true,
+    "priority": "must",
+    "entry": {
+     "last": "21:15",
+     "closes": "22:00",
+     "season": "summer",
+     "source": "https://www.donauturm.at/en/",
+     "confirmed": true
+    },
+    "note": "18 אירו למבוגר באינטרנט; מחיר ילד לא אומת. המגלשה: 5 אירו לירידה, מגיל 6 ומגובה 110 ס״מ, 11:00–21:00. כ-4 ק״מ הליכה מהרובע השני דרך הגשר, או רכבת תחתית U1 וכמה דקות ברגל."
+   },
+   "a_park": {
+    "id": "a_park",
+    "name": "פיקניק בפארק הדנובה",
+    "area": "וינה",
+    "category": "nature",
+    "description": "הפארק הגדול שלרגלי המגדל: מדשאות, עצים ורכבת קטנה. ארוחת צהריים ממה שקניתם בבוקר, לפני שיורדים לעיר.",
+    "durationMinutes": 45,
+    "lat": 48.238,
+    "lng": 16.4135,
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/79/Donaupark_%26_Donauturm_Vienna_2024.jpg/960px-Donaupark_%26_Donauturm_Vienna_2024.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "sourceUrl": null,
+    "status": "in_trip",
+    "lookup": "Donaupark, Vienna",
+    "priority": "spare",
+    "note": "חינם. משם ברכבת התחתית למרכז."
+   },
+   "a_ring": {
+    "id": "a_ring",
+    "name": "שדרת הרינג ברגל: מהאוניברסיטה עד האופרה",
+    "area": "וינה",
+    "category": "city",
+    "description": "הבניינים הגדולים של הקיסרות, אחד אחרי השני, לאורך כשני קילומטרים: האוניברסיטה, בית העירייה, הפרלמנט, מקדש תזאוס בגן העם, כיכר הגיבורים וארמון הופבורג, שני המוזיאונים התאומים, פסל מוצרט בגן הארמון, והאופרה.",
+    "durationMinutes": 120,
+    "lat": 48.2108,
+    "lng": 16.359,
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/66/Wien_Rathaus_hochaufl%C3%B6send.jpg/960px-Wien_Rathaus_hochaufl%C3%B6send.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "sourceUrl": "https://www.parlament.gv.at/en/experience/visitor-center",
+    "status": "in_trip",
+    "lookup": "Rathausplatz, Vienna",
+    "priority": "must",
+    "note": "הכול חינם מבחוץ, והחצרות של ההופבורג פתוחות. מרכז המבקרים של הפרלמנט: שישי 8:00–18:00, עם תעודה מזהה. חצר האוניברסיטה פתוחה בשעות הפעילות, מצומצמות באוגוסט."
+   },
+   "a_dom": {
+    "id": "a_dom",
+    "name": "קתדרלת סטפנוס הקדוש",
+    "area": "וינה",
+    "category": "culture",
+    "description": "הסמל של וינה, עם גג הרעפים הצבעוני, עשר דקות הליכה מהאופרה דרך מדרחוב קרנטנר. מסתכלים מבחוץ, ומשם חזרה לדירה.",
+    "durationMinutes": 30,
+    "lat": 48.2085,
+    "lng": 16.3731,
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dd/Wien_-_Stephansdom_%281%29.JPG/960px-Wien_-_Stephansdom_%281%29.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "sourceUrl": "https://stephansdom-wien.at/",
+    "status": "in_trip",
+    "lookup": "St. Stephen's Cathedral, Vienna",
+    "priority": "spare",
+    "note": "המגדל הדרומי (343 מדרגות): 9:00–19:00, 8 אירו למבוגר, 3 לילד. מי שלא נכנס לכנסיות מסתפק בכיכר."
+   },
+   "a_nhm": {
+    "id": "a_nhm",
+    "name": "מוזיאון הטבע",
+    "area": "וינה",
+    "category": "culture",
+    "description": "",
+    "durationMinutes": 90,
+    "lat": 48.2052,
+    "lng": 16.3599,
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2f/Wien_-_Naturhistorisches_Museum_%284%29.JPG/960px-Wien_-_Naturhistorisches_Museum_%284%29.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "sourceUrl": "https://www.nhm.at/en/information",
+    "status": "suggested",
+    "lookup": "Naturhistorisches Museum, Vienna",
+    "entry": {
+     "last": null,
+     "closes": "18:00",
+     "season": "summer",
+     "source": "https://www.nhm.at/en/information",
+     "confirmed": true
+    },
+    "backupDay": 2,
+    "note": "במקום ההליכה ברינג, ביום גשום: שלדי דינוזאורים, מטאוריטים ואולמות ענק, באחד משני הבניינים התאומים שעל השדרה. 18 אירו למבוגר, חינם עד גיל 19. סגור בימי שלישי."
+   },
+   "a_market": {
+    "id": "a_market",
+    "name": "שוק כרמליטר",
+    "area": "וינה",
+    "category": "city",
+    "description": "",
+    "durationMinutes": 40,
+    "lat": 48.2175,
+    "lng": 16.377,
+    "imageUrl": null,
+    "sourceUrl": "https://www.wien.gv.at/freizeit/einkaufen/maerkte/lebensmittel/karmelitermarkt.html",
+    "status": "suggested",
+    "lookup": "Karmelitermarkt",
+    "backupDay": 2,
+    "note": "במקום הפיקניק בפארק, אם חוזרים מוקדם: שוק שכונתי ברובע השני, עם שוק איכרים בשישי (6:00–19:30). פירות וירקות לשבת; רוב דוכני האוכל המוכן אינם כשרים."
+   },
+   "a_shul": {
+    "id": "a_shul",
+    "name": "תפילת שבת ברובע השני",
+    "area": "וינה",
+    "category": "culture",
+    "description": "ברובע השני, הלב היהודי של וינה, יש יותר מעשרה בתי כנסת במרחק הליכה: אשכנזים, חסידיים, בוכריים וגאורגיים, וגם בית חב״ד.",
+    "durationMinutes": 150,
+    "lat": 48.2146,
+    "lng": 16.3791,
+    "imageUrl": null,
+    "sourceUrl": "https://www.ikg-wien.at/en/synagogues",
+    "status": "in_trip",
+    "lookup": "Leopoldstadt, Vienna",
+    "priority": "must",
+    "note": "לפי רשימת הקהילה: Ohel Moshe (Lilienbrunngasse 19), Machsike Hadass (Große Mohrengasse 19), Agudas Israel (Tempelgasse 3), בית חב״ד (Taborstraße 20a) ועוד. שעות התפילה לא מפורסמות: לברר מראש מול בית הכנסת. לא בכל מקום יש עזרת נשים פעילה: לשאול. להביא תעודה מזהה."
+   },
+   "a_old": {
+    "id": "a_old",
+    "name": "ערב בעיר העתיקה: הגראבן וקרנטנר",
+    "area": "וינה",
+    "category": "city",
+    "description": "אחרי מנוחת הצהריים, כשהחום נשבר: חוצים את תעלת הדנובה ונכנסים למדרחובים של העיר העתיקה. חלונות הראווה של כל המותגים, עמוד המגפה, נגני רחוב, והקתדרלה מוארת.",
+    "durationMinutes": 150,
+    "lat": 48.2088,
+    "lng": 16.3695,
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/49/Wien_-_Graben_%282%29.JPG/960px-Wien_-_Graben_%282%29.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "sourceUrl": null,
+    "status": "in_trip",
+    "lookup": "Graben, Vienna",
+    "anchor": true,
+    "priority": "must",
+    "light": "sunset",
+    "note": "כקילומטר וחצי מהרובע השני לכל כיוון. יוצאים בסביבות 18:30 וחוזרים לקראת צאת השבת (21:16). בווינה יש עירוב: לבדוק ביום שישי שהוא תקין."
+   },
+   "a_augarten": {
+    "id": "a_augarten",
+    "name": "פארק אאוגרטן",
+    "area": "וינה",
+    "category": "nature",
+    "description": "",
+    "durationMinutes": 75,
+    "lat": 48.2244,
+    "lng": 16.3777,
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/23/Wien_-_Palais_Augarten_%282%29.JPG/960px-Wien_-_Palais_Augarten_%282%29.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "sourceUrl": null,
+    "status": "suggested",
+    "lookup": "Augarten",
+    "backupDay": 3,
+    "note": "במקום העיר העתיקה, למי שמעדיף ירוק ושקט: פארק בארוק רחב בתוך הרובע השני, עם שדרות עצים, דשא ושני מגדלי בטון ענקיים ממלחמת העולם. חינם, עשר דקות הליכה."
+   },
+   "a_prater": {
+    "id": "a_prater",
+    "name": "השדרה הראשית של הפראטר",
+    "area": "וינה",
+    "category": "nature",
+    "description": "",
+    "durationMinutes": 90,
+    "lat": 48.2088,
+    "lng": 16.4058,
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/78/Wien_02_Prater_a.jpg/960px-Wien_02_Prater_a.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "sourceUrl": null,
+    "status": "suggested",
+    "lookup": "Prater Hauptallee",
+    "backupDay": 3,
+    "note": "במקום העיר העתיקה: שדרת ערמונים ישרה של ארבעה קילומטרים, בלי מכוניות. הולכים קטע וחוזרים. חינם; כ-2 ק״מ מהרובע השני עד תחילת השדרה."
+   },
+   "s_zvolen": {
+    "id": "s_zvolen",
+    "name": "עצירת צהריים מול טירת זבולן",
+    "area": "זבולן",
+    "category": "culture",
+    "description": "טירה גותית לבנה על גבעה באמצע הדרך, שעתיים מהשדה. מקום למתוח רגליים ולאכול את מה שנשאר משבת.",
+    "durationMinutes": 45,
+    "lat": 48.5731,
+    "lng": 19.1272,
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/98/Zvolen_hrad.jpg/960px-Zvolen_hrad.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "sourceUrl": null,
+    "status": "in_trip",
+    "lookup": "Zvolen Castle",
+    "priority": "spare",
+    "note": "מבחוץ היא לא מרשימה במיוחד, ולא חייבים להיכנס. בפנים גלריה לאומית: רביעי–ראשון 10:00–17:30 לפי אתר התיירות של סלובקיה. ב-2026 דווח על שיפוץ מתוכנן: ייתכן שסגורה ב-2027."
+   },
+   "h_ruda": {
+    "id": "h_ruda",
+    "name": "האגם הטורקיז של רודבניה",
+    "area": "רודבניה",
+    "category": "nature",
+    "description": "מכרה ברזל נטוש שהתמלא מים: אגם בצבע טורקיז בין קירות סלע אדומים, כמו בתמנע. הליכה קצרה מהחניה, מזחים קטנים מעץ, ומקום לשכשך רגליים ולאכול פרי.",
+    "durationMinutes": 60,
+    "lat": 48.39317,
+    "lng": 20.63713,
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/c/c1/Rudab%C3%A1nya_l%C3%A9gifot%C3%B3.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "sourceUrl": null,
+    "status": "in_trip",
+    "lookup": "Rudabánya",
+    "anchor": true,
+    "priority": "must",
+    "note": "חינם. השחייה אסורה: המים קרים מאוד והקרקעית צונחת בבת אחת. חניה בתשלום קטן, כקילומטר מהאגם. חצי שעה מהכפר, אז זה סוף טוב ליום הנסיעה. לא להשאיר חפצים גלויים ברכב העמוס."
+   },
+   "h_coop": {
+    "id": "h_coop",
+    "name": "קניות בסופר באדלני",
+    "area": "אדלני",
+    "category": "city",
+    "description": "העיירה האחרונה לפני הכפר: ירקות, פירות, ביצים ושתייה לימים הקרובים.",
+    "durationMinutes": 30,
+    "lat": 48.2967,
+    "lng": 20.7333,
+    "imageUrl": null,
+    "sourceUrl": null,
+    "status": "in_trip",
+    "lookup": "Edelény",
+    "priority": "spare",
+    "note": "בכפר עצמו אין חנות של ממש. ביום ראשון הסופרים בהונגריה פתוחים בדרך כלל עד הצהריים או אחר הצהריים המוקדמים: אם מאחרים, קונים מחר."
+   },
+   "s_bystre": {
+    "id": "s_bystre",
+    "name": "מפל ביסטרה",
+    "area": "חריניובה",
+    "category": "nature",
+    "description": "",
+    "durationMinutes": 150,
+    "lat": 48.6241,
+    "lng": 19.4817,
+    "imageUrl": null,
+    "sourceUrl": null,
+    "status": "suggested",
+    "lookup": "Vodopád Bystrého potoka",
+    "backupDay": 4,
+    "note": "במקום האגם של רודבניה, למי שרוצה הליכה אמיתית באמצע הנסיעה: מפל של 23 מטר ביער, עם סולמות ומעקות ליד המים. שביל של 4.5 ק״מ וכ-350 מ׳ עלייה, כשעתיים; מהמלון ההררי פוליאנה מגיעים בחצי שעה. מוסיף כ-40 דקות נסיעה."
+   },
+   "s_kraliky": {
+    "id": "s_kraliky",
+    "name": "הערוץ והמפל של קרליקי",
+    "area": "בנסקה ביסטריצה",
+    "category": "nature",
+    "description": "",
+    "durationMinutes": 75,
+    "lat": 48.7336,
+    "lng": 19.04,
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/59/Kr%C3%A1liky_2010.jpg/960px-Kr%C3%A1liky_2010.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "sourceUrl": "https://www.zlavomat.sk/vylety/2640-kralicka-tiesnava",
+    "status": "suggested",
+    "lookup": "Králiky, Banská Bystrica",
+    "backupDay": 4,
+    "note": "במקום טירת זבולן: שביל קל של כ-2 ק״מ בתוך ערוץ נחל עד מפל של 7 מטר, מתאים לילדים. רטוב וחלק בסוף. סטייה של כחצי שעה מהדרך."
+   },
+   "h_salt": {
+    "id": "h_salt",
+    "name": "גבעת המלח של אגרסלוק",
+    "area": "אגרסלוק",
+    "category": "nature",
+    "description": "",
+    "durationMinutes": 180,
+    "lat": 47.8567,
+    "lng": 20.3306,
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/e/ed/Egerszal%C3%B3k1.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "sourceUrl": null,
+    "status": "suggested",
+    "lookup": "Egerszalók",
+    "backupDay": 4,
+    "note": "במקום הדרך דרך סלובקיה: נוסעים דרך בודפשט ועוצרים במרחצאות שמול \"פמוקלה ההונגרית\", מדרגות מלח לבנות שנוצרו ממעיין חם. כרטיס יום 10,700–11,900 פורינט למבוגר, 8,300–9,200 לילד; ראשון–חמישי 10:00–20:00. רחצה מעורבת. כ-5 שעות נסיעה בסך הכול."
+   },
+   "h_baradla": {
+    "id": "h_baradla",
+    "name": "מערת ברדלה: סיור האגם האדום",
+    "area": "אגטלק",
+    "category": "nature",
+    "description": "מערת הנטיפים הגדולה של הונגריה, אתר מורשת עולמית. הסיור האמצעי, 2.3 ק״מ מתחת לאדמה, עובר באולמות פחות צפופים ומגיע לאולם הקונצרטים הענק.",
+    "durationMinutes": 130,
+    "lat": 48.48438,
+    "lng": 20.53956,
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/43/Minerva_sisakja.jpg/960px-Minerva_sisakja.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "sourceUrl": "https://anp.hu/en/tura/3",
+    "status": "in_trip",
+    "lookup": "Baradla Cave",
+    "anchor": true,
+    "priority": "must",
+    "note": "רק בסיור מודרך, כ-100 דקות; יציאות ב-11:00 וב-14:00 לפי הלוח שפורסם. 4,700 פורינט למבוגר, 3,800 לתלמיד. אי אפשר להזמין מראש: קונים בקופה של יושוופו (9:00–17:00), ואוטובוס של הפארק לוקח לפתח. ההדרכה בדרך כלל בהונגרית: לבקש דף באנגלית או לשאול על מלווה דובר אנגלית. 10 מעלות בפנים: סווטשירט ונעליים סגורות."
+   },
+   "h_tenger": {
+    "id": "h_tenger",
+    "name": "אגם \"עין הים\" ביושוופו",
+    "area": "יושוופו",
+    "category": "nature",
+    "description": "אגם קטן בצבע ברקת בין עצים, ממש מעבר לכביש מהיציאה מהמערה. מקום לארוחת הצהריים.",
+    "durationMinutes": 30,
+    "lat": 48.48348,
+    "lng": 20.55367,
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/2/27/J%C3%B3svaf%C5%914%2C_Hungary.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "sourceUrl": null,
+    "status": "in_trip",
+    "lookup": "Jósvafő",
+    "priority": "spare",
+    "note": "חינם, לא לרחצה. בקיץ יבש האגם עלול להיות ריק: כך היה באוגוסט 2026. הכפר עצמו יפה לסיבוב קצר, עם דוכני דבש וריבות בעונה."
+   },
+   "h_rakaca": {
+    "id": "h_rakaca",
+    "name": "אחר הצהריים במאגר רקצה",
+    "area": "רקצה",
+    "category": "nature",
+    "description": "אגם גדול ושקט בין גבעות, רבע שעה מהכפר. מקומיים קופצים למים מהמזחים, ויש דשא לשבת עליו.",
+    "durationMinutes": 90,
+    "lat": 48.453,
+    "lng": 20.825,
+    "imageUrl": null,
+    "sourceUrl": null,
+    "status": "in_trip",
+    "lookup": "Rakacai-víztároló",
+    "priority": "spare",
+    "note": "אין כאן חוף רחצה מוכרז עם מציל: המאגר לא מופיע ברשימת אתרי הרחצה המורשים של המחוז ל-2026. רחצה על אחריותכם, ורק למי ששוחה היטב."
+   },
+   "h_short": {
+    "id": "h_short",
+    "name": "הסיור הקצר של אגטלק",
+    "area": "אגטלק",
+    "category": "nature",
+    "description": "",
+    "durationMinutes": 75,
+    "lat": 48.4715,
+    "lng": 20.4952,
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/d/db/Civertanlegifotoaggtelek1.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "sourceUrl": "https://anp.hu/en/tura/2",
+    "status": "suggested",
+    "lookup": "Aggtelek",
+    "backupDay": 5,
+    "note": "במקום סיור האגם האדום, אם פספסתם את היציאה או שהקטנים לא יחזיקו 100 דקות: קילומטר אחד, שעה, מהכניסה הראשית שבכפר אגטלק. יציאות ב-10:00, 13:00 ו-15:00; 4,200 פורינט למבוגר. עמוס יותר."
+   },
+   "h_rudamine": {
+    "id": "h_rudamine",
+    "name": "מוזיאון המכרות ברודבניה",
+    "area": "רודבניה",
+    "category": "culture",
+    "description": "",
+    "durationMinutes": 60,
+    "lat": 48.3737,
+    "lng": 20.624,
+    "imageUrl": null,
+    "sourceUrl": null,
+    "status": "suggested",
+    "lookup": "Rudabánya Mining Museum",
+    "backupDay": 5,
+    "note": "במקום האגם של רקצה, ביום גשום: מוזיאון קטן לכרייה ולמאובן \"רודפיתקוס\", קוף קדמון בן עשרה מיליון שנה שנמצא כאן. שעות ומחיר לא אומתו."
+   },
+   "h_libego": {
+    "id": "h_libego",
+    "name": "רכבל הכיסאות של לילאפירד",
+    "area": "לילאפירד",
+    "category": "nature",
+    "description": "רכבל כיסאות פתוח של יותר מקילומטר, שעולה לאט מעל היער מ-333 ל-606 מטר.",
+    "durationMinutes": 60,
+    "lat": 48.0982,
+    "lng": 20.62129,
+    "imageUrl": null,
+    "sourceUrl": "https://libegopark.hu",
+    "status": "in_trip",
+    "lookup": "Lillafüredi Libegő",
+    "priority": "spare",
+    "entry": {
+     "last": "17:45",
+     "closes": "18:00",
+     "season": "summer",
+     "source": "https://libegopark.hu",
+     "confirmed": false
+    },
+    "note": "3,900 פורינט למבוגר הלוך ושוב, 3,100 לילד; חניה 2,200. כ-17 דקות לכל כיוון. חשוב לדעת: למעלה אין תצפית, רק יער; החוויה היא הנסיעה עצמה. שאר מתקני הפארק שלידו היו סגורים באוגוסט 2026."
+   },
+   "h_szinva": {
+    "id": "h_szinva",
+    "name": "מפל סינבה והגנים התלויים",
+    "area": "לילאפירד",
+    "category": "nature",
+    "description": "המפל הגבוה בהונגריה, 20 מטר, יורד מתחת למלון הארמון. שבילי אבן ומדרגות בין טרסות של גנים.",
+    "durationMinutes": 30,
+    "lat": 48.1028,
+    "lng": 20.6222,
+    "imageUrl": null,
+    "sourceUrl": null,
+    "status": "in_trip",
+    "lookup": "Szinva Waterfall",
+    "priority": "spare",
+    "note": "חינם. בקיץ יבש הוא עלול להיות בלי מים: כך היה ב-2012, ב-2019 ובאוגוסט 2026. גם בלי מים הגנים והמלון שווים רבע שעה."
+   },
+   "h_hamori": {
+    "id": "h_hamori",
+    "name": "סירות משוטים באגם האמורי",
+    "area": "לילאפירד",
+    "category": "nature",
+    "description": "אגם ירוק וצר בין הרים מיוערים, עם מלון הארמון בקצה. משכירים סירות משוטים וסירות פדלים, ואפשר להקיף חלק ממנו ברגל.",
+    "durationMinutes": 90,
+    "lat": 48.1079,
+    "lng": 20.6159,
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/17/Lillaf%C3%BCred%2C_Palace_Hotel_%281%29.jpg/960px-Lillaf%C3%BCred%2C_Palace_Hotel_%281%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "sourceUrl": null,
+    "status": "in_trip",
+    "lookup": "Lake Hámori",
+    "anchor": true,
+    "priority": "must",
+    "entry": {
+     "last": null,
+     "closes": "18:00",
+     "season": "summer",
+     "source": "https://www.miskolc.hu",
+     "confirmed": false
+    },
+    "note": "השכרת סירות 15.4–15.10, כל יום 10:00–18:00 לפי אתר העירייה; המחיר לא אומת. לקחת בחשבון שלוקח זמן ללמוד לחתור ישר."
+   },
+   "h_cave": {
+    "id": "h_cave",
+    "name": "מערת סנט אישטוואן",
+    "area": "לילאפירד",
+    "category": "nature",
+    "description": "מערת נטיפים קצרה וקרירה, חמש דקות הליכה מהאגם. הפוגה טובה מהחום של אמצע היום.",
+    "durationMinutes": 45,
+    "lat": 48.0997,
+    "lng": 20.6214,
+    "imageUrl": null,
+    "sourceUrl": null,
+    "status": "in_trip",
+    "lookup": "Szent István Cave",
+    "priority": "spare",
+    "note": "בסיור מודרך של כחצי שעה, אפריל–ספטמבר 9:00–17:00; 2,400 פורינט, 1,800 בהנחה (ממקור לא רשמי). שפת ההדרכה לא אומתה."
+   },
+   "h_train": {
+    "id": "h_train",
+    "name": "רכבת היער של לילאפירד",
+    "area": "לילאפירד",
+    "category": "nature",
+    "description": "",
+    "durationMinutes": 90,
+    "lat": 48.1035,
+    "lng": 20.6245,
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/54/Lillaf%C3%BCredNarrowGaugeRailway1928.jpg/960px-Lillaf%C3%BCredNarrowGaugeRailway1928.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "sourceUrl": "https://www.laev.hu",
+    "status": "suggested",
+    "lookup": "Lillafüred Forest Railway",
+    "backupDay": 6,
+    "note": "במקום רכבל הכיסאות: רכבת צרה ופתוחה דרך היער והמנהרות, עד גרדנה (כשעה לכל כיוון מהעיר, פחות מלילאפירד). 2,600 פורינט למבוגר לכיוון, 1,900 לילד; כרטיס משפחתי יומי 18,900. לוח הקיץ לא פורסם: יוצאת כל שעה וחצי עד שעתיים."
+   },
+   "h_szalajka": {
+    "id": "h_szalajka",
+    "name": "עמק סלאיקה: רכבת למעלה, ברגל למטה",
+    "area": "סילבשוואראד",
+    "category": "nature",
+    "description": "",
+    "durationMinutes": 210,
+    "lat": 48.076,
+    "lng": 20.4103,
+    "imageUrl": null,
+    "sourceUrl": null,
+    "status": "suggested",
+    "lookup": "Szalajka Valley",
+    "backupDay": 6,
+    "note": "במקום כל היום בלילאפירד, למי שרוצה מסלול הליכה: עמק עם אגמים קטנים ומפל הצעיף המדורג. עולים ברכבת היער (כרבע שעה) ויורדים ברגל, עד 5 ק״מ, קל. בכניסה שדרת דוכנים, ובכפר חוות סוסי הליפיצאנר (9:00–12:00, 13:00–17:00; להתקשר לפני). אין כניסה למים. שעה ורבע מהכפר."
+   },
+   "h_dios": {
+    "id": "h_dios",
+    "name": "מצודת דיושגיור",
+    "area": "מישקולץ",
+    "category": "culture",
+    "description": "",
+    "durationMinutes": 90,
+    "lat": 48.0975,
+    "lng": 20.6894,
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/en/d/df/Diosgyor.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "sourceUrl": null,
+    "status": "suggested",
+    "lookup": "Castle of Diósgyőr",
+    "backupDay": 6,
+    "note": "במקום המערה, או ביום שבו הכול סגור: מצודת מלכים מימי הביניים עם ארבעה מגדלים שעולים עליהם, עשר דקות מלילאפירד לכיוון מישקולץ. שעות ומחיר לא אומתו."
+   },
+   "h_kerestir": {
+    "id": "h_kerestir",
+    "name": "קרסטיר: הבית של רבי ישעיה",
+    "area": "בודרוגקרסטור",
+    "category": "culture",
+    "description": "כפר קטן בין כרמי טוקאי שאלפי חסידים עולים אליו: ביתו של רבי ישעיה שטיינר, \"רבי שייעלה\", שהיה מאכיל כל מי שנכנס. הבית והכנסת האורחים פועלים עד היום.",
+    "durationMinutes": 60,
+    "lat": 48.16028,
+    "lng": 21.35972,
+    "imageUrl": null,
+    "sourceUrl": "https://rebshayele.org",
+    "status": "in_trip",
+    "lookup": "Bodrogkeresztúr",
+    "priority": "spare",
+    "note": "בדרך, על כביש 37 לכיוון סרנץ׳, יש \"כביש מנגן\": בנסיעה של 80 קמ״ש הגלגלים מנגנים שיר עם. לפי אתר המקום מוגשות ארוחות כשרות חינם לכל אורח, בתרומה; שם המשגיח לא מפורסם, אז לשאול במקום. האוכל פשוט: לא לבנות עליו כארוחה העיקרית. בית הכנסת פעיל."
+   },
+   "h_bob": {
+    "id": "h_bob",
+    "name": "מגלשת ההרים של זמפלן",
+    "area": "שאטוראליאויהיי",
+    "category": "nature",
+    "description": "מזחלת על מסילה של יותר משני קילומטרים במורד ההר, מהארוכות באירופה. כל אחד שולט במהירות שלו בעזרת בלם.",
+    "durationMinutes": 60,
+    "lat": 48.41289,
+    "lng": 21.63915,
+    "imageUrl": null,
+    "sourceUrl": "https://zemplenkalandpark.hu/arak/",
+    "status": "in_trip",
+    "lookup": "Zemplén Kalandpark",
+    "priority": "must",
+    "note": "3,500 פורינט למבוגר, 2,500 לילד. לבד מגיל 12, לפי מקור לא רשמי; קטנים יותר עם מבוגר. בדצמבר 2026 המסלול היה סגור לתחזוקה: לוודא באתר שהוא פתוח. הקופות נסגרות מוקדם יחסית: שעות הקיץ לא פורסמו."
+   },
+   "h_lift": {
+    "id": "h_lift",
+    "name": "הרכבל לפסגה והתצפית השקופה",
+    "area": "שאטוראליאויהיי",
+    "category": "nature",
+    "description": "רכבל הכיסאות הארוך בהונגריה, בשני קטעים, עד פסגת מגש-הג׳. למעלה מגדל תצפית עם רצפת זכוכית, והונגריה וסלובקיה פרושות מתחת.",
+    "durationMinutes": 120,
+    "lat": 48.40186,
+    "lng": 21.63182,
+    "imageUrl": null,
+    "sourceUrl": "https://zemplenkalandpark.hu/arak/",
+    "status": "in_trip",
+    "lookup": "Magas-hegy, Sátoraljaújhely",
+    "anchor": true,
+    "priority": "must",
+    "note": "4,000 פורינט למבוגר הלוך ושוב, 3,500 לילד. כ-45 דקות לכל כיוון עם ההחלפה באמצע: מי שלא אוהב גבהים או ישיבה ארוכה נשאר למטה. הכרטיס האחרון נמכר שעה לפני הסגירה."
+   },
+   "h_bridge": {
+    "id": "h_bridge",
+    "name": "הגשר התלוי של 723 מטר",
+    "area": "שאטוראליאויהיי",
+    "category": "nature",
+    "description": "גשר הולכי רגל תלוי בין שתי גבעות, 84 מטר מעל העמק, עם קטע של רצפת זכוכית באמצע. נפתח ב-2024.",
+    "durationMinutes": 60,
+    "lat": 48.38992,
+    "lng": 21.63978,
+    "imageUrl": null,
+    "sourceUrl": "https://zemplenkalandpark.hu/arak/",
+    "status": "in_trip",
+    "lookup": "Nemzeti Összetartozás Hídja",
+    "priority": "spare",
+    "note": "4,000–5,000 פורינט לאדם, בכרטיס אשראי בלבד; עד גיל 14 עם מבוגר. למשפחה של שישה זה מצטבר. מהתחנה האמצעית של הרכבל ממשיכים אליו ברכבל נוסף (2,500 פורינט), אבל אפשר גם לנסוע ברכב לחניון שבגבעת המצודה וללכת 300 מטר תלולים, בלי רכבל."
+   },
+   "h_megyer": {
+    "id": "h_megyer",
+    "name": "אגם המכתש בהר מג׳ר",
+    "area": "שארושפטק",
+    "category": "nature",
+    "description": "",
+    "durationMinutes": 90,
+    "lat": 48.35721,
+    "lng": 21.57283,
+    "imageUrl": null,
+    "sourceUrl": null,
+    "status": "suggested",
+    "lookup": "Megyer-hegyi Tengerszem",
+    "backupDay": 7,
+    "note": "במקום הגשר התלוי: מחצבת אבני ריחיים עתיקה שהתמלאה מים, אגם ירוק בין קירות סלע של 70 מטר. שביל מקיף מלמעלה עם תצפיות, וירידה מסודרת לשפת המים. הליכה קצרה מהחניה; אין רחצה. רבע שעה משאטוראליאויהיי."
+   },
+   "h_patak": {
+    "id": "h_patak",
+    "name": "טירת רקוצי בשארושפטק",
+    "area": "שארושפטק",
+    "category": "culture",
+    "description": "",
+    "durationMinutes": 90,
+    "lat": 48.31559,
+    "lng": 21.5689,
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/26/S%C3%A1rospatak_-_Castle.jpg/960px-S%C3%A1rospatak_-_Castle.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "sourceUrl": "https://rakoczimuzeum.hu",
+    "status": "suggested",
+    "lookup": "Rákóczi Castle, Sárospatak",
+    "entry": {
+     "last": null,
+     "closes": "18:00",
+     "season": "summer",
+     "source": "https://www.museum.hu",
+     "confirmed": false
+    },
+    "backupDay": 7,
+    "note": "במקום פארק זמפלן, ביום גשום או למי שלא בעניין של גבהים: טירת רנסנס על נהר הבודרוג, עם מגדל שעולים עליו, חומות וגנים. שלישי–ראשון 10:00–18:00, סגור בשני; המחיר לא אומת."
+   },
+   "h_bath": {
+    "id": "h_bath",
+    "name": "מרחצאות וגרדו בשארושפטק",
+    "area": "שארושפטק",
+    "category": "nature",
+    "description": "",
+    "durationMinutes": 150,
+    "lat": 48.33043,
+    "lng": 21.5815,
+    "imageUrl": null,
+    "sourceUrl": null,
+    "status": "suggested",
+    "lookup": "Végardó Fürdő",
+    "backupDay": 7,
+    "note": "במקום הרכבל, ביום חם מאוד: בריכות שחייה ובריכות תרמיות פתוחות עם מדשאות. 3,300 פורינט למבוגר, 2,700 לילד (ממקור לא רשמי). רחצה מעורבת."
+   },
+   "h_canoe": {
+    "id": "h_canoe",
+    "name": "קאנו בנהר הבודרוג, מטוקאי",
+    "area": "טוקאי",
+    "category": "nature",
+    "description": "",
+    "durationMinutes": 180,
+    "lat": 48.123,
+    "lng": 21.412,
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/7/7b/Tokajcivertanlegi1.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "sourceUrl": null,
+    "status": "suggested",
+    "lookup": "Tokaj",
+    "backupDay": 7,
+    "note": "במקום פארק זמפלן, יום מים שקט: משכירים קאנו לשלושה או לארבעה (5,500–6,500 פורינט ליום, לפי רישום לא מתוארך) וחותרים בנהר שקט בין עצים. הכניסה לשמורת בודרוגזוג דורשת היתר: לשאול בלשכת התיירות של טוקאי. עשר דקות מקרסטיר."
+   },
+   "s_mine": {
+    "id": "s_mine",
+    "name": "המכרה של בנסקה שטיאבניצה",
+    "area": "בנסקה שטיאבניצה",
+    "category": "culture",
+    "description": "מוזיאון כרייה פתוח: מעל האדמה מכונות ומגדלי פיר, ומתחתיה סיור של שעה וחצי במכרה כסף אמיתי, עם מעיל כורים, קסדה ופנס.",
+    "durationMinutes": 160,
+    "lat": 48.45131,
+    "lng": 18.88851,
+    "imageUrl": null,
+    "sourceUrl": "https://www.muzeumbs.sk/sk/banske-muzeum-v-prirode",
+    "status": "in_trip",
+    "lookup": "Open-Air Mining Museum, Banská Štiavnica",
+    "priority": "must",
+    "note": "כניסות למכרה ב-9:00, 12:00 ו-15:00, רביעי–ראשון; סגור בשני ובשלישי. זה הלוח שפורסם באתר הרשמי בחורף 2026–27: לוח הקיץ עוד לא פורסם, ואין אישור שיש יותר כניסות באוגוסט. ההדרכה בסלובקית: סיור באנגלית עולה 20 אירו נוספים וצריך לבקש אותו לפחות 24 שעות מראש (האתר לא מציין איך; בפרטי הקשר שלו דוא״ל וטלפון, לכתוב לשם). לא נמצא מדריך כתוב או קולי באנגלית כחלופה. כרטיס 14 אירו למבוגר, 7 לילד מגיל 6 (מחירון מ-1.10.2026), עד גיל 6 חינם; אין כרטיס משפחתי. האתר ממליץ להזמין מראש. 8–10 מעלות ורטוב בפנים; 130 מדרגות. להגיע עד 11:40: מי שמאחר בשבע דקות מפספס. הזמן כאן כולל את ההמתנה ליציאה של 12:00 ואת הסיור העצמאי למעלה."
+   },
+   "s_town": {
+    "id": "s_town",
+    "name": "העיר העתיקה של בנסקה שטיאבניצה",
+    "area": "בנסקה שטיאבניצה",
+    "category": "city",
+    "description": "עיירת כורים על מדרון תלול, אתר מורשת עולמית: כיכר השילוש עם בתי הסוחרים הצבעוניים, שתי טירות, וסמטאות שמרגישות כמו עיירה באיטליה. מצלמים בכל פינה.",
+    "durationMinutes": 60,
+    "lat": 48.4597,
+    "lng": 18.8933,
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/c/c5/SK_BS_Trinity_Square.PNG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "sourceUrl": "https://www.pivovarerb.sk",
+    "status": "in_trip",
+    "lookup": "Banská Štiavnica",
+    "anchor": true,
+    "priority": "must",
+    "note": "הסיבוב ברגל חינם. לחפש ברחוב Novozámocká את בית הכנסת הישן, עם לוחות הברית על החזית: מבשלת הבירה ERB שלידו שיפצה אותו ב-2013 ומשתמשת בו, ובחנות שלה מספרים על הבניין. הרחובות תלולים ומרוצפים; חניה בתשלום בשולי המרכז. לצאת לשדה עד 15:45."
+   },
+   "s_stone": {
+    "id": "s_stone",
+    "name": "\"ים האבן\" בויחנה",
+    "area": "ויחנה",
+    "category": "nature",
+    "description": "",
+    "durationMinutes": 45,
+    "lat": 48.5093,
+    "lng": 18.7915,
+    "imageUrl": null,
+    "sourceUrl": "https://www.zlavomat.sk/vylety/3794-kamenne-more",
+    "status": "suggested",
+    "lookup": "Kamenné more, Vyhne",
+    "backupDay": 8,
+    "note": "במקום הסיבוב בעיר, אם נשאר זמן אחרי המכרה: שדה ענק של גושי לבה קרושה על מדרון, רבע שעה נסיעה מהעיירה, בדרך לשדה. הליכה קצרה וקלה בשביל הכחול מבריכות ויחנה; לא נמצא שנגבה תשלום."
+   },
+   "s_trnava": {
+    "id": "s_trnava",
+    "name": "מגדל העיר של טרנבה",
+    "area": "טרנבה",
+    "category": "culture",
+    "description": "",
+    "durationMinutes": 45,
+    "lat": 48.3776,
+    "lng": 17.5874,
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9b/Troji%C4%8Dn%C3%A9_n%C3%A1mestie.jpg/960px-Troji%C4%8Dn%C3%A9_n%C3%A1mestie.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "sourceUrl": null,
+    "status": "suggested",
+    "lookup": "Trnava",
+    "backupDay": 8,
+    "note": "במקום המכרה, אם לא הזמנתם סיור באנגלית: עיר עתיקה עם חומות וכיכר, חצי שעה לפני השדה. עולים למגדל העיר בשעה עגולה; כ-4 אירו למבוגר, 2 לילד (לא מתוארך), והשעות סותרות בין מקורות."
+   },
+   "s_avion": {
+    "id": "s_avion",
+    "name": "קניות אחרונות ליד השדה",
+    "area": "ברטיסלבה",
+    "category": "city",
+    "description": "",
+    "durationMinutes": 60,
+    "lat": 48.166,
+    "lng": 17.179,
+    "imageUrl": null,
+    "sourceUrl": null,
+    "status": "suggested",
+    "lookup": "Avion Shopping Park",
+    "backupDay": 8,
+    "note": "במקום \"ים האבן\", או אם הטיסה מתעכבת: מרכז קניות ענק צמוד לשדה התעופה, עם בתי קפה. כנראה פתוח עד 21:00 בימי חול; לא אומת באתר הרשמי."
+   }
+  },
+  "destinationSpots": [
+   {
+    "name": "וינה",
+    "lat": 48.2083,
+    "lng": 16.3725
+   },
+   {
+    "name": "צפון-מזרח הונגריה",
+    "lat": 48.39,
+    "lng": 20.79
+   },
+   {
+    "name": "בנסקה שטיאבניצה",
+    "lat": 48.4597,
+    "lng": 18.8933
+   }
+  ],
+  "origin": "תל אביב",
+  "startDate": "2027-08-05",
+  "startMonth": null,
+  "datesOpen": false,
+  "travelers": {
+   "adults": 2,
+   "children": 4,
+   "childAges": [
+    12,
+    14,
+    16,
+    17
+   ]
+  },
+  "arrival": {
+   "name": "נמל התעופה ברטיסלבה",
+   "searchArea": "Bratislava Airport, Bratislava, Slovakia",
+   "lat": 48.17,
+   "lng": 17.21277778
+  },
+  "departure": {
+   "name": "נמל התעופה ברטיסלבה",
+   "searchArea": "Bratislava Airport, Bratislava, Slovakia",
+   "lat": 48.17,
+   "lng": 17.21277778
+  },
+  "landingTime": "20:20",
+  "takeoffTime": "21:40",
+  "searchArea": null,
+  "stays": {
+   "s_vie": {
+    "id": "s_vie",
+    "name": "דירה ברובע השני של וינה",
+    "searchArea": "Leopoldstadt, Vienna, Austria",
+    "style": "apartment",
+    "budget": null,
+    "description": "דירה גדולה לשישה ברובע השני (לאופולדשטאט), ליד רחוב טאבור: בתי הכנסת, בית חב״ד והסופרים הכשרים במרחק הליכה, והעיר העתיקה רבע שעה ברגל. לשבת: מפתח רגיל, קומה שמגיעים אליה במדרגות, ולבדוק מראש איזה מתג מכבה מה, כדי לא לכבות בטעות את המקרר.",
+    "nights": [
+     1,
+     2,
+     3
+    ],
+    "lat": 48.2165,
+    "lng": 16.3825,
+    "imageUrl": null,
+    "status": "in_trip",
+    "custom": true
+   },
+   "s_abod": {
+    "id": "s_abod",
+    "name": "בית אירוח בכפר אבוד",
+    "searchArea": "Abod, Hungary",
+    "style": "apartment",
+    "budget": null,
+    "description": "בית שלם בכפר קטן ושקט בגבעות שמצפון לאדלני, עם מטבח, חצר וג׳קוזי לערבים. בסיס אחד לארבעה לילות: כל יום יוצאים לכיוון אחר, 40 דקות עד שעה ורבע נסיעה, וחוזרים לבשל ולנוח. הכביש האחרון לכפר צר וחשוך בלילה.",
+    "nights": [
+     4,
+     5,
+     6,
+     7
+    ],
+    "lat": 48.3917,
+    "lng": 20.7917,
+    "imageUrl": null,
+    "status": "in_trip",
+    "custom": true
+   }
+  },
+  "lodgingBrief": {
+   "budget": "any",
+   "styles": [
+    "apartment"
+   ],
+   "needs": [
+    "kitchen",
+    "parking"
+   ],
+   "customNeeds": [
+    "מטבח מלא",
+    "בשבת: מפתח רגיל",
+    "ג׳קוזי או חצר"
+   ],
+   "location": "any"
+  },
+  "attractionsBrief": {
+   "stopsPerDay": 3,
+   "reach": 90,
+   "walking": "moderate",
+   "food": false,
+   "mustSee": [],
+   "notes": "משפחה של שישה עם ילדים גדולים. בסיס אחד בכפר וכל יום כיוון אחר. בכל יום יש יותר אפשרויות ממה שמספיקים, כדי שתהיה חלופה כשמשהו סגור. שומרי שבת; אוכל כשר בלבד: מבשלים בדירות."
+  },
+  "slotBriefs": {},
+  "observance": {
+   "shabbat": true,
+   "holidays": true,
+   "arriveHoursBefore": 3,
+   "outMinutes": 30,
+   "walkKm": 4,
+   "manualCandle": null,
+   "manualEnds": null,
+   "startWeekday": null
+  },
+  "flights": {
+   "out": {
+    "date": "2027-08-05",
+    "fromName": "",
+    "fromCode": null,
+    "toName": "ברטיסלבה",
+    "toCode": "BTS",
+    "departTime": null,
+    "arriveTime": "20:20",
+    "arriveDayOffset": 0,
+    "airline": "",
+    "number": "",
+    "booked": false
+   },
+   "back": {
+    "date": "2027-08-12",
+    "fromName": "ברטיסלבה",
+    "fromCode": "BTS",
+    "toName": "",
+    "toCode": null,
+    "departTime": "21:40",
+    "arriveTime": null,
+    "arriveDayOffset": 0,
+    "airline": "",
+    "number": "",
+    "booked": false
+   }
+  },
+  "logistics": [
+   {
+    "id": "lg_taxi",
+    "kind": "other",
+    "title": "הסעה מהשדה לווינה, ובחזרה ביום ראשון",
+    "detail": "מונית גדולה או הסעה מוזמנת לשישה עם מזוודות: כ-90 ק״מ, שעה ועשר דקות, בסביבות 170–180 אירו לכיוון (מחיר מקיץ 2026). בימים בווינה אין צורך ברכב.",
+    "link": null,
+    "day": 1
+   },
+   {
+    "id": "lg_car",
+    "kind": "car",
+    "title": "רכב שכור מברטיסלבה מיום ראשון: מיניוואן ל-6",
+    "detail": "לוקחים ביום ראשון בבוקר בשדה התעופה ומחזירים שם ביום חמישי עד 19:30. לוודא שמותר לחצות להונגריה. רכב סלובקי כולל בדרך כלל מדבקת אגרה סלובקית; את ההונגרית (כ-6,900 פורינט ל-10 ימים) קונים באינטרנט לפני שעולים על כביש מהיר.",
+    "link": null,
+    "day": 4
+   },
+   {
+    "id": "lg_shul",
+    "kind": "booking",
+    "title": "לברר בית כנסת ושעות תפילה לשבת",
+    "detail": "שעות התפילה ברובע השני לא מפורסמות: לפנות מראש לבית הכנסת שבוחרים. לבית הכנסת הגדול שבמרכז (Stadttempel) נרשמים שלושה ימים מראש עם צילום דרכון.",
+    "link": "https://www.ikg-wien.at/en/synagogues",
+    "day": 3
+   },
+   {
+    "id": "lg_eruv",
+    "kind": "other",
+    "title": "עירוב בווינה: לבדוק ביום שישי",
+    "detail": "בווינה יש עירוב של כ-25 ק״מ, מהמרכז עד הדנובה. באתר העירוב מתפרסם בכל שבוע אם הוא תקין.",
+    "link": "http://www.eruv.at",
+    "day": 2
+   },
+   {
+    "id": "lg_food",
+    "kind": "other",
+    "title": "אוכל כשר: קונים בווינה לכל השבוע",
+    "detail": "בהונגריה ובסלובקיה שבדרך אין חנויות כשרות. ביום שישי קונים בווינה בשר, נקניקים, גבינות ולחם גם לימים שאחרי, עם צידנית לדרך; ירקות, פירות ושתייה קונים בסופרים המקומיים. להביא סיר, מחבת וסכין.",
+    "link": "https://www.ikg-wien.at/en/experience/drink-and-dine",
+    "day": 2
+   },
+   {
+    "id": "lg_mine",
+    "kind": "booking",
+    "title": "להזמין סיור באנגלית במכרה ליום חמישי 12:00",
+    "detail": "לפחות 24 שעות מראש, בתוספת 20 אירו (לפי האתר הרשמי; לא צוין אם לאדם או לקבוצה, לשאול בהזמנה). בלי הזמנה הסיור בסלובקית. הלוח של 9:00, 12:00 ו-15:00 הוא של החורף: לוודא את לוח הקיץ. לצאת מהכפר ב-8:00: שלוש שעות נסיעה.",
+    "link": "https://www.muzeumbs.sk/sk/banske-muzeum-v-prirode",
+    "day": 8
+   },
+   {
+    "id": "lg_cash",
+    "kind": "other",
+    "title": "שלושה מטבעות",
+    "detail": "אירו באוסטריה ובסלובקיה, פורינט בהונגריה. ברוב האתרים אפשר בכרטיס, אבל לחניות קטנות ולדוכנים כדאי מעט מזומן בפורינט. בגשר התלוי של זמפלן משלמים בכרטיס בלבד.",
+    "link": null,
+    "day": null
+   },
+   {
+    "id": "lg_dry",
+    "kind": "other",
+    "title": "בקיץ יבש: מפלים ואגמים קטנים עלולים להיות ריקים",
+    "detail": "מפל סינבה, מפל הצעיף בסלאיקה ואגם \"עין הים\" ביושוופו ניזונים ממעיינות ומתייבשים אחרי חורף שחון. לכל אחד מהם יש חלופה ביום שלו.",
+    "link": null,
+    "day": 6
+   },
+   {
+    "id": "lg_flight",
+    "kind": "flight",
+    "title": "טיסה חזרה ב-21:40",
+    "detail": "להחזיר את הרכב ולהיות בטרמינל עד 18:40. מבנסקה שטיאבניצה לשדה כשעתיים וחמש דקות. אם הטיסה מתעכבת, מרכז הקניות שליד השדה פתוח עד הערב.",
+    "link": null,
+    "day": 8
+   }
+  ],
+  "diary": {},
+  "stage": "summary"
+ }
+}

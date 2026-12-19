@@ -1,0 +1,199 @@
+import { CalendarDays, Flame, FolderOpen, Library, Menu, Download, Monitor, RotateCcw, Route, Save, Smartphone, Settings as Gear, Undo2, Users } from 'lucide-react';
+import { useEffect, useRef, useState } from 'react';
+import { formatTravelers, formatWhen } from '../lib/meta';
+import { useInstall } from '../lib/install';
+import { usePhone } from '../lib/phone';
+import { useApp } from '../store';
+import { ExamplesWindow, type Tab } from './Examples';
+import { SettingsPanel } from './Settings';
+import { Stepper } from './Stepper';
+
+/** One line: which trip this is, where in the plan we are, and one menu for everything else. */
+export function TopBar() {
+  const phone = usePhone();
+  if (phone)
+    return (
+      <header className="@container px-3 pt-[max(0.5rem,env(safe-area-inset-top))] pb-1">
+        <div className="flex items-center gap-1">
+          <div className="min-w-0 flex-1 [&>button]:max-w-full [&>button]:shrink">
+            <TripName />
+          </div>
+          <MainMenu />
+        </div>
+        <div className="mt-1 flex">
+          <Stepper />
+        </div>
+      </header>
+    );
+  return (
+    <header className="flex items-center gap-4 px-5 py-3 @max-[1100px]:gap-2 @max-[1100px]:px-4">
+      <TripName />
+      <Stepper />
+      <MainMenu />
+    </header>
+  );
+}
+
+/** The trip, when it is and who goes. All of it is edited in one place: the frame stage. */
+export function TripName() {
+  const trip = useApp((s) => s.trip);
+  const goToStage = useApp((s) => s.goToStage);
+  const when = formatWhen(trip);
+  const { adults, children } = trip.travelers;
+  return (
+    <button
+      onClick={() => goToStage('frame')}
+      title={`${[trip.title, trip.destination].filter(Boolean).join(' · ') || 'טיול חדש'} · ${formatTravelers(trip.travelers)}${when ? ` · ${when}` : ''}. לחצו כדי לשנות במסגרת הטיול`}
+      className="-ms-1 flex max-w-[280px] min-w-0 shrink-0 items-center gap-3 rounded-2xl py-1 ps-1 pe-3 text-start transition hover:bg-white @max-[1100px]:max-w-[220px] @max-[1100px]:gap-2 @max-[1100px]:pe-1.5"
+    >
+      <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-ink-900 text-white">
+        <Route className="h-5 w-5" strokeWidth={2.2} />
+      </span>
+      <span className="min-w-0">
+        <span className="block truncate text-[15px] leading-tight font-extrabold">{trip.title || trip.destination || 'טיול חדש'}</span>
+        <span className="mt-0.5 flex items-center gap-1.5 text-[13px] leading-tight whitespace-nowrap text-ink-500">
+          <CalendarDays className="h-3.5 w-3.5 shrink-0" />
+          <span className="truncate">{when ?? 'מתי נוסעים?'}</span>
+          <Users className="ms-1 h-3.5 w-3.5 shrink-0" />
+          {adults + children}
+        </span>
+      </span>
+    </button>
+  );
+}
+
+export function MainMenu() {
+  const [open, setOpen] = useState<'menu' | 'settings' | null>(null);
+  const [library, setLibrary] = useState<Tab | null>(null);
+  const box = useRef<HTMLDivElement>(null);
+  const busy = useApp((s) => s.busy);
+  const saved = useApp((s) => s.saved);
+  const rest = useApp((s) => s.trip.observance.shabbat || s.trip.observance.holidays);
+  const hasTrip = useApp((s) => s.trip.daysCount > 0 || Object.keys(s.trip.places).length > 0);
+  const hasContent = useApp(
+    (s) => s.started || s.chat.length > 0 || Object.keys(s.trip.places).length > 0 || Boolean(s.trip.destination) || s.trip.daysCount > 0,
+  );
+  const canUndo = useApp((s) => s.undo !== null);
+  const { resetAll, undoReset } = useApp.getState();
+  const install = useInstall();
+  const viewMode = useApp((s) => s.viewMode);
+  const setViewMode = useApp((s) => s.setViewMode);
+  const phone = usePhone();
+
+  useEffect(() => {
+    if (!open) return;
+    const away = (e: MouseEvent) => !box.current?.contains(e.target as Node) && setOpen(null);
+    const esc = (e: KeyboardEvent) => e.key === 'Escape' && setOpen(null);
+    document.addEventListener('mousedown', away);
+    document.addEventListener('keydown', esc);
+    return () => {
+      document.removeEventListener('mousedown', away);
+      document.removeEventListener('keydown', esc);
+    };
+  }, [open]);
+
+  const openLibrary = (tab: Tab) => {
+    setOpen(null);
+    setLibrary(tab);
+  };
+  const pill = 'flex shrink-0 items-center gap-1.5 rounded-full px-3.5 py-2 text-[13px] font-semibold transition disabled:opacity-40 @max-[1100px]:px-2.5';
+
+  return (
+    <div ref={box} className="relative flex shrink-0 items-center gap-1">
+      {canUndo && !hasTrip && (
+        <button onClick={undoReset} title="להחזיר את הטיול והשיחה שנמחקו" className={`${pill} bg-white text-brand-700 shadow-sm ring-1 ring-sand-200 hover:ring-brand-400`}>
+          <Undo2 className="h-3.5 w-3.5" /> <span className="@max-[1100px]:hidden">שחזר את הטיול הקודם</span>
+        </button>
+      )}
+      {hasTrip && (
+        <button
+          onClick={() => openLibrary('mine')}
+          title={saved ? `נשמר בשם: ${saved.title}` : 'שמירת הטיול הזה בהטיולים שלי'}
+          aria-label="שמור"
+          className={`${pill} text-ink-700 hover:bg-white hover:text-ink-900`}
+        >
+          <Save className="h-4 w-4" /> <span className="@max-[1100px]:hidden">שמור</span>
+        </button>
+      )}
+      <button
+        onClick={() => setOpen(open ? null : 'menu')}
+        aria-expanded={open !== null}
+        aria-label="תפריט"
+        className={`${pill} ${open ? 'bg-white text-ink-900' : 'text-ink-700 hover:bg-white hover:text-ink-900'}`}
+      >
+        <Menu className="h-4 w-4" /> <span className="@max-[1100px]:hidden">תפריט</span>
+      </button>
+
+      {open === 'menu' && (
+        <div role="menu" className="animate-rise absolute end-0 top-full z-50 mt-2 w-[236px] rounded-2xl bg-white p-1.5 shadow-float ring-1 ring-sand-200">
+          <Row icon={FolderOpen} onClick={() => openLibrary('mine')}>
+            הטיולים שלי
+          </Row>
+          <Row icon={Library} onClick={() => openLibrary('examples')} disabled={busy}>
+            טיולים לדוגמה
+          </Row>
+          <Row icon={Gear} onClick={() => setOpen('settings')}>
+            הגדרות שבת וחגים {rest && <Flame className="h-3.5 w-3.5 text-amber-500" aria-label="פעיל" />}
+          </Row>
+          {install.kind === 'prompt' && (
+            <Row
+              icon={Download}
+              onClick={() => {
+                setOpen(null);
+                install.install();
+              }}
+            >
+              התקנה כאפליקציה
+            </Row>
+          )}
+          {install.kind === 'ios' && (
+            <p className="mx-1 my-1 rounded-xl bg-sand-100 px-3 py-2.5 text-[13px] leading-snug text-ink-700">
+              להתקנה כאפליקציה: בספארי לחצו על <b>שיתוף</b> ואז על <b>הוספה למסך הבית</b>.
+            </p>
+          )}
+          {(phone || viewMode === 'desktop') && (
+            <Row
+              icon={phone ? Monitor : Smartphone}
+              onClick={() => {
+                setOpen(null);
+                setViewMode(phone ? 'desktop' : 'auto');
+              }}
+            >
+              {phone ? 'תצוגת מחשב' : 'חזרה לתצוגת טלפון'}
+            </Row>
+          )}
+          {hasContent && (
+            <>
+              <div className="mx-2 my-1 h-px bg-sand-200" />
+              <Row
+                icon={RotateCcw}
+                disabled={busy}
+                onClick={() => {
+                  setOpen(null);
+                  resetAll();
+                }}
+              >
+                טיול חדש
+              </Row>
+            </>
+          )}
+        </div>
+      )}
+      {open === 'settings' && <SettingsPanel onClose={() => setOpen(null)} />}
+      {library && <ExamplesWindow initial={library} onClose={() => setLibrary(null)} />}
+    </div>
+  );
+}
+
+function Row({ icon: Icon, onClick, disabled, children }: { icon: typeof Gear; onClick: () => void; disabled?: boolean; children: React.ReactNode }) {
+  return (
+    <button
+      role="menuitem"
+      disabled={disabled}
+      onClick={onClick}
+      className="flex w-full items-center gap-2.5 rounded-xl px-3 py-2.5 text-start text-[14px] font-medium text-ink-900 transition hover:bg-sand-100 disabled:opacity-40"
+    >
+      <Icon className="h-4 w-4 text-ink-400" /> {children}
+    </button>
+  );
+}

@@ -1,0 +1,441 @@
+@import 'tailwindcss';
+
+/* Short windows (small laptops): tighter cards so the map keeps its space. */
+@custom-variant short (@media (max-height: 820px));
+
+@theme {
+  --font-sans: 'Heebo', system-ui, 'Segoe UI', sans-serif;
+
+  --color-sand-50: #fbf9f5;
+  --color-sand-100: #f5f0e8;
+  --color-sand-200: #ebe3d6;
+  --color-sand-300: #dcd1bf;
+
+  --color-ink-900: #1b2430;
+  --color-ink-800: #283342;
+  --color-ink-700: #364152;
+  --color-ink-600: #46536a;
+  --color-ink-500: #556275;
+  --color-ink-400: #6b7789;
+  --color-ink-300: #b4bcc9;
+
+  --color-brand-50: #e9f6f3;
+  --color-brand-100: #cdebe5;
+  --color-brand-300: #7fcabf;
+  --color-brand-400: #2aa596;
+  --color-brand-500: #0e8a7d;
+  --color-brand-600: #0b7167;
+  --color-brand-700: #09594f;
+
+  --color-coral-50: #fef2ed;
+  --color-coral-100: #fde0d5;
+  --color-coral-500: #f0714a;
+  --color-coral-600: #d95a34;
+
+  --shadow-card: 0 1px 2px rgb(27 36 48 / 0.04), 0 6px 20px -6px rgb(27 36 48 / 0.1);
+  --shadow-float: 0 2px 6px rgb(27 36 48 / 0.06), 0 18px 40px -12px rgb(27 36 48 / 0.22);
+
+  --animate-rise: rise 0.35s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  --animate-stage: stage 0.32s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  --animate-pop: pop 0.3s cubic-bezier(0.2, 0.9, 0.3, 1.3) both;
+
+  @keyframes rise {
+    from {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  @keyframes stage {
+    from {
+      opacity: 0;
+      transform: translateY(14px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+  @keyframes pop {
+    from {
+      opacity: 0;
+      transform: scale(0.6);
+    }
+    to {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  color: var(--color-ink-900);
+  background: var(--color-sand-100);
+  -webkit-font-smoothing: antialiased;
+  overflow: hidden;
+}
+
+/* Motion is a nicety: whoever asked the system for less of it gets none. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+html {
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* On a phone: fields at least 16px, or iOS zooms the page when one is tapped; and no double-tap zoom delay. */
+@media (max-width: 767px) {
+  input,
+  textarea,
+  select {
+    font-size: 16px !important;
+  }
+  button,
+  [role='button'],
+  a {
+    touch-action: manipulation;
+  }
+}
+
+button {
+  cursor: pointer;
+}
+button:disabled {
+  cursor: not-allowed;
+}
+
+/* Slim, quiet scrollbars */
+.scroll-soft {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-sand-300) transparent;
+}
+.scroll-soft::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+.scroll-soft::-webkit-scrollbar-thumb {
+  background: var(--color-sand-300);
+  border-radius: 8px;
+  border: 2px solid transparent;
+  background-clip: content-box;
+}
+
+/* ---------- Map ---------- */
+.maplibregl-map {
+  font-family: var(--font-sans);
+}
+.maplibregl-ctrl-attrib {
+  font-size: 10px;
+  background: rgb(255 255 255 / 0.75) !important;
+}
+.maplibregl-ctrl-bottom-right {
+  /* keep the attribution clear of the floating place card */
+  z-index: 0;
+}
+.maplibregl-marker {
+  cursor: pointer;
+}
+
+.pin-wrap {
+  position: relative;
+  display: block;
+  padding: 0;
+  border: 0;
+  background: none;
+  transform-origin: 50% 100%;
+  transition: transform 0.18s cubic-bezier(0.2, 0.9, 0.3, 1.3);
+  animation: pin-drop 0.4s cubic-bezier(0.2, 0.9, 0.3, 1.25) both;
+}
+.pin-wrap.pin-active {
+  transform: scale(1.22);
+}
+.pin {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  margin-bottom: 7px;
+  border-radius: 50% 50% 50% 4px;
+  transform: rotate(-45deg);
+  box-shadow: 0 5px 12px rgb(27 36 48 / 0.3);
+}
+.pin > span {
+  display: grid;
+  place-items: center;
+  transform: rotate(45deg);
+}
+.pin-suggested {
+  background: #fff;
+  border: 2px solid var(--color-ink-700);
+  color: var(--color-ink-700);
+}
+.pin-trip {
+  border: 2.5px solid #fff;
+  color: #fff;
+  font-weight: 700;
+  font-size: 14px;
+}
+/* A stop of a day that is not in focus: a dot with the number of its day, standing exactly on the place. */
+.pin-wrap-dot {
+  translate: 0 50%;
+  transform-origin: 50% 50%;
+}
+.pin-dot {
+  display: grid;
+  place-items: center;
+  min-width: 22px;
+  height: 22px;
+  border: 2px solid #fff;
+  border-radius: 999px;
+  color: #fff;
+  font-weight: 700;
+  font-size: 12px;
+  line-height: 1;
+  box-shadow: 0 2px 6px rgb(27 36 48 / 0.3);
+}
+.pin-faded .pin-dot {
+  min-width: 12px;
+  width: 12px;
+  height: 12px;
+  border-width: 1.5px;
+  opacity: 0.55;
+  box-shadow: none;
+}
+/* A base of the skeleton: a quiet label with the days spent there. */
+.base-mark {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  direction: rtl;
+  margin-top: 4px;
+  padding: 3px 9px 3px 4px;
+  border-radius: 999px;
+  background: rgb(255 255 255 / 0.94);
+  box-shadow: 0 2px 8px rgb(27 36 48 / 0.22);
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--color-ink-900);
+  white-space: nowrap;
+  pointer-events: none;
+}
+.base-mark i {
+  display: grid;
+  place-items: center;
+  width: 17px;
+  height: 17px;
+  border-radius: 50%;
+  color: #fff;
+  font-style: normal;
+  font-size: 10px;
+}
+.base-mark span {
+  margin-inline-start: 3px;
+}
+
+/* Once the days fill with stops, the base steps back so pins standing on it stay readable. */
+.base-mark-quiet {
+  transform: scale(0.84);
+  transform-origin: top center;
+  opacity: 0.82;
+}
+
+/* Where the trip starts and ends: a small dark circle, no larger than a stop, and its name in the quiet style of a base. */
+.end-mark {
+  position: relative;
+  direction: rtl;
+  pointer-events: none;
+}
+.end-mark > span:first-child {
+  box-shadow: 0 0 0 2px #fff, 0 2px 7px rgb(27 36 48 / 0.35);
+}
+.end-mark > span:last-child {
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 1px 7px;
+  border-radius: 999px;
+  background: rgb(255 255 255 / 0.9);
+  color: var(--color-ink-900);
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+/* Where the destination is, before the plan has pins of its own. */
+.dest-mark {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--color-brand-500);
+  border: 3px solid #fff;
+  box-shadow: 0 0 0 7px rgb(14 138 125 / 0.2), 0 2px 8px rgb(27 36 48 / 0.3);
+  pointer-events: none;
+}
+
+/* Lodging: a rounded square, so it never reads as a stop on the route. */
+.pin-stay {
+  border-radius: 11px 11px 11px 4px;
+  background: #fff;
+  border: 2.5px solid #7d55cc;
+  color: #7d55cc;
+}
+.pin-stay-chosen {
+  background: #7d55cc;
+  border-color: #fff;
+  color: #fff;
+}
+/* The one pin the user asked to move: it says so, and the hand cursor shows it can be dragged. */
+.pin-moving {
+  cursor: grab;
+}
+.pin-moving .pin {
+  box-shadow: 0 0 0 6px rgb(125 85 204 / 0.28), 0 6px 16px rgb(0 0 0 / 0.25);
+}
+
+.pin-label {
+  position: absolute;
+  bottom: calc(100% + 4px);
+  left: 50%;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  direction: rtl;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: var(--color-ink-900);
+  color: #fff;
+  font-size: 12.5px;
+  font-weight: 600;
+  box-shadow: 0 4px 10px rgb(27 36 48 / 0.25);
+  pointer-events: none;
+}
+/* A stop alone on the road: named all the time, quietly, in the colour of the text. */
+.pin-label-way {
+  bottom: calc(100% + 3px);
+  max-width: 160px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  padding: 1px 8px;
+  background: rgb(255 255 255 / 0.94);
+  color: var(--color-ink-900);
+  font-size: 12px;
+  box-shadow: 0 2px 7px rgb(27 36 48 / 0.2);
+}
+/* The place one sleeps in: named all the time, so it is quieter than the label of the pin being looked at. */
+.pin-label-stay {
+  max-width: 170px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  padding: 1px 8px;
+  background: rgb(255 255 255 / 0.94);
+  color: #5f3bab;
+  font-size: 12px;
+  box-shadow: 0 2px 7px rgb(27 36 48 / 0.2);
+}
+@keyframes pin-drop {
+  from {
+    opacity: 0;
+    transform: translateY(-14px) scale(0.6);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* ---------- Chat markdown ---------- */
+.prose-chat p {
+  margin: 0 0 0.55em;
+}
+.prose-chat p:last-child {
+  margin-bottom: 0;
+}
+.prose-chat ul,
+.prose-chat ol {
+  margin: 0.3em 0 0.6em;
+  padding-inline-start: 1.2em;
+}
+.prose-chat ul {
+  list-style: disc;
+}
+.prose-chat ol {
+  list-style: decimal;
+}
+.prose-chat li {
+  margin: 0.15em 0;
+}
+.prose-chat strong {
+  font-weight: 600;
+}
+.prose-chat a {
+  color: var(--color-brand-600);
+  text-decoration: underline;
+}
+
+.typing-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--color-brand-500);
+  animation: typing 1.1s infinite ease-in-out;
+}
+.typing-dot:nth-child(2) {
+  animation-delay: 0.15s;
+}
+.typing-dot:nth-child(3) {
+  animation-delay: 0.3s;
+}
+@keyframes typing {
+  0%,
+  60%,
+  100% {
+    transform: translateY(0);
+    opacity: 0.35;
+  }
+  30% {
+    transform: translateY(-4px);
+    opacity: 1;
+  }
+}
+
+/* ---------- The trip as a PDF: the same A4 pages on the screen and in the file ---------- */
+.pdf-page {
+  position: relative;
+  box-sizing: border-box;
+  width: 210mm;
+  height: 297mm;
+  overflow: hidden;
+  background: #fff;
+  color: var(--color-ink-900);
+  font-size: 10.5pt;
+  line-height: 1.4;
+  print-color-adjust: exact;
+  -webkit-print-color-adjust: exact;
+}
+.pdf-body {
+  position: absolute;
+  inset: 14mm 15mm 17mm;
+}
+/* What is measured is laid out just as it is on a page. */
+.pdf-measure {
+  width: 180mm;
+  font-size: 10.5pt;
+  line-height: 1.4;
+}
