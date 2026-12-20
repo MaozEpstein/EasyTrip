@@ -45,3 +45,24 @@ test('a link leaves out insurance, diary and photos', () => {
   assert.equal(l.places.a.imageUrl, null);
   assert.equal(t.diary['1'], 'סוד', 'the original is not touched');
 });
+
+test('my trips kept in the browser: save, list, open, update, delete', async () => {
+  const mem = new Map<string, string>();
+  Object.assign(globalThis, { localStorage: { getItem: (k: string) => mem.get(k) ?? null, setItem: (k: string, v: string) => void mem.set(k, v), removeItem: (k: string) => void mem.delete(k) } });
+  const { localTripsRoute } = await import('../src/lib/localTrips');
+  const { applyCommand } = await import('../shared/reducer');
+  const trip = applyCommand(emptyTrip(), { type: 'set_trip', destination: 'פראג', daysCount: 2 } as never);
+  const saved = await (await localTripsRoute('PUT', null, { title: 'פראג שלי', trip })).json();
+  assert.equal(saved.title, 'פראג שלי');
+  assert.equal(saved.local, true);
+  assert.equal((await (await localTripsRoute('GET', null, null)).json()).length, 1);
+  assert.equal((await (await localTripsRoute('GET', saved.id, null)).json()).title, 'פראג שלי');
+  await localTripsRoute('PUT', null, { id: saved.id, title: 'פראג 2', trip });
+  const list = await (await localTripsRoute('GET', null, null)).json();
+  assert.equal(list.length, 1);
+  assert.equal(list[0].title, 'פראג 2');
+  assert.equal((await localTripsRoute('PUT', null, { title: 'x', trip: emptyTrip() })).status, 400);
+  assert.equal((await localTripsRoute('GET', '__proto__', null)).status, 404);
+  await localTripsRoute('DELETE', saved.id, null);
+  assert.equal((await (await localTripsRoute('GET', null, null)).json()).length, 0);
+});

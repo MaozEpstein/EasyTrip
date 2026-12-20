@@ -9,16 +9,8 @@ export const EXAMPLES_DIR = path.resolve(process.cwd(), 'examples');
 /** Trips that are the owner's own: shown on their machine only. The folder is git-ignored and never published. */
 export const PRIVATE_DIR = path.resolve(process.cwd(), 'data', 'examples-private');
 
-/** What each day holds, so a list can be read before a trip is opened. */
-export const outlineOf = (trip: Trip) =>
-  trip.days.map((d) => ({
-    day: d.number,
-    title: d.title || d.base?.name || '',
-    stops: d.stops.flatMap((pid) => {
-      const p = trip.places[pid];
-      return p ? [{ name: p.name, priority: p.priority ?? null, note: p.note ?? null, image: p.imageUrl ?? null }] : [];
-    }),
-  }));
+import { outlineOf } from '../shared/outline';
+export { outlineOf };
 
 type Example = { title: string; description: string; countries?: string[]; styles?: string[]; trip: Trip };
 const readFrom = (dir: string, id: string): Example | null => {

@@ -24,6 +24,8 @@ interface Mine {
   places: number;
   destination: string | null;
   outline: Example['outline'];
+  /** Kept in this browser, not on a server. */
+  local?: boolean;
 }
 
 export type Tab = 'examples' | 'mine';
@@ -121,10 +123,10 @@ function MineTab({ onClose }: { onClose: () => void }) {
   const save = async (asNew: boolean) => {
     setNote(null);
     const r = await fetch('/api/my-trips', { method: 'PUT', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ id: asNew ? undefined : saved?.id, title: name, trip }) });
-    if (!r.ok) return setNote('השמירה לא הצליחה. נסו שוב.');
+    if (!r.ok) return setNote(r.status === 507 ? 'אין עוד מקום בדפדפן. אפשר למחוק טיול שמור, או לשמור קובץ גיבוי.' : 'השמירה לא הצליחה. נסו שוב.');
     const done = (await r.json()) as Mine;
     useApp.getState().setSaved({ id: done.id, title: done.title });
-    setNote(`נשמר בשם "${done.title}".`);
+    setNote(done.local ? `נשמר בשם "${done.title}", במכשיר הזה בלבד. לגיבוי ולשיתוף: התפריט, "שיתוף וגיבוי".` : `נשמר בשם "${done.title}".`);
     void reload();
   };
   const open = async (id: string) => {

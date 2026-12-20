@@ -173,6 +173,8 @@ app.get('/api/nearby', async (req, res) => {
 app.get('/api/health', (_req, res) => {
   res.json({
     ok: true,
+    // Trips are kept as files on this machine; a deployment without a disk says so, and the browser keeps them instead.
+    saving: !ON_VERCEL,
     providers: Object.fromEntries(Object.entries(providers).map(([id, p]) => [id, p.ready()])),
   });
 });

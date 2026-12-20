@@ -5,9 +5,11 @@ import './index.css';
 import { installDemo } from './demo';
 import { IncomingTrip } from './components/IncomingTrip';
 import { installKeyHeader } from './lib/geminiKey';
+import { installLocalTrips } from './lib/localTrips';
 
 installKeyHeader();
 if (import.meta.env.VITE_DEMO) installDemo();
+installLocalTrips();
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
