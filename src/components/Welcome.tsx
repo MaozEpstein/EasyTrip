@@ -191,9 +191,6 @@ export function Welcome() {
             <Way icon={ClipboardList} onClick={() => startNew() && goToStage('frame')}>
               למלא טופס מסודר
             </Way>
-            <Way icon={Search} onClick={() => setFlights(true)}>
-              חפש טיסה
-            </Way>
             <Way icon={Plane} onClick={() => startNew() && goToStage('flight')}>
               יש לי כבר טיסות
             </Way>
