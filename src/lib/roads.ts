@@ -9,7 +9,7 @@ type Point = { lat: number; lng: number };
 const asked = new Set<string>();
 
 /** Fetches the road routes not known yet; the board redraws with them when they arrive. */
-async function wantRoads(pairs: [Point, Point][]) {
+export async function wantRoads(pairs: [Point, Point][]) {
   const missing = pairs.filter(([a, b]) => !knownRoad(a, b) && !asked.has(roadKey(a, b)));
   if (!missing.length) return;
   for (const [a, b] of missing) asked.add(roadKey(a, b));

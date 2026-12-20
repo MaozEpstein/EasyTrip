@@ -83,6 +83,11 @@ export const roadKey = (a: Point, b: Point) => `${spot(a)}>${spot(b)}`;
 export function rememberRoad(a: Point, b: Point, road: Road) {
   roads.set(roadKey(a, b), road);
 }
+/** All roads known, to keep with a downloaded trip; and the way back in. */
+export const exportRoads = (): [string, Road][] => [...roads.entries()];
+export function importRoads(entries: [string, Road][]) {
+  for (const [k, r] of entries) if (!roads.has(k)) roads.set(k, r);
+}
 export const knownRoad = (a: Point, b: Point) => roads.get(roadKey(a, b)) ?? roads.get(roadKey(b, a)) ?? null;
 /** The road itself from a to b, as [lng, lat] points, when its shape was looked up. */
 export function roadLine(a: Point, b: Point): [number, number][] | null {

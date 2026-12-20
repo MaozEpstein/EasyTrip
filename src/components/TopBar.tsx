@@ -1,4 +1,4 @@
-import { CalendarDays, Flame, FolderOpen, House, Library, Menu, Download, Monitor, RotateCcw, Route, Save, Smartphone, Settings as Gear, MapPinned, Share2, Undo2, Redo2, Users } from 'lucide-react';
+import { CalendarDays, Flame, FolderOpen, House, Library, Menu, Download, Monitor, RotateCcw, Route, Save, Smartphone, CloudDownload, Settings as Gear, MapPinned, Share2, Undo2, Redo2, Users } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import { formatTravelers, formatWhen } from '../lib/meta';
 import { useInstall } from '../lib/install';
@@ -7,6 +7,7 @@ import { useApp } from '../store';
 import { ExamplesWindow, type Tab } from './Examples';
 import { SettingsPanel } from './Settings';
 import { ShareDialog } from './ShareDialog';
+import { OfflineDialog } from './OfflineDialog';
 import { stepName } from '../store';
 import { todayOf } from '../lib/today';
 import { Stepper } from './Stepper';
@@ -141,6 +142,7 @@ export function MainMenu() {
   const [open, setOpen] = useState<'menu' | 'settings' | null>(null);
   const [library, setLibrary] = useState<Tab | null>(null);
   const [sharing, setSharing] = useState(false);
+  const [offline, setOffline] = useState(false);
   const box = useRef<HTMLDivElement>(null);
   const busy = useApp((s) => s.busy);
   const saved = useApp((s) => s.saved);
@@ -240,6 +242,17 @@ export function MainMenu() {
           >
             שיתוף וגיבוי
           </Row>
+          {hasTrip && (
+            <Row
+              icon={CloudDownload}
+              onClick={() => {
+                setOpen(null);
+                setOffline(true);
+              }}
+            >
+              הורדה לשימוש בלי קליטה
+            </Row>
+          )}
           <Row icon={Library} onClick={() => openLibrary('examples')} disabled={busy}>
             טיולים לדוגמה
           </Row>
@@ -293,6 +306,7 @@ export function MainMenu() {
       {open === 'settings' && <SettingsPanel onClose={() => setOpen(null)} />}
       {library && <ExamplesWindow initial={library} onClose={() => setLibrary(null)} />}
       {sharing && <ShareDialog onClose={() => setSharing(false)} />}
+      {offline && <OfflineDialog onClose={() => setOffline(false)} />}
     </div>
   );
 }

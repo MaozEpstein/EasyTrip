@@ -13,6 +13,7 @@ import { usePhone } from '../lib/phone';
 import { useApp } from '../store';
 import { MapView } from './LazyMap';
 import { NearbyPanel } from './NearbyPanel';
+import { OfflineDialog, OfflineStrip } from './OfflineDialog';
 import { PlaceImage } from './PlaceImage';
 import { useNearbyLoader } from '../lib/around';
 
@@ -33,6 +34,7 @@ const dateLabel = (iso: string | null) => (iso ? `${iso.slice(8, 10)}.${iso.slic
 export function TodayView() {
   const trip = useApp((s) => s.trip);
   const mode = useApp((s) => s.tripMode)!;
+  const [offlineOpen, setOfflineOpen] = useState(false);
   const { setTripDay, exitTripMode } = useApp.getState();
   const phone = usePhone();
   const day = Math.min(Math.max(mode.day, 1), Math.max(trip.daysCount, 1));
@@ -137,7 +139,9 @@ export function TodayView() {
             );
           })}
         </div>
+        <OfflineStrip onOpen={() => setOfflineOpen(true)} />
       </header>
+      {offlineOpen && <OfflineDialog onClose={() => setOfflineOpen(false)} />}
       {/* Phone: the map above the list. Computer: the list on the right, the map beside it. */}
       <div ref={box} className={`flex min-h-0 flex-1 ${phone ? 'flex-col' : 'flex-row gap-0 p-3'}`}>
         {phone ? (
