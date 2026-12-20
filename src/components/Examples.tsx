@@ -1,5 +1,5 @@
-import { FolderOpen, MapPin, Route, Save, Search, SlidersHorizontal, Trash2, X } from 'lucide-react';
-import { useEffect, useState } from 'react';
+import { Check, ChevronLeft, FolderOpen, MapPin, Route, Save, Search, SlidersHorizontal, Trash2, X } from 'lucide-react';
+import { useEffect, useRef, useState } from 'react';
 import { EXAMPLE_STYLES, styleLabel } from '../../shared/examples';
 import { dayColor } from '../lib/meta';
 import { useApp } from '../store';
@@ -203,6 +203,7 @@ function Browser(props: { items: Item[]; empty: string; filters?: boolean; rende
   const [styles, setStyles] = useState<string[]>([]);
   // On a phone the filters fold away: they would take the whole screen and push the trips out of sight.
   const [showFilters, setShowFilters] = useState(false);
+  const chosenCard = useRef<HTMLButtonElement>(null);
   const toggle = (set: React.Dispatch<React.SetStateAction<string[]>>, v: string) => set((a) => (a.includes(v) ? a.filter((x) => x !== v) : [...a, v]));
   const allCountries = [...new Set(items.flatMap((e) => e.countries))].sort((a, b) => a.localeCompare(b, 'he'));
   const allStyles = EXAMPLE_STYLES.filter((s) => items.some((e) => e.styles.includes(s.id)));
@@ -218,6 +219,10 @@ function Browser(props: { items: Item[]; empty: string; filters?: boolean; rende
   const current = shown.find((e) => e.id === picked) ?? shown[0] ?? null;
   if (items.length === 0) return <div className="p-6 text-[14px] text-ink-500">{props.empty}</div>;
 
+  // The chosen trip stays in view: in the phone's strip it slides to the middle.
+  useEffect(() => {
+    chosenCard.current?.scrollIntoView({ block: 'nearest', inline: 'center', behavior: 'smooth' });
+  }, [current?.id]);
   const imgs = current ? imagesOf(current.outline) : [];
   const totalStops = current ? current.outline.reduce((n, d) => n + d.stops.length, 0) : 0;
 
@@ -266,19 +271,33 @@ function Browser(props: { items: Item[]; empty: string; filters?: boolean; rende
         </div>
         {shown.length === 0 && <div className="px-1 py-3 text-[13px] text-ink-500">אין טיול שמתאים לסינון הזה.</div>}
         <div className="space-y-2.5 max-md:-mx-3 max-md:flex max-md:gap-2 max-md:space-y-0 max-md:overflow-x-auto max-md:px-3 max-md:pb-1">
-        {shown.map((e) => (
-          <button
-            key={e.id}
-            onClick={() => setPicked(e.id)}
-            className={`flex w-full items-center gap-3 rounded-2xl p-2.5 text-start transition max-md:w-[270px] max-md:shrink-0 ${current?.id === e.id ? 'bg-white shadow-card ring-2 ring-brand-500' : 'bg-white/70 ring-1 ring-sand-200 hover:bg-white hover:shadow-card'}`}
-          >
-            <Thumb src={imagesOf(e.outline)[0]} className="h-[72px] w-[72px] rounded-xl" />
-            <span className="min-w-0 flex-1">
-              <span className="line-clamp-2 block text-[14.5px] leading-snug font-bold text-ink-900">{e.title}</span>
-              <span className="mt-1 block truncate text-[12px] font-medium text-ink-500">{e.meta}</span>
-            </span>
-          </button>
-        ))}
+        {shown.map((e) => {
+          const on = current?.id === e.id;
+          return (
+            <button
+              key={e.id}
+              ref={on ? chosenCard : undefined}
+              onClick={() => setPicked(e.id)}
+              aria-current={on}
+              className={`flex w-full items-center gap-3 rounded-2xl p-2.5 text-start transition max-md:w-[270px] max-md:shrink-0 ${on ? 'bg-brand-50 shadow-card ring-2 ring-brand-500' : 'bg-white/70 ring-1 ring-sand-200 hover:bg-white hover:shadow-card'}`}
+            >
+              <span className="relative shrink-0">
+                <Thumb src={imagesOf(e.outline)[0]} className={`h-[72px] w-[72px] rounded-xl transition ${on ? '' : 'opacity-80 saturate-[.8]'}`} />
+                {on && (
+                  <span className="absolute -start-1.5 -top-1.5 grid h-5 w-5 place-items-center rounded-full bg-brand-600 text-white ring-2 ring-brand-50">
+                    <Check className="h-3 w-3" strokeWidth={3.2} />
+                  </span>
+                )}
+              </span>
+              <span className="min-w-0 flex-1">
+                <span className={`line-clamp-2 block text-[14.5px] leading-snug ${on ? 'font-extrabold text-brand-700' : 'font-bold text-ink-900'}`}>{e.title}</span>
+                <span className={`mt-1 block truncate text-[12px] font-medium ${on ? 'text-brand-700/80' : 'text-ink-500'}`}>{e.meta}</span>
+              </span>
+              {/* Points at the details it opened. */}
+              {on && <ChevronLeft className="h-5 w-5 shrink-0 text-brand-600 max-md:hidden" strokeWidth={2.6} />}
+            </button>
+          );
+        })}
         </div>
       </nav>
 
