@@ -1,0 +1,923 @@
+{
+  "title": "סיכום טיול אליהו - 2018",
+  "description": "סיכום של טיול משפחתי אמיתי לגאורגיה לפני פסח תשע״ח (מרץ 2018): שמונה ימים מבקוריאני דרך קוטאיסי וטביליסי עד גודאורי. מעיינות גופרית בבורג׳ומי, טרקטורונים בשלג, שייט במרטווילי, הגשר התלוי של אוקצה, שבת בטביליסי, ג׳יפים לג׳וטה ושוק לילו. הסיכום נכתב מתוך יומן המשפחה (ובו מה שקרה בפועל: גשם, שייט שנסגר, רחפן שהוטבע), והפרטים המעשיים נבדקו ב-20.12.2026 מול מקורות רשמיים.",
+  "builtAt": "2026-12-20",
+  "countries": [
+    "גאורגיה"
+  ],
+  "styles": [
+    "family",
+    "nature",
+    "adventure",
+    "culture",
+    "packed",
+    "car",
+    "shabbat"
+  ],
+  "trip": {
+    "destination": "גאורגיה",
+    "title": "סיכום טיול אליהו - 2018",
+    "daysCount": 8,
+    "preferences": {
+      "party": "family",
+      "pace": "packed",
+      "transport": "car",
+      "carDays": null,
+      "interests": [
+        "nature",
+        "adventure",
+        "culture",
+        "kids"
+      ],
+      "diet": "kosher",
+      "budget": null
+    },
+    "days": [
+      {
+        "number": 1,
+        "title": "נחיתה לילית ועלייה לבקוריאני",
+        "stops": [
+          "t18_arr"
+        ],
+        "base": {
+          "name": "בקוריאני",
+          "searchArea": "Bakuriani, Georgia",
+          "lat": 41.7511,
+          "lng": 43.528
+        },
+        "nightSeparate": false,
+        "nightSkipped": false,
+        "startTime": "10:00"
+      },
+      {
+        "number": 2,
+        "title": "מעיינות הגופרית של בורג׳ומי, טרקטורונים ומופע במלון",
+        "stops": [
+          "t18_borj",
+          "t18_atv",
+          "t18_show",
+          "t18_pool"
+        ],
+        "base": {
+          "name": "בקוריאני",
+          "searchArea": "Bakuriani, Georgia",
+          "lat": 41.7511,
+          "lng": 43.528
+        },
+        "nightSeparate": false,
+        "nightSkipped": false,
+        "startTime": "09:00"
+      },
+      {
+        "number": 3,
+        "title": "שייט במרטווילי, הגשר התלוי של אוקצה ובית הכנסת בקוטאיסי",
+        "stops": [
+          "t18_mart",
+          "t18_okatse",
+          "t18_ksyn"
+        ],
+        "base": {
+          "name": "קוטאיסי",
+          "searchArea": "Kutaisi, Georgia",
+          "lat": 42.2736,
+          "lng": 42.7075
+        },
+        "nightSeparate": false,
+        "nightSkipped": false,
+        "startTime": "07:00"
+      },
+      {
+        "number": 4,
+        "title": "שוק קוטאיסי, מערת פרומיתיאוס ונסיעה לטביליסי לפני שבת",
+        "stops": [
+          "t18_bazaar",
+          "t18_prom",
+          "t18_road"
+        ],
+        "base": {
+          "name": "טביליסי",
+          "searchArea": "Tbilisi, Georgia",
+          "lat": 41.6938,
+          "lng": 44.8015
+        },
+        "nightSeparate": false,
+        "nightSkipped": false,
+        "startTime": "08:30"
+      },
+      {
+        "number": 5,
+        "title": "שבת בטביליסי: בית הכנסת הגדול והעיר העתיקה",
+        "stops": [
+          "t18_gsyn",
+          "t18_old"
+        ],
+        "base": {
+          "name": "טביליסי",
+          "searchArea": "Tbilisi, Georgia",
+          "lat": 41.6938,
+          "lng": 44.8015
+        },
+        "nightSeparate": false,
+        "nightSkipped": false,
+        "startTime": "09:00"
+      },
+      {
+        "number": 6,
+        "title": "מתאצמינדה, אגם הצבים, מצחטה ועלייה לגודאורי",
+        "stops": [
+          "t18_tower",
+          "t18_museum",
+          "t18_turtle",
+          "t18_jvari",
+          "t18_mtsk",
+          "t18_bread"
+        ],
+        "base": {
+          "name": "גודאורי",
+          "searchArea": "Gudauri, Georgia",
+          "lat": 42.4651,
+          "lng": 44.4799
+        },
+        "nightSeparate": false,
+        "nightSkipped": false,
+        "startTime": "09:00"
+      },
+      {
+        "number": 7,
+        "title": "ג׳יפים לג׳וטה ולעמק סנו, או סקי בגודאורי",
+        "stops": [
+          "t18_jeep",
+          "t18_villages",
+          "t18_rooms",
+          "t18_friend"
+        ],
+        "base": {
+          "name": "גודאורי",
+          "searchArea": "Gudauri, Georgia",
+          "lat": 42.4651,
+          "lng": 44.4799
+        },
+        "nightSeparate": false,
+        "nightSkipped": false,
+        "startTime": "08:30"
+      },
+      {
+        "number": 8,
+        "title": "חזרה לטביליסי, שוק לילו, רכבל ופרידה",
+        "stops": [
+          "t18_lilo",
+          "t18_narikala",
+          "t18_farewell"
+        ],
+        "base": {
+          "name": "טביליסי",
+          "searchArea": "Tbilisi, Georgia",
+          "lat": 41.6938,
+          "lng": 44.8015
+        },
+        "nightSeparate": false,
+        "nightSkipped": true,
+        "startTime": "09:00"
+      }
+    ],
+    "places": {
+      "t18_arr": {
+        "id": "t18_arr",
+        "name": "נחיתה לילית בטביליסי והנסיעה לבקוריאני",
+        "area": "שדה התעופה טביליסי",
+        "description": "מנחיתים בלילה ועולים ישר להסעה: כשלוש שעות וחצי של נסיעה בדרך הרים עד המלון.",
+        "durationMinutes": 210,
+        "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/f/fa/Tbilisi_airport_1.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+        "sourceUrl": "https://www.tbilisiairport.com/",
+        "status": "in_trip",
+        "lookup": "Tbilisi International Airport",
+        "category": "city",
+        "lat": 41.6692,
+        "lng": 44.9547,
+        "note": "הנחיתה הייתה בלילה והמלון בבקוריאני בגובה 1,700 מטר. כדאי לוודא מראש שהמלון מחכה לאורחים בשעת לילה (מפתחות, ארוחה קרה, חימום).",
+        "approximate": true
+      },
+      "t18_borj": {
+        "id": "t18_borj",
+        "name": "פארק בורג׳ומי: ההליכה למעיינות הגופרית החמים",
+        "area": "בורג׳ומי",
+        "description": "שביל הליכה לאורך הנהר בתוך הפארק המרכזי של בורג׳ומי, עד בריכות הגופרית החמימות באמצע היער.",
+        "durationMinutes": 180,
+        "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/32/Borjomi_mountains.jpg/960px-Borjomi_mountains.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+        "sourceUrl": "https://georgia.travel/borjomi-sulfur-pools",
+        "status": "in_trip",
+        "lookup": "Borjomi Central Park",
+        "category": "nature",
+        "lat": 41.83222,
+        "lng": 43.39367,
+        "note": "הנקודה היא כניסת הפארק, לא הבריכות עצמן: ההליכה לבריכות היא כשעה לכל כיוון, ובדרך חזרה יש עלייה תלולה שהקבוצה סיימה באוטובוס. המים פושרים-חמימים (בין 26 ל-34 מעלות לפי כמה סקירות) וריח הגופרית חזק. להביא מגבת, כפכפים ובגד ים. כניסה בתשלום קטן (5 עד 10 לארי לפי המקורות), ובסביבה כמעט אין אוכל.",
+        "anchor": true,
+        "priority": "must",
+        "approximate": true
+      },
+      "t18_atv": {
+        "id": "t18_atv",
+        "name": "טרקטורונים בשלג ונהיגת הילדים",
+        "area": "בקוריאני",
+        "description": "שלוש שעות וחצי על טרקטורונים בהרים סביב בקוריאני, ובסוף תור לילדים לנהוג בעצמם בשלג.",
+        "durationMinutes": 210,
+        "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1e/Rainbow_in_Bakuriani_2023-06-26-1.jpg/960px-Rainbow_in_Bakuriani_2023-06-26-1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "sourceUrl": "https://georgia.travel/snowmobile-tour-bakuriani-tabatskuri-lake",
+        "status": "in_trip",
+        "lookup": null,
+        "category": "nature",
+        "lat": 41.744,
+        "lng": 43.534,
+        "note": "מיקום מקורב: נקודת היציאה של המפעיל לא נשמרה בסיכום. מפעילים בבקוריאני מציעים בחורף טרקטורון או אופנוע שלג, לפי השלג. זה תלוי בשלג, ולכן לשריין מראש ולסכם מה עושים אם אין. לבוש חם ועמיד למים, וכפפות.",
+        "approximate": true,
+        "priority": "must",
+        "anchor": true
+      },
+      "t18_show": {
+        "id": "t18_show",
+        "name": "מופע פולקלור של חמישיית גברים בלבוש מסורתי",
+        "area": "בית המלון בבקוריאני",
+        "description": "חמישיית גברים מקומיים בשירה רב-קולית גאורגית ובלבוש מסורתי, באולם המלון. את הערב סיימו בשירת \"שלום עליכם\".",
+        "durationMinutes": 60,
+        "imageUrl": null,
+        "sourceUrl": null,
+        "status": "in_trip",
+        "lookup": null,
+        "category": "culture",
+        "lat": 41.7511,
+        "lng": 43.533,
+        "note": "ההופעה הייתה בתוך המלון, בלי נסיעה. השירה הרב-קולית הגאורגית היא מסורת ייחודית, ושווה להזמין מראש במלון אחר אם אין הופעה.",
+        "evening": true,
+        "approximate": true
+      },
+      "t18_pool": {
+        "id": "t18_pool",
+        "name": "בריכה, ג׳קוזי וסאונה במלון",
+        "area": "בית המלון בבקוריאני",
+        "description": "סוף יום בבריכה, בג׳קוזי ובסאונה אחרי שעות בקור ובשלג.",
+        "durationMinutes": 60,
+        "imageUrl": null,
+        "sourceUrl": null,
+        "status": "in_trip",
+        "lookup": null,
+        "category": "city",
+        "lat": 41.7511,
+        "lng": 43.5335,
+        "note": "מנוחה אחרי יום ארוך בחוץ. כדאי לברר שעות סגירה של הבריכה והסאונה מראש.",
+        "evening": true,
+        "approximate": true
+      },
+      "t18_mart": {
+        "id": "t18_mart",
+        "name": "קניון מרטווילי: שייט והליכה בין המפלים",
+        "area": "מרטווילי",
+        "description": "קניון ירוק עם מפלים ומים בצבע טורקיז. שייט בסירות גומי בין קירות הסלע, והליכה על המדרכות והגשרים בין המפלים.",
+        "durationMinutes": 120,
+        "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c5/Martvili_29.jpg/960px-Martvili_29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+        "sourceUrl": "https://apa.gov.ge/en/eco-tourism/servisebi-da-tarifebi/martvilis-kanioni",
+        "status": "in_trip",
+        "lookup": "Martvili Canyon",
+        "category": "nature",
+        "lat": 42.45843,
+        "lng": 42.37288,
+        "note": "לפי רשות האזורים המוגנים פתוח כל יום 10:00–21:00; אתרים אחרים כותבים 10:00–18:00 בקיץ ו-10:00–17:00 בחורף, וחלקם כותבים שהוא סגור בימי שני. לבדוק באתר הרשות. כניסה כ-20 לארי למבוגר (כ-6 לגילאי 6–18, חינם מתחת לגיל 6), והשייט בתשלום נוסף של כ-20 לארי. ילדים מתחת לגיל 5 או מתחת למטר לא עולים לסירה. לשמור ציוד אלקטרוני בשקית אטומה: הרחפן של המשפחה הוטבע בשייט.",
+        "anchor": true,
+        "priority": "must",
+        "entry": {
+          "last": null,
+          "closes": "18:00",
+          "season": null,
+          "source": "https://apa.gov.ge/en/eco-tourism/servisebi-da-tarifebi/martvilis-kanioni",
+          "confirmed": false
+        }
+      },
+      "t18_okatse": {
+        "id": "t18_okatse",
+        "name": "קניון אוקצה: ג׳יפים וגשר התלוי",
+        "area": "אוקצה",
+        "description": "ירידה בג׳יפים אל הקניון, ואחר כך הליכה על שביל מתכת שתלוי מעל תהום, עד הגשר התלוי והמפחיד.",
+        "durationMinutes": 120,
+        "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/93/Okatse11.jpg/960px-Okatse11.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+        "sourceUrl": "https://www.apa.gov.ge/en/protected-areas/cattestone/samegrelos-bunebis-dzeglebis-kompleqsis-da-okaces-bunebis-dzeglebis-administracia",
+        "status": "in_trip",
+        "lookup": "Okatse Canyon",
+        "category": "nature",
+        "lat": 42.45187,
+        "lng": 42.54984,
+        "note": "ההליכה בגשם הייתה רטובה אבל אפשרית. לפי מדריך אחד פתוח שלישי עד ראשון 10:00–18:00 וסגור בימי שני, ובחורף הכניסה האחרונה ב-17:00. מחיר כ-17.5 עד 20 לארי למבוגר לפי ביקורות עדכניות, והמחיר הרשמי באתר הרשות לא ברור. הנקודה היא הקניון עצמו, לא נקודת היציאה של הג׳יפים.",
+        "anchor": true,
+        "priority": "must",
+        "entry": {
+          "last": "17:00",
+          "closes": "18:00",
+          "season": null,
+          "source": "https://eurasia.travel/georgia/kutaisi/okatse-canyon/",
+          "confirmed": false
+        }
+      },
+      "t18_ksyn": {
+        "id": "t18_ksyn",
+        "name": "תפילת ערבית בבית הכנסת של קוטאיסי",
+        "area": "קוטאיסי",
+        "description": "בית כנסת מרשים מ-1886 עם חזית אבן סימטרית ופנים מצויר, ברחוב בוריס גפונוב.",
+        "durationMinutes": 45,
+        "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/48/2014_Kutaisi%2C_Wielka_Synagoga_%2801%29.jpg/960px-2014_Kutaisi%2C_Wielka_Synagoga_%2801%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+        "sourceUrl": "https://georgia.travel/kutaisi-synagogue",
+        "status": "in_trip",
+        "lookup": "Kutaisi Synagogue",
+        "category": "culture",
+        "lat": 42.2741,
+        "lng": 42.70915,
+        "note": "לפי המדריכים כדאי לתאם מראש: מרכז המידע לתיירים מתקשר לשמש שפותח את הדלת. לפי האתר הרשמי יש שלושה בתי כנסת ברחוב.",
+        "evening": true,
+        "entry": {
+          "last": null,
+          "closes": null,
+          "season": null,
+          "source": "https://georgia.travel/kutaisi-synagogue",
+          "confirmed": false
+        }
+      },
+      "t18_bazaar": {
+        "id": "t18_bazaar",
+        "name": "השוק של קוטאיסי: ירקות, תבלינים ובשר תלוי",
+        "area": "קוטאיסי",
+        "description": "השוק המרכזי של העיר, עם דוכני ירקות, תבלינים וגבינות, וגם בשר תלוי בחוץ.",
+        "durationMinutes": 60,
+        "imageUrl": null,
+        "sourceUrl": "https://georgia.travel/markets/kutaisi-green-bazaar",
+        "status": "in_trip",
+        "lookup": "Kutaisi",
+        "category": "city",
+        "lat": 42.27211,
+        "lng": 42.70155,
+        "note": "מהמקומות שבהם רואים איך המקומיים קונים. לפי האתר הרשמי ימי השוק המסורתיים הם רביעי ושישי, ולכן שישי טוב לביקור. הבשר התלוי הוא מראה חזק, אז להכין ילדים.",
+        "anchor": true,
+        "priority": "must"
+      },
+      "t18_prom": {
+        "id": "t18_prom",
+        "name": "מערת פרומיתיאוס",
+        "area": "צלטובו",
+        "description": "מערת נטיפים ענקית: אולמות ארוכים של נטיפים, זקיפים וכתרים, בהארה צבעונית.",
+        "durationMinutes": 90,
+        "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/62/2014_Imeretia%2C_Jaskinia_Prometeusza_%2816%29.jpg/960px-2014_Imeretia%2C_Jaskinia_Prometeusza_%2816%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+        "sourceUrl": "https://apa.gov.ge/en/eco-tourism/servisebi-da-tarifebi/Prometheuscave",
+        "status": "in_trip",
+        "lookup": "Prometheus Cave",
+        "category": "nature",
+        "lat": 42.37563,
+        "lng": 42.59793,
+        "note": "תוכנן שייט בסירה בנהר התת-קרקעי, אבל הוא היה סגור בגלל הגשם, וזה דבר שקורה: לפי מקורות השייט לא פועל תמיד ואסור כשמפלס המים עולה. לפי רשות האזורים המוגנים פתוח כל יום 10:00–17:00; אתרים אחרים כותבים עד 18:00. כרטיס כ-23 עד 25 לארי למבוגר, וסירה כ-14 עד 30 לארי לפי המקור. כניסה אחרונה שעה לפני הסגירה.",
+        "anchor": true,
+        "priority": "must",
+        "entry": {
+          "last": "16:00",
+          "closes": "17:00",
+          "season": null,
+          "source": "https://apa.gov.ge/en/eco-tourism/servisebi-da-tarifebi/Prometheuscave",
+          "confirmed": false
+        }
+      },
+      "t18_road": {
+        "id": "t18_road",
+        "name": "הנסיעה לטביליסי לפני כניסת שבת",
+        "area": "הכביש קוטאיסי - טביליסי",
+        "description": "כ-230 ק״מ בכביש המהיר, בערך ארבע שעות כולל עצירה. המלון בטביליסי נמצא בשכונת אבלבארי.",
+        "durationMinutes": 240,
+        "imageUrl": null,
+        "sourceUrl": null,
+        "status": "in_trip",
+        "lookup": null,
+        "category": "city",
+        "lat": 41.97,
+        "lng": 43.65,
+        "note": "הכביש הזה הוא הגבלת היום: לצאת מהמערה בזמן כדי להגיע למלון הרבה לפני הדלקת נרות. חשוב ללכת בדיוק לפי שעת הדלקת הנרות של טביליסי באותו שבוע.",
+        "approximate": true,
+        "anchor": true
+      },
+      "t18_gsyn": {
+        "id": "t18_gsyn",
+        "name": "תפילה בבית הכנסת הגדול של טביליסי",
+        "area": "טביליסי",
+        "description": "בית הכנסת הגדול, מ-1904 עד 1911, הפועל גם היום לפי נוסח יהודי גאורגיה.",
+        "durationMinutes": 120,
+        "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/09/%E1%83%97%E1%83%91%E1%83%98%E1%83%9A%E1%83%98%E1%83%A1%E1%83%98%E1%83%A1_%E1%83%93%E1%83%98%E1%83%93%E1%83%98_%E1%83%A1%E1%83%98%E1%83%9C%E1%83%90%E1%83%92%E1%83%9D%E1%83%92%E1%83%90.jpg/960px-%E1%83%97%E1%83%91%E1%83%98%E1%83%9A%E1%83%98%E1%83%A1%E1%83%98%E1%83%A1_%E1%83%93%E1%83%98%E1%83%93%E1%83%98_%E1%83%A1%E1%83%98%E1%83%9C%E1%83%90%E1%83%92%E1%83%9D%E1%83%92%E1%83%90.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+        "sourceUrl": "https://www.totallyjewishtravel.com/Synagogues-TE23003-great_synagogue_tbilisi-shul-tbilisi_georgia-Minyan.html",
+        "status": "in_trip",
+        "lookup": "Great Synagogue (Tbilisi)",
+        "category": "culture",
+        "lat": 41.68999,
+        "lng": 44.80727,
+        "note": "לפי המקורות מקובל להניח צדקה קטנה. זה לא בית חב״ד: לבית חב״ד כתובת אחרת (קוטה אפחזי 25). בטביליסי אין עירוב. הכתובת בספרי הדרכה ישנים היא לסלידזה 45, ובמפה העדכנית רחוב טומאניאן 12.",
+        "anchor": true,
+        "priority": "must"
+      },
+      "t18_old": {
+        "id": "t18_old",
+        "name": "סיור ברגל בעיר העתיקה של טביליסי",
+        "area": "העיר העתיקה",
+        "description": "מרפסות עץ מגולפות, רחובות צרים, אמבטיות הגופרית של אבנותובני ונוף אל מבצר נריקלה.",
+        "durationMinutes": 150,
+        "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/82/View_of_Tiflis_from_Seid-Abaz%2C_Ivan_Aivazovsky.jpg/960px-View_of_Tiflis_from_Seid-Abaz%2C_Ivan_Aivazovsky.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+        "sourceUrl": "https://www.inyourpocket.com/georgia/tbilisi/articles/top-attractions-in-tbilisi",
+        "status": "in_trip",
+        "lookup": "Old Tbilisi",
+        "category": "city",
+        "lat": 41.6895,
+        "lng": 44.8085,
+        "note": "סיור שבת רגלי, בלי נסיעות ובלי כסף. מבצר נריקלה עצמו, לפי מדריך עירוני משנת 2026, סגור לשיפוצים, אבל הנוף מהעיר העתיקה נשאר. הליכה בשבת: אין עירוב בעיר, ולכן לתכנן מראש מה נושאים.",
+        "priority": "must"
+      },
+      "t18_tower": {
+        "id": "t18_tower",
+        "name": "מגדל הטלוויזיה והגנים של מתאצמינדה",
+        "area": "מתאצמינדה",
+        "description": "תצפית על כל טביליסי מהמגדל, סיבוב בגנים ובפארק, וירידה ברכבת הרים (הפוניקולר).",
+        "durationMinutes": 120,
+        "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c3/Mt_Mtats%27minda%2C_Tbilisi%2C_Georgia_%28view_from_Metekhi_cliff%29.JPG/960px-Mt_Mtats%27minda%2C_Tbilisi%2C_Georgia_%28view_from_Metekhi_cliff%29.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+        "sourceUrl": "https://www.lonelyplanet.com/georgia/tbilisi/top-things-to-do",
+        "status": "in_trip",
+        "lookup": "Tbilisi TV Tower",
+        "category": "city",
+        "lat": 41.69581,
+        "lng": 44.785,
+        "note": "הנקודה הגבוהה בעיר, 770 מטר. לפי מדריכים הפוניקולר מגיע גם אל המגדל. לבדוק שעות הפעלה בבוקר.",
+        "anchor": true,
+        "priority": "must"
+      },
+      "t18_museum": {
+        "id": "t18_museum",
+        "name": "מיני גאורגיה: המוזיאון האתנוגרפי הפתוח",
+        "area": "ליד אגם הצבים",
+        "description": "מוזיאון פתוח על גבעה: בתים מכל חבלי גאורגיה, ובתוכו \"מיני גאורגיה\" עם דגמים קטנים של המפורסמים שבהם.",
+        "durationMinutes": 90,
+        "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f4/Ethnographic_museum%2C_Tbilisi%2C_January_2013_07.jpg/960px-Ethnographic_museum%2C_Tbilisi%2C_January_2013_07.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+        "sourceUrl": "https://en.wikipedia.org/wiki/Tbilisi_Open_Air_Museum_of_Ethnography",
+        "status": "in_trip",
+        "lookup": "Tbilisi Open Air Museum of Ethnography",
+        "category": "culture",
+        "lat": 41.7064,
+        "lng": 44.7516,
+        "note": "פתוח שלישי עד ראשון 10:00–18:00 (חלק מהמקורות כותבים עד 17:00 או 17:30), וסגור בימי שני. כניסה כ-5 לארי. מיני גאורגיה הוא חלק ממוזיאון גיורגי חיטאיה. מיקום מקורב: המוזיאון על הגבעה ממערב לאגם.",
+        "approximate": true,
+        "entry": {
+          "last": null,
+          "closes": "17:30",
+          "season": null,
+          "source": "https://eurasia.travel/georgia/tbilisi/ethnography-museum/",
+          "confirmed": false
+        }
+      },
+      "t18_turtle": {
+        "id": "t18_turtle",
+        "name": "סירות פדלים באגם הצבים",
+        "area": "אגם הצבים",
+        "description": "אגם קטן בהרים מעל העיר, עם סירות פדלים ופארק מסביב.",
+        "durationMinutes": 45,
+        "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/ff/Turtle_Lake%2C_Tbilisi_-_2024-01-17.jpg/960px-Turtle_Lake%2C_Tbilisi_-_2024-01-17.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+        "sourceUrl": "https://en.wikipedia.org/wiki/Turtle_Lake_(Georgia)",
+        "status": "in_trip",
+        "lookup": "Turtle Lake",
+        "category": "nature",
+        "lat": 41.70039,
+        "lng": 44.75446,
+        "note": "קרוב למוזיאון: לפי המקורות אפשר ללכת ברגל מהאגם אל המוזיאון בדרך יורדת."
+      },
+      "t18_jvari": {
+        "id": "t18_jvari",
+        "name": "תצפית ממנזר ג׳וורי על מפגש הנהרות",
+        "area": "מצחטה",
+        "description": "כנסייה מהמאה השישית על ראש גבעה, ומתחתיה מתחברים נהר הארגווי והמטקווארי.",
+        "durationMinutes": 30,
+        "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/47/Georgia_Jvari_monastery_IMG_9345_2070.jpg/960px-Georgia_Jvari_monastery_IMG_9345_2070.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+        "sourceUrl": "https://en.wikipedia.org/wiki/Jvari_(monastery)",
+        "status": "in_trip",
+        "lookup": "Jvari (monastery)",
+        "category": "nature",
+        "lat": 41.83834,
+        "lng": 44.73353,
+        "note": "התצפית היא על מפגש נהר הארגווי והמטקווארי, מתחת לכנסייה."
+      },
+      "t18_mtsk": {
+        "id": "t18_mtsk",
+        "name": "שוק התיירים של מצחטה",
+        "area": "מצחטה",
+        "description": "הרחוב שמוביל אל קתדרלת סבטיצחובלי, עם דוכני מזכרות, יין, קישוטים ואוכל.",
+        "durationMinutes": 45,
+        "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bd/Svetitskhoveli_Cathedral_09.23_%283%29.jpg/960px-Svetitskhoveli_Cathedral_09.23_%283%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+        "sourceUrl": "https://en.wikipedia.org/wiki/Svetitskhoveli_Cathedral",
+        "status": "in_trip",
+        "lookup": "Svetitskhoveli Cathedral",
+        "category": "city",
+        "lat": 41.8415,
+        "lng": 44.7206,
+        "note": "שוק של תיירים, ולכן המחירים גבוהים ומתמקחים. מיקום מקורב ליד קתדרלת סבטיצחובלי.",
+        "approximate": true
+      },
+      "t18_bread": {
+        "id": "t18_bread",
+        "name": "הכנת לחם גאורגי בכפר בדרך לגודאורי",
+        "area": "הדרך הצבאית",
+        "description": "בכפר אחד בדרך אפו המקומיים בתנור חרס ולימדו את הילדים ללוש ולאפות לחם גאורגי.",
+        "durationMinutes": 60,
+        "imageUrl": null,
+        "sourceUrl": null,
+        "status": "in_trip",
+        "lookup": null,
+        "category": "culture",
+        "lat": 42,
+        "lng": 44.72,
+        "note": "שם הכפר לא נשמר בסיכום, ולכן המיקום מקורב לגמרי. מסלול הדרך הצבאית עובר בכמה כפרים כאלה, ומארגנים אפשר לתאם סדנת לחם ממקום מוכר מראש.",
+        "approximate": true
+      },
+      "t18_jeep": {
+        "id": "t18_jeep",
+        "name": "ג׳יפים לג׳וטה ולעמק סנו",
+        "area": "קזבגי",
+        "description": "טיול ג׳יפים בדרך הרים אל עמק סנו, עם פסלי סופרים של האמן מראב פיראנישווילי, ומשם אל הכפר ג׳וטה מתחת להר קזבק.",
+        "durationMinutes": 300,
+        "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/35/Scenery_at_Juta_-_Sno_Valley_-_Greater_Caucasus_-_Georgia_-_02_%2818456228529%29_%282%29.jpg/960px-Scenery_at_Juta_-_Sno_Valley_-_Greater_Caucasus_-_Georgia_-_02_%2818456228529%29_%282%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "sourceUrl": "https://georgia.travel/popular-trips/two-day-tour-in-kazbegi",
+        "status": "in_trip",
+        "lookup": "Juta, Georgia",
+        "category": "nature",
+        "lat": 42.57829,
+        "lng": 44.74211,
+        "note": "הקבוצה התפצלה: חלק יצאו לג׳יפים, וחלק לסקי. אחרי עמק סנו הדרך לג׳וטה היא דרך עפר, ולכן ג׳יפ. לפי אחד המפעילים טיול הג׳יפ לכנסיית גרגטי הוא בתשלום נוסף.",
+        "anchor": true,
+        "priority": "must"
+      },
+      "t18_villages": {
+        "id": "t18_villages",
+        "name": "סיבוב בכפרים עתיקים מתחת להר קזבק",
+        "area": "קזבגי",
+        "description": "מגדלי אבן, כנסיות קטנות וכפרים שחיים בהם עד היום, בעמק שמתחת להר קזבק.",
+        "durationMinutes": 60,
+        "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/b/ba/Watchtower_Tourists.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+        "sourceUrl": null,
+        "status": "in_trip",
+        "lookup": "Sno, Georgia",
+        "category": "culture",
+        "lat": 42.60633,
+        "lng": 44.63848,
+        "note": "חלק מאותו טיול ג׳יפים, ולכן אין זמן נפרד. הנקודה היא הכפר סנו.",
+        "approximate": true
+      },
+      "t18_rooms": {
+        "id": "t18_rooms",
+        "name": "קפה במלון רומס קזבגי",
+        "area": "סטפנצמינדה",
+        "description": "מלון יוקרה עם מרפסת ארוכה מול הר קזבק, מסעדה וספרייה בבר הלובי.",
+        "durationMinutes": 60,
+        "imageUrl": null,
+        "sourceUrl": "https://places.georgia.travel/en/establishments/rooms-kazbegi",
+        "status": "in_trip",
+        "lookup": "Rooms Hotel Kazbegi",
+        "category": "food",
+        "lat": 42.6588,
+        "lng": 44.65068,
+        "note": "לפי עמודי ההזמנה המרפסת פונה אל הר קזבק, ויש בלובי בר עם ספרייה. לא מצאתי אישור לבית קפה נפרד או לשעות פתיחה. כשרות לא נבדקה: לקחת מהבית או לשתות קפה בלבד.",
+        "approximate": false
+      },
+      "t18_friend": {
+        "id": "t18_friend",
+        "name": "תצפית מאנדרטת האחדות",
+        "area": "גודאורי",
+        "description": "אנדרטה עגולה מ-1983 על שפת תהום, עם קיר מוזאיקה צבעוני ונוף אל עמק השדים.",
+        "durationMinutes": 30,
+        "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1d/Russia%E2%80%93Georgia_Friendship_Monument_09.23.jpg/960px-Russia%E2%80%93Georgia_Friendship_Monument_09.23.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+        "sourceUrl": "https://www.lonelyplanet.com/points-of-interest/soviet-georgian-friendship-monument/1623293",
+        "status": "in_trip",
+        "lookup": "Georgia–Russia Friendship Monument",
+        "category": "nature",
+        "lat": 42.49228,
+        "lng": 44.4529,
+        "note": "נבנתה לציון 200 שנה להסכם גיאורגייבסק, ונמצאת בדרך הצבאית בין גודאורי למעבר ג׳וורי. עוצרים בדרך, בלי כניסה."
+      },
+      "t18_ski": {
+        "id": "t18_ski",
+        "name": "סקי באתר הסקי גודאורי",
+        "area": "גודאורי",
+        "description": "אתר הסקי הגדול של גאורגיה, בגובה של יותר מ-2,000 מטר. אצלנו זו הייתה האפשרות של הקבוצה השנייה.",
+        "durationMinutes": 300,
+        "imageUrl": null,
+        "sourceUrl": "https://en.wikipedia.org/wiki/Gudauri",
+        "status": "suggested",
+        "lookup": "Gudauri",
+        "category": "nature",
+        "lat": 42.50908,
+        "lng": 44.49684,
+        "note": "במקביל לטיול הג׳יפים: חלק מהקבוצה בחרו סקי. לבדוק מראש אילו רכבלים פועלים בתאריך, ולא לתכנן את הסקי כשהכביש הצבאי סגור.",
+        "backupDay": 7
+      },
+      "t18_lilo": {
+        "id": "t18_lilo",
+        "name": "שוק לילו הענק",
+        "area": "לילו, ליד שדה התעופה",
+        "description": "השוק הפתוח הגדול בגאורגיה, ואולי בכל הקווקז: בגדים, ריהוט, פירות וכלי בית, עם הרבה התמקחות.",
+        "durationMinutes": 90,
+        "imageUrl": null,
+        "sourceUrl": "https://travelguide.ge/en/what-to-do/lilo-market/",
+        "status": "in_trip",
+        "lookup": "Lilo Mall",
+        "category": "city",
+        "lat": 41.6935,
+        "lng": 45.0018,
+        "note": "ליד שדה התעופה בכביש קחטי, ולכן נוח כתחנה אחרונה. המזומן בלבד ברוב הדוכנים. שעות הפתיחה סותרות (7:00–14:00 לפי מקור אחד ו-9:00–18:00 לפי אחר), אז להגיע בבוקר. הנקודה היא קניון לילו מול השוק, מקורבת.",
+        "approximate": true,
+        "priority": "must"
+      },
+      "t18_narikala": {
+        "id": "t18_narikala",
+        "name": "רכבל נריקלה ופסל אמא גאורגיה",
+        "area": "טביליסי",
+        "description": "רכבל מעל נהר המטקווארי עד מבצר נריקלה, ומשם הליכה קצרה לפסל \"אמא גאורגיה\" שמסתכל על העיר.",
+        "durationMinutes": 90,
+        "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/45/Tbilisi_IMG_8846_1920.jpg/960px-Tbilisi_IMG_8846_1920.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+        "sourceUrl": "https://www.inyourpocket.com/georgia/tbilisi/articles/top-attractions-in-tbilisi",
+        "status": "in_trip",
+        "lookup": "Narikala",
+        "category": "city",
+        "lat": 41.69002,
+        "lng": 44.809,
+        "note": "לפי מדריך משנת 2026 המבצר עצמו סגור לשיפוצים, והרכבל ופסל אמא גאורגיה פתוחים. כ-6 דקות הליכה מהרכבל אל הפסל. מחיר הרכבל לא אומת (אחד המקורות כותב 2.5 לארי לכיוון)."
+      },
+      "t18_farewell": {
+        "id": "t18_farewell",
+        "name": "ארוחת פרידה חגיגית מאליהו, הטבחים והנהג",
+        "area": "טביליסי",
+        "description": "ארוחה אחרונה לקבוצה עם מי שליווה אותה בכל הטיול: אליהו, הטבחים והנהג.",
+        "durationMinutes": 90,
+        "imageUrl": null,
+        "sourceUrl": null,
+        "status": "in_trip",
+        "lookup": null,
+        "category": "city",
+        "lat": 41.6938,
+        "lng": 44.8015,
+        "note": "לא מקום מסוים: הארוחה הייתה של הקבוצה, ולכן אין כאן כתובת או כשרות לבדוק. מיקום מקורב במרכז טביליסי.",
+        "approximate": true,
+        "evening": true
+      }
+    },
+    "destinationSpots": [
+      {
+        "name": "טביליסי",
+        "lat": 41.6938,
+        "lng": 44.8015
+      },
+      {
+        "name": "בקוריאני",
+        "lat": 41.7511,
+        "lng": 43.528
+      },
+      {
+        "name": "קוטאיסי",
+        "lat": 42.2736,
+        "lng": 42.7075
+      },
+      {
+        "name": "גודאורי",
+        "lat": 42.4785,
+        "lng": 44.48
+      }
+    ],
+    "origin": null,
+    "startDate": null,
+    "startMonth": "2018-03",
+    "datesOpen": false,
+    "travelers": {
+      "adults": 2,
+      "children": 0,
+      "childAges": []
+    },
+    "arrival": {
+      "name": "נמל התעופה טביליסי",
+      "searchArea": "Tbilisi International Airport, Georgia",
+      "lat": 41.6692,
+      "lng": 44.9547
+    },
+    "departure": {
+      "name": "נמל התעופה טביליסי",
+      "searchArea": "Tbilisi International Airport, Georgia",
+      "lat": 41.6692,
+      "lng": 44.9547
+    },
+    "landingTime": null,
+    "takeoffTime": null,
+    "searchArea": null,
+    "stays": {
+      "s_bk": {
+        "id": "s_bk",
+        "name": "מלון טראוול אין, בקוריאני",
+        "searchArea": "Travel Inn Bakuriani, Georgia",
+        "style": "hotel",
+        "budget": null,
+        "description": "שני לילות במלון בעיירת ההרים בקוריאני, בגובה של 1,700 מטר, עם בריכה, ג׳קוזי וסאונה. כתובת לפי אתרי הזמנה: רחוב קובה צקאדזה, בקוריאני. מספר הבית אינו עקבי בין המקורות.",
+        "nights": [
+          1,
+          2
+        ],
+        "lat": 41.7515,
+        "lng": 43.5335,
+        "imageUrl": null,
+        "status": "in_trip",
+        "booked": true,
+        "approximate": true
+      },
+      "s_ku": {
+        "id": "s_ku",
+        "name": "מלון דיסקברי, קוטאיסי",
+        "searchArea": "Discovery Hotel Kutaisi, Georgia",
+        "style": "hotel",
+        "budget": null,
+        "description": "לילה אחד במלון דיסקברי ברחוב ניופורט 6 (ירושלים 1) בקוטאיסי, במרחק הליכה קצר מבית הכנסת של העיר.",
+        "nights": [
+          3
+        ],
+        "lat": 42.27357,
+        "lng": 42.70745,
+        "imageUrl": null,
+        "status": "in_trip",
+        "booked": true
+      },
+      "s_tb": {
+        "id": "s_tb",
+        "name": "מלון מריה לואיז, טביליסי",
+        "searchArea": "MariaLuis Hotel Tbilisi, Georgia",
+        "style": "hotel",
+        "budget": null,
+        "description": "שני לילות סביב שבת בשכונת אבלבארי, ברחוב אלנה אחבלדיאני. לפי אתרי ההזמנה מספר הבית הוא 32 או 34. לפני שבת לוודא מפתח רגיל וקומה נמוכה.",
+        "nights": [
+          4,
+          5
+        ],
+        "lat": 41.69757,
+        "lng": 44.81313,
+        "imageUrl": null,
+        "status": "in_trip",
+        "booked": true,
+        "approximate": true
+      },
+      "s_gu": {
+        "id": "s_gu",
+        "name": "מלון פרי ריידר, גודאורי",
+        "searchArea": "Freerider Hotel Gudauri, Georgia",
+        "style": "hotel",
+        "budget": null,
+        "description": "שני לילות במלון ליד אתר הסקי, כמה דקות הליכה מהרכבלים. כתובת: הכביש הראשי של גודאורי.",
+        "nights": [
+          6,
+          7
+        ],
+        "lat": 42.46508,
+        "lng": 44.47993,
+        "imageUrl": null,
+        "status": "in_trip",
+        "booked": true
+      }
+    },
+    "lodgingBrief": null,
+    "attractionsBrief": {
+      "stopsPerDay": 4,
+      "reach": 120,
+      "walking": "moderate",
+      "food": false,
+      "mustSee": [],
+      "notes": "סיכום של טיול משפחתי אמיתי לפני פסח תשע״ח (מרץ 2018): שמונה ימים בהסעה עם נהג וטבחים, ארבעה מלונות. מספר המשתתפים לא נשמר בסיכום."
+    },
+    "slotBriefs": {},
+    "observance": {
+      "shabbat": true,
+      "holidays": true,
+      "arriveHoursBefore": 3,
+      "outMinutes": 30,
+      "walkKm": 3,
+      "manualCandle": null,
+      "manualEnds": null,
+      "startWeekday": 2
+    },
+    "flights": {
+      "out": {
+        "date": null,
+        "fromName": "",
+        "fromCode": null,
+        "toName": "טביליסי",
+        "toCode": "TBS",
+        "departTime": null,
+        "arriveTime": null,
+        "arriveDayOffset": 0,
+        "airline": "",
+        "number": "",
+        "booked": false
+      },
+      "back": {
+        "date": null,
+        "fromName": "טביליסי",
+        "fromCode": "TBS",
+        "toName": "",
+        "toCode": null,
+        "departTime": null,
+        "arriveTime": null,
+        "arriveDayOffset": 0,
+        "airline": "",
+        "number": "",
+        "booked": false
+      }
+    },
+    "logistics": [
+      {
+        "id": "lg_bus",
+        "kind": "transfer",
+        "title": "הסעה צמודה ונהג לכל הטיול",
+        "detail": "אוטובוס עם נהג לכל הדרך, וגם ג׳יפים בשני ימים (אוקצה וקזבגי). הנסיעות הארוכות: בקוריאני ← מרטווילי ← קוטאיסי (כ-4 שעות ביום 3), קוטאיסי ← טביליסי (כ-4 שעות ביום 4), טביליסי ← גודאורי (כ-2.5 שעות ביום 6).",
+        "link": null,
+        "day": null
+      },
+      {
+        "id": "lg_food",
+        "kind": "other",
+        "title": "אוכל: טבחים בקבוצה, ומסעדות כשרות בטביליסי",
+        "detail": "לפי הסיכום היו טבחים בקבוצה והארוחות היו אצלנו (צהריים במלון, ארוחת פרידה חגיגית), ולכן אין במסלול תחנות אוכל. בטביליסי יש בית חב״ד ברחוב קוטה אפחזי 25 (ארוחות שבת בהרשמה מראש) וכמה מסעדות כשרות, ביניהן מנדי, קינג דיוויד ושלום עליכם לפי רשימות הכשרות. מחוץ לטביליסי לא מצאנו מסעדות כשרות מוכרות, וזה ההסבר לטבחים בקבוצה.",
+        "link": "https://chabadtbilisi.ge/en/faq/",
+        "day": null
+      },
+      {
+        "id": "lg_shabbat",
+        "kind": "other",
+        "title": "שבת בטביליסי: להגיע בזמן ולתכנן הליכה",
+        "detail": "ביום 4 מגיעים לטביליסי בנסיעה של כ-4 שעות, ולכן לצאת מהמערה בזמן כדי להיות במלון הרבה לפני הדלקת נרות. בבית הכנסת הגדול מתפללים בנוסח יהודי גאורגיה, ובטביליסי אין עירוב, אז לא לשאת בשבת. מפתח רגיל וקומה נמוכה במלון: לסגור מראש.",
+        "link": "https://www.totallyjewishtravel.com/kosher-vacation-travel-georgia-tbilisi-batumi",
+        "day": 4
+      },
+      {
+        "id": "lg_rain",
+        "kind": "other",
+        "title": "מזג אוויר: מקום חלופי לגשם",
+        "detail": "בטיול הזה ירד גשם ביום 3 ובשישי: ההליכה באוקצה הייתה רטובה, והשייט במערת פרומיתיאוס נסגר. לפי המקורות הסירות במערה לא פועלות כשמפלס המים עולה. לקחת מעילי גשם לכל הקבוצה, ולהחליט בבוקר מה עושים אם סגור.",
+        "link": "https://apa.gov.ge/en/eco-tourism/servisebi-da-tarifebi/Prometheuscave",
+        "day": 4
+      },
+      {
+        "id": "lg_tickets",
+        "kind": "booking",
+        "title": "מחירי כניסה: המקורות סותרים",
+        "detail": "מחירי הכניסה והשעות בקניונים ובמערה השתנו מאז 2018, ומקורות שונים סותרים אלה את אלה (למשל מרטווילי: 20 לארי או יותר, אוקצה: 17.5 עד 20, פרומיתיאוס: 23 עד 25 לארי).  הכל נבדק ב-20.12.2026 מול אתרי רשות האזורים המוגנים ומדריכי נסיעות, ולכן לבדוק שוב לפני הנסיעה.",
+        "link": "https://apa.gov.ge/en/eco-tourism/servisebi-da-tarifebi/martvilis-kanioni",
+        "day": null
+      },
+      {
+        "id": "lg_roads",
+        "kind": "other",
+        "title": "הדרך הצבאית לגודאורי ולקזבגי: לבדוק בבוקר",
+        "detail": "הקטע שמעל גודאורי עלול להיסגר בגלל שלג ומפולות. מצב הכבישים מתפרסם בדף של רשות הדרכים, ובמצב סגור היום 7 עובר לאתר הסקי בלבד.",
+        "link": "https://www.facebook.com/georoad.ge",
+        "day": 7
+      },
+      {
+        "id": "lg_split",
+        "kind": "other",
+        "title": "יום 7: הקבוצה מתפצלת בין ג׳יפים לסקי",
+        "detail": "חלק מהקבוצה יוצאים לג׳וטה ולעמק סנו בג׳יפים, וחלק לסקי. אם מחליטים להתפצל, כל קבוצה צריכה נהג משלה ושעת מפגש במלון. הסקי מופיע במסלול כאפשרות חלופית.",
+        "link": null,
+        "day": 7
+      },
+      {
+        "id": "lg_bak",
+        "kind": "booking",
+        "title": "בקוריאני: לשריין את הטרקטורונים",
+        "detail": "הטרקטורונים וטיול השלג בבקוריאני דורשים הזמנה מראש, והזמינות תלויה בשלג. לפי מפעילים אחד הטיולים עם הסעה נמשך שמונה שעות עד אגם טבצקורי: הקבוצה בחרה בגרסה של שלוש וחצי שעות.",
+        "link": "https://georgia.travel/snowmobile-tour-bakuriani-tabatskuri-lake",
+        "day": 2
+      },
+      {
+        "id": "lg_hotels",
+        "kind": "contact",
+        "title": "מלונות: כתובות לפי אתרי הזמנה",
+        "detail": "בקוריאני: רחוב קובה צקאדזה (מספר הבית לא עקבי). קוטאיסי: דיסקברי, ניופורט 6. טביליסי: מריה לואיז, אלנה אחבלדיאני 32 או 34. גודאורי: פרי ריידר, הכביש הראשי, כמה דקות הליכה מהרכבלים.",
+        "link": null,
+        "day": null
+      },
+      {
+        "id": "lg_airport",
+        "kind": "flight",
+        "title": "הנחיתה והטיסה חזרה",
+        "detail": "נחיתה בלילה של יום שלישי בטביליסי, וטיסה חזרה בערב של יום שלישי אחרי שבוע. את שעת הטיסה לא שמרנו בסיכום, ולכן המסלול של היום האחרון נגמר בארוחת הפרידה.",
+        "link": null,
+        "day": 8
+      }
+    ],
+    "diary": {
+      "1": "נחיתה לילית בטביליסי ונסיעה לבקוריאני. לינה במלון טראוול אין.",
+      "2": "מסלול הליכה למעיינות החמים בפארק בורג׳ומי. טבילה במעיינות גופרית חמים, וחזרה בעלייה מטורפת עד האוטובוס. חזרה למלון לארוחת צהריים. טיול טרקטורונים של שלוש שעות וחצי ונהיגת ילדים בשלג. הופעת פולקלור מהממת של חמישיית גברים מקומיים בלבוש מסורתי, וקינחנו בשירת \"שלום עליכם\". בריכה, ג׳קוזי וסאונה, ולינה במלון טראוול אין.",
+      "3": "נסיעה מבקוריאני לקניון מרטווילי: שייט בסירות גומי, הטבעת הרחפן והליכה בין המפלים. נסיעה לקניון אוקצה, ירידה עם ג׳יפים עד הגשר התלוי והמפחיד, והליכה גשומה על הגשר. הגענו לקוטאיסי ותפילת ערבית בבית הכנסת בעיר. לינה במלון דיסקברי בקוטאיסי.",
+      "4": "נסיעה מהמלון לשוק הירקות, התבלינים והחיות התלויות של קוטאיסי. מערת פרומיתיאוס: מערת נטיפים ענקית. תוכנן שייט בסירת חשמליות אבל היה סגור בגלל הגשם. נסיעה למלון מריה לואיז בטביליסי.",
+      "5": "תפילה בבית הכנסת הגדול, וסיור בעיר העתיקה של טביליסי.",
+      "6": "תצפית ממגדל הטלוויזיה וסיור בגנים, וירידה ברכבת הרים. מיני גאורגיה, מוזיאון אתנוגרפי מהמם. סירות פדלים באגם הצבים. תצפית מכנסיית ג׳וורי על מפגש הנהרות. ירידה לעיר מצחטה וסיור בשוק התיירים. הכנת לחם בכפר. נסיעה לגודאורי ולינה במלון פרי ריידר.",
+      "7": "גודאורי, אתר הסקי. במקביל טיול ג׳יפים לג׳וטה ולעמק סנו, וסיבוב בכפרים עתיקים באזור הר קזבק. קפה במלון רומס המפואר. תצפית מדהימה מאנדרטת האחדות. לינה במלון פרי ריידר.",
+      "8": "נסיעה חזרה לטביליסי. סיור וקניות בשוק לילו הענק. עלייה ברכבל למבצר נריקלה ותצפית מאמא גאורגיה. ארוחת פרידה חגיגית מאליהו, הטבחים והנהג. נסיעה לשדה התעופה וטיסה חזרה לארץ ישראל."
+    },
+    "stage": "summary"
+  }
+}

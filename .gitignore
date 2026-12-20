@@ -10,3 +10,4 @@ e2e-profile2
 tsconfig.tsbuildinfo
 .vercel
 dist-pages
+*.docx
