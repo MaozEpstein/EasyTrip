@@ -337,7 +337,7 @@
         "note": "נפתחה מחדש ב-2026; השטח הפתוח חינם, התערוכה בתשלום. העלייה ברגל תלולה",
         "lat": 47.4869898,
         "lng": 19.0462656,
-        "imageUrl": null,
+        "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/99/Citadella_-_Budapest.jpg/960px-Citadella_-_Budapest.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
         "sourceUrl": null,
         "status": "in_trip"
       },
@@ -353,7 +353,7 @@
         "note": "יש ימים נפרדים לגברים ולנשים, לבדוק באתר; יש מרחצאות גם ביום 4",
         "lat": 47.4900995,
         "lng": 19.0471927,
-        "imageUrl": null,
+        "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1a/Rudas_gyogyfurdo_P7290076-1000.jpg/960px-Rudas_gyogyfurdo_P7290076-1000.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
         "sourceUrl": null,
         "status": "in_trip"
       },
@@ -368,7 +368,7 @@
         "note": "הפנים נפתח בסיור מודרך בתשלום; לבדוק שעות סיור באנגלית",
         "lat": 47.5028701,
         "lng": 19.0581577,
-        "imageUrl": null,
+        "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ea/Opera_blue.jpg/960px-Opera_blue.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
         "sourceUrl": null,
         "status": "in_trip"
       },
@@ -383,7 +383,7 @@
         "priority": "spare",
         "lat": 47.5272928,
         "lng": 19.0478668,
-        "imageUrl": null,
+        "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/47/19-10-03-Margarethenbr%C3%BCcke_und_Margaretheninsel-RalfR.jpg/960px-19-10-03-Margarethenbr%C3%BCcke_und_Margaretheninsel-RalfR.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
         "sourceUrl": null,
         "status": "in_trip",
         "note": "פארק, הכניסה חינם; לוותר אם קמים מאוחר"
@@ -415,7 +415,7 @@
         "note": "ראשון לוויתור, כדי להגיע בנחת לשדה; טוב ליום גשום",
         "lat": 47.5121673,
         "lng": 19.0806567,
-        "imageUrl": null,
+        "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e9/N%C3%A9prajzi_M%C3%BAzeum_%2840%29.jpg/960px-N%C3%A9prajzi_M%C3%BAzeum_%2840%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
         "sourceUrl": null,
         "status": "in_trip"
       },
@@ -508,7 +508,7 @@
         "durationMinutes": 60,
         "lat": 47.5131105,
         "lng": 19.083728,
-        "imageUrl": null,
+        "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d4/House_of_Music%2C_Budapest%2C_Hungary_24.jpg/960px-House_of_Music%2C_Budapest%2C_Hungary_24.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
         "sourceUrl": null,
         "status": "in_trip",
         "note": "שווה גם רק בשביל הבניין; התערוכה בתשלום"
@@ -573,7 +573,7 @@
         "note": "מועדון ללילה, מתמלא מאוחר; לנוח ולאכול לפני",
         "lat": 47.5005267,
         "lng": 19.0655234,
-        "imageUrl": null,
+        "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5d/Hungarian_Autonomous_Center_for_Knowledge.jpg/960px-Hungarian_Autonomous_Center_for_Knowledge.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
         "sourceUrl": null,
         "status": "in_trip",
         "evening": true

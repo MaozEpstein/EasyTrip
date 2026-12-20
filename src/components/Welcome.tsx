@@ -1,4 +1,4 @@
-import { ArrowRight, ArrowUp, CalendarDays, ChevronDown, ClipboardList, FolderOpen, Plane, Route, Search } from 'lucide-react';
+import { ArrowLeft, ArrowRight, ArrowUp, CalendarDays, ChevronDown, ClipboardList, FolderOpen, LayoutGrid, Plane, Route, Search } from 'lucide-react';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { dayColor, formatWhen } from '../lib/meta';
 import { usePhone } from '../lib/phone';
@@ -232,11 +232,19 @@ export function Welcome() {
 
           {examples.length > 0 && (
             <section>
-              <div className="mb-2.5 flex items-baseline gap-3">
-                <h2 className="text-[17px] font-bold">או מתחילים מטיול מוכן</h2>
+              <div className="mb-3 flex items-center gap-3">
+                <h2 className="text-[19px] font-extrabold">או מתחילים מטיול מוכן</h2>
+                <div className="flex-1" />
                 {examples.length > 3 && (
-                  <button onClick={() => setLibrary('examples')} className="text-[14px] font-semibold text-brand-700 hover:underline">
-                    כל הדוגמאות
+                  <button
+                    onClick={() => setLibrary('examples')}
+                    className="flex shrink-0 items-center gap-2 rounded-full bg-brand-500 px-4 py-2 text-[14px] font-bold text-white shadow-card transition hover:bg-brand-600 hover:shadow-float"
+                  >
+                    <LayoutGrid className="h-4 w-4" />
+                    <span>
+                      כל <span className="max-sm:hidden">{examples.length} </span>הדוגמאות
+                    </span>
+                    <ArrowLeft className="h-4 w-4" strokeWidth={2.5} />
                   </button>
                 )}
               </div>
