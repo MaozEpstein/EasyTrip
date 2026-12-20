@@ -1,4 +1,4 @@
-import { ArrowLeft, ArrowRight, ArrowUp, CalendarDays, ChevronDown, ClipboardList, FolderOpen, KeyRound, LayoutGrid, Plane, Route, Search } from 'lucide-react';
+import { ArrowLeft, ArrowRight, ArrowUp, CalendarDays, ChevronDown, ClipboardList, FolderOpen, KeyRound, LayoutGrid, MapPinned, Plane, Route, Search } from 'lucide-react';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useGeminiKey } from '../lib/geminiKey';
 import { dayColor, formatWhen } from '../lib/meta';
@@ -9,6 +9,7 @@ import { ExamplesWindow, type Tab } from './Examples';
 import { FlightLinksWindow } from './FlightLinks';
 import { GeminiKeyDialog } from './GeminiKeyDialog';
 import { MainMenu } from './TopBar';
+import { todayOf } from '../lib/today';
 
 /** Photos from Wikimedia Commons, kept in public/welcome. Each licence asks for the name of its author. */
 const DESTINATIONS = [
@@ -403,6 +404,14 @@ function ResumeCard() {
           </span>
         </span>
       </button>
+      {trip.daysCount > 0 && (
+        <button
+          onClick={() => useApp.getState().enterTripMode(todayOf(trip) ?? 1)}
+          className="mx-auto mt-2.5 flex items-center gap-2 rounded-full px-4 py-2 text-[14px] font-bold text-brand-700 ring-1 ring-brand-300 transition hover:bg-white"
+        >
+          <MapPinned className="h-4 w-4" /> אני בטיול: מה היום?
+        </button>
+      )}
     </section>
   );
 }

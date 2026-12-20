@@ -5,6 +5,7 @@ import { Splitter } from './components/Splitter';
 import { StagePanel } from './components/StagePanel';
 import { TopBar } from './components/TopBar';
 import { Welcome } from './components/Welcome';
+import { TodayView } from './components/TodayView';
 import { useDetails } from './lib/details';
 import { usePhotoMove } from './lib/photos';
 import { useRest } from './lib/rest';
@@ -23,6 +24,7 @@ export default function App() {
   useDetails(trip);
   usePhotoMove(trip);
   const home = useApp((s) => s.home);
+  const onTrip = useApp((s) => s.tripMode !== null);
   // Ctrl+Z / Ctrl+Shift+Z (Cmd on a Mac), except while typing: there the browser undoes the text.
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -63,6 +65,7 @@ export default function App() {
   const share = beside ? sizes.mapSide : sizes.mapStack;
 
   if (fresh || home) return <Welcome />;
+  if (onTrip) return <TodayView />;
   if (phone) return <PhoneShell beside={beside} />;
   return (
     <div className="flex h-full">

@@ -1,4 +1,4 @@
-import { CalendarDays, Flame, FolderOpen, House, Library, Menu, Download, Monitor, RotateCcw, Route, Save, Smartphone, Settings as Gear, Share2, Undo2, Redo2, Users } from 'lucide-react';
+import { CalendarDays, Flame, FolderOpen, House, Library, Menu, Download, Monitor, RotateCcw, Route, Save, Smartphone, Settings as Gear, MapPinned, Share2, Undo2, Redo2, Users } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import { formatTravelers, formatWhen } from '../lib/meta';
 import { useInstall } from '../lib/install';
@@ -7,6 +7,7 @@ import { useApp } from '../store';
 import { ExamplesWindow, type Tab } from './Examples';
 import { SettingsPanel } from './Settings';
 import { ShareDialog } from './ShareDialog';
+import { todayOf } from '../lib/today';
 import { Stepper } from './Stepper';
 
 /** One line: which trip this is, where in the plan we are, and one menu for everything else. */
@@ -117,6 +118,10 @@ export function MainMenu() {
   );
   const canUndo = useApp((s) => s.undo !== null);
   const { resetAll, undoReset, goHome } = useApp.getState();
+  const startTrip = () => {
+    const { trip, enterTripMode } = useApp.getState();
+    enterTripMode(todayOf(trip) ?? 1);
+  };
   const install = useInstall();
   const viewMode = useApp((s) => s.viewMode);
   const setViewMode = useApp((s) => s.setViewMode);
@@ -177,6 +182,17 @@ export function MainMenu() {
               }}
             >
               עמוד הפתיחה
+            </Row>
+          )}
+          {hasTrip && (
+            <Row
+              icon={MapPinned}
+              onClick={() => {
+                setOpen(null);
+                startTrip();
+              }}
+            >
+              אני בטיול
             </Row>
           )}
           <Row icon={FolderOpen} onClick={() => openLibrary('mine')}>

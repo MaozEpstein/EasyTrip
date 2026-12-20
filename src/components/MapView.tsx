@@ -278,6 +278,27 @@ export function MapView() {
     };
   }, [setSelected]);
 
+  // --- The traveller's own position: a blue dot, only while they have it switched on --------
+  const myPos = useApp((s) => s.live.pos);
+  const onTrip = useApp((s) => s.tripMode !== null);
+  const meRef = useRef<maplibregl.Marker | null>(null);
+  useEffect(() => {
+    const map = mapRef.current;
+    if (!map || !ready) return;
+    if (!myPos) {
+      meRef.current?.remove();
+      meRef.current = null;
+      return;
+    }
+    if (!meRef.current) {
+      const el = document.createElement('div');
+      el.setAttribute('role', 'img');
+      el.setAttribute('aria-label', 'המיקום שלי');
+      el.style.cssText = 'width:18px;height:18px;border-radius:50%;background:#1d6fe8;border:3px solid #fff;box-shadow:0 0 0 6px rgba(29,111,232,.25),0 2px 6px rgba(0,0,0,.35);z-index:5';
+      meRef.current = new maplibregl.Marker({ element: el, anchor: 'center' }).setLngLat([myPos.lng, myPos.lat]).addTo(map);
+    } else meRef.current.setLngLat([myPos.lng, myPos.lat]);
+  }, [myPos, ready]);
+
   // --- Map style ---------------------------------------------------------------
   useEffect(() => {
     const map = mapRef.current;
@@ -1044,7 +1065,7 @@ export function MapView() {
           {manyBases && <span className="flex items-center gap-1.5"><svg width="26" height="6" aria-hidden><line x1="1" y1="3" x2="25" y2="3" stroke="#1b2430" strokeOpacity="0.7" strokeWidth="2.4" strokeDasharray="6 4" /></svg>מעבר בין בסיסים</span>}
         </div>
       )}
-      {!drawing && !selectedStay && !selected && !movingStay && (canFrame || trip.stage === 'attractions') && pinned.length > spots.length && (
+      {!onTrip && !drawing && !selectedStay && !selected && !movingStay && (canFrame || trip.stage === 'attractions') && pinned.length > spots.length && (
         <div className="absolute bottom-4 left-1/2 z-40 flex -translate-x-1/2 items-center gap-1.5">
           <button
             onClick={() => useApp.getState().startDrawing(canFrame ? 'lodging' : 'attractions')}

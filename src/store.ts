@@ -4,6 +4,7 @@ import { applyCommand, emptyTrip, normalizeTrip } from '../shared/reducer';
 import { NEXT_OPEN, closingStep } from './lib/closing';
 import { destinationParts } from '../shared/frame';
 import type { Outline } from './lib/outline';
+import type { LiveState } from './lib/live';
 import { DEFAULT_OBSERVANCE } from '../shared/shabbat';
 import type { ChatRequest, Command, DayBase, Observance, Provider, ServerEvent, SkeletonOption, Spot, StageId, Trip } from '../shared/types';
 
@@ -96,6 +97,14 @@ interface AppState {
 
   /** `silent` = background enrichment (photos, details): not a step the user can undo. */
   dispatch: (command: Command, silent?: boolean) => void;
+  /** "I'm on the trip": the screen of one day, with what is next. Kept between visits; null = planning. */
+  tripMode: { day: number; done: string[] } | null;
+  enterTripMode: (day: number) => void;
+  setTripDay: (day: number) => void;
+  toggleDone: (placeId: string) => void;
+  exitTripMode: () => void;
+  /** The traveller's position, while they have it switched on. Not kept. */
+  live: LiveState;
   /** Earlier states of the trip, newest last: what undo goes back to. Not kept between visits. */
   past: Trip[];
   future: Trip[];
@@ -268,6 +277,13 @@ export const useApp = create<AppState>()(
           });
         }
       },
+      tripMode: null,
+      live: { status: 'off', pos: null },
+      enterTripMode: (day) => set({ tripMode: { day, done: [] }, home: false, shownDays: [day], selectedId: null }),
+      setTripDay: (day) => set((s) => (s.tripMode ? { tripMode: { ...s.tripMode, day }, shownDays: [day], selectedId: null } : {})),
+      toggleDone: (id) =>
+        set((s) => (s.tripMode ? { tripMode: { ...s.tripMode, done: s.tripMode.done.includes(id) ? s.tripMode.done.filter((x) => x !== id) : [...s.tripMode.done, id] } } : {})),
+      exitTripMode: () => set({ tripMode: null, shownDays: null, selectedId: null }),
       past: [],
       future: [],
       undoEdit: () =>
@@ -412,6 +428,7 @@ export const useApp = create<AppState>()(
           home: false,
           past: [],
           future: [],
+          tripMode: null,
         })),
       loadExample: (trip) =>
         set((s) => ({
@@ -432,6 +449,7 @@ export const useApp = create<AppState>()(
           home: false,
           past: [],
           future: [],
+          tripMode: null,
         })),
       openSaved: (trip, saved) =>
         set((s) => ({
@@ -452,6 +470,7 @@ export const useApp = create<AppState>()(
           home: false,
           past: [],
           future: [],
+          tripMode: null,
         })),
       setSaved: (saved) => set({ saved }),
       goHome: () => set({ home: true }),
@@ -536,7 +555,7 @@ export const useApp = create<AppState>()(
         const s = (saved ?? {}) as Partial<AppState>;
         return { ...current, ...s, trip: normalizeTrip(s.trip ?? current.trip) };
       },
-      partialize: ({ trip, saved, skeletonOptions, chat, provider, apiHistory, historyProvider, quickReplies, chatMode, chatWidth, sizes, viewMode, trayOpen, mapStyle, mapHidden, observanceDefault }) => ({
+      partialize: ({ tripMode, trip, saved, skeletonOptions, chat, provider, apiHistory, historyProvider, quickReplies, chatMode, chatWidth, sizes, viewMode, trayOpen, mapStyle, mapHidden, observanceDefault }) => ({
         sizes,
         viewMode,
         observanceDefault,
@@ -544,6 +563,7 @@ export const useApp = create<AppState>()(
         mapHidden,
         chatWidth,
         trayOpen,
+        tripMode,
         trip,
         saved,
         // The chat says they wait on the board, so they are still there after a refresh.
