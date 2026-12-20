@@ -16,6 +16,8 @@ import type { Place, Stay } from '../../shared/types';
 import { chaptersOf } from '../../shared/chapters';
 import { CATEGORY, STAY_COLOR, chapterColor, dayColor, formatDuration } from '../lib/meta';
 import { hebrewLabels, quietRoads } from '../lib/mapSkin';
+import { useShownNearby } from '../lib/around';
+import { layerOf } from '../../shared/layers';
 import { fetchOutline } from '../lib/outline';
 import { EndBadge } from './EndBadge';
 import { useApp } from '../store';
@@ -281,6 +283,47 @@ export function MapView() {
   // --- The traveller's own position: a blue dot, only while they have it switched on --------
   const myPos = useApp((s) => s.live.pos);
   const onTrip = useApp((s) => s.tripMode !== null);
+  // --- "What is around me" on the trip screen: a small round sign per place of each open layer -------------
+  const nearAt = useApp((s) => s.nearbyAt);
+  const nearShown = useShownNearby(onTrip ? nearAt : null);
+  const nearSel = useApp((s) => s.nearbySel);
+  const nearMarks = useRef(new Map<string, maplibregl.Marker>());
+  useEffect(() => {
+    const map = mapRef.current;
+    if (!map || !ready) return;
+    const want = new Map(nearShown.slice(0, 80).map((i) => [i.id, i]));
+    for (const [id, m] of nearMarks.current) {
+      if (!want.has(id)) {
+        m.remove();
+        nearMarks.current.delete(id);
+      }
+    }
+    for (const [id, i] of want) {
+      const def = layerOf(i.layer)!;
+      const old = nearMarks.current.get(id);
+      const ring = nearSel === id ? '0 0 0 4px rgba(27,36,48,.85)' : '0 1px 4px rgba(0,0,0,.35)';
+      if (old) {
+        (old.getElement() as HTMLElement).style.boxShadow = ring;
+        continue;
+      }
+      const el = document.createElement('button');
+      el.type = 'button';
+      el.title = i.name;
+      el.setAttribute('aria-label', i.name);
+      el.textContent = def.emoji;
+      el.style.cssText = `width:30px;height:30px;border-radius:50%;background:#fff;border:2.5px solid ${def.color};font-size:15px;line-height:1;display:grid;place-items:center;cursor:pointer;padding:0;box-shadow:${ring}`;
+      el.onclick = (ev) => {
+        ev.stopPropagation();
+        useApp.getState().setNearbySel(i.id);
+      };
+      nearMarks.current.set(id, new maplibregl.Marker({ element: el, anchor: 'center' }).setLngLat([i.lng, i.lat]).addTo(map));
+    }
+  }, [nearShown, nearSel, ready]);
+  useEffect(() => {
+    if (onTrip) return;
+    for (const m of nearMarks.current.values()) m.remove();
+    nearMarks.current.clear();
+  }, [onTrip]);
   const meRef = useRef<maplibregl.Marker | null>(null);
   useEffect(() => {
     const map = mapRef.current;

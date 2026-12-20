@@ -5,6 +5,7 @@ import { NEXT_OPEN, closingStep } from './lib/closing';
 import { destinationParts } from '../shared/frame';
 import type { Outline } from './lib/outline';
 import type { LiveState } from './lib/live';
+import type { LayerId, NearbyItem } from '../shared/layers';
 import { DEFAULT_OBSERVANCE } from '../shared/shabbat';
 import type { ChatRequest, Command, DayBase, Observance, Provider, ServerEvent, SkeletonOption, Spot, StageId, Trip } from '../shared/types';
 
@@ -103,6 +104,21 @@ interface AppState {
   setTripDay: (day: number) => void;
   toggleDone: (placeId: string) => void;
   exitTripMode: () => void;
+  /** "What is around me" on the trip screen: the layers the traveller opened (all closed at first), and what they found. Not kept. */
+  nearbyOn: LayerId[];
+  nearbyRadius: number;
+  nearbyCenter: 'me' | 'stop';
+  nearbyData: Partial<Record<LayerId, NearbyItem[]>>;
+  nearbyStatus: Partial<Record<LayerId, 'loading' | 'ok' | 'error'>>;
+  nearbySel: string | null;
+  /** The point the layers look around: the traveller's position, or the next stop. */
+  nearbyAt: { lat: number; lng: number } | null;
+  setNearbyAt: (p: { lat: number; lng: number } | null) => void;
+  toggleLayer: (id: LayerId) => void;
+  setNearby: (id: LayerId, status: 'loading' | 'ok' | 'error', items: NearbyItem[] | null) => void;
+  setNearbyRadius: (m: number) => void;
+  setNearbyCenter: (c: 'me' | 'stop') => void;
+  setNearbySel: (id: string | null) => void;
   /** The traveller's position, while they have it switched on. Not kept. */
   live: LiveState;
   /** Earlier states of the trip, newest last: what undo goes back to. Not kept between visits. */
@@ -279,11 +295,25 @@ export const useApp = create<AppState>()(
       },
       tripMode: null,
       live: { status: 'off', pos: null },
+      nearbyOn: [],
+      nearbyRadius: 1000,
+      nearbyCenter: 'me',
+      nearbyData: {},
+      nearbyStatus: {},
+      nearbySel: null,
+      nearbyAt: null,
+      setNearbyAt: (nearbyAt) => set({ nearbyAt }),
+      toggleLayer: (id) =>
+        set((s) => (s.nearbyOn.includes(id) ? { nearbyOn: s.nearbyOn.filter((x) => x !== id), nearbySel: s.nearbySel?.startsWith(`${id}:`) ? null : s.nearbySel } : { nearbyOn: [...s.nearbyOn, id] })),
+      setNearby: (id, status, items) => set((s) => ({ nearbyStatus: { ...s.nearbyStatus, [id]: status }, nearbyData: items ? { ...s.nearbyData, [id]: items } : s.nearbyData })),
+      setNearbyRadius: (nearbyRadius) => set({ nearbyRadius }),
+      setNearbyCenter: (nearbyCenter) => set({ nearbyCenter, nearbyData: {} }),
+      setNearbySel: (nearbySel) => set({ nearbySel }),
       enterTripMode: (day) => set({ tripMode: { day, done: [] }, home: false, shownDays: [day], selectedId: null }),
       setTripDay: (day) => set((s) => (s.tripMode ? { tripMode: { ...s.tripMode, day }, shownDays: [day], selectedId: null } : {})),
       toggleDone: (id) =>
         set((s) => (s.tripMode ? { tripMode: { ...s.tripMode, done: s.tripMode.done.includes(id) ? s.tripMode.done.filter((x) => x !== id) : [...s.tripMode.done, id] } } : {})),
-      exitTripMode: () => set({ tripMode: null, shownDays: null, selectedId: null }),
+      exitTripMode: () => set({ tripMode: null, shownDays: null, selectedId: null, nearbyOn: [], nearbyData: {}, nearbyStatus: {}, nearbySel: null }),
       past: [],
       future: [],
       undoEdit: () =>

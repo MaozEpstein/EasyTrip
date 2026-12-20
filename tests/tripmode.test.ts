@@ -44,3 +44,17 @@ test('opening another trip leaves trip mode', () => {
   useApp.getState().loadExample(emptyTrip());
   assert.equal(useApp.getState().tripMode, null);
 });
+
+test('"around me" layers all start closed, open one by one, and close when the trip screen is left', () => {
+  useApp.setState({ trip: dated(), tripMode: null, nearbyOn: [] });
+  const s = () => useApp.getState();
+  assert.deepEqual(s().nearbyOn, []);
+  s().enterTripMode(1);
+  s().toggleLayer('vegan');
+  s().toggleLayer('parking');
+  assert.deepEqual(s().nearbyOn, ['vegan', 'parking']);
+  s().toggleLayer('vegan');
+  assert.deepEqual(s().nearbyOn, ['parking']);
+  s().exitTripMode();
+  assert.deepEqual(s().nearbyOn, []);
+});

@@ -7,6 +7,7 @@ import { applyCommand, normalizeTrip } from '../shared/reducer';
 import type { ChatRequest, ServerEvent, Trip } from '../shared/types';
 import { fallbackReplies } from './replies';
 import { addressAt, hospitalNear } from './nearby';
+import { OSM_FILTER } from '../shared/layers';
 import { warmVegan } from './vegan';
 import { NoBrowser, makePdf } from './pdf';
 import { PHOTO_DIR, PHOTO_NAME, savePhoto } from './photos';
@@ -23,6 +24,7 @@ const { resolveLodging, resolvePlace } = await import('./resolve');
 const { roadBetween, warmRoads } = await import('./roads');
 const { restSpans, warmRest } = await import('./shabbat');
 const { jewishSites } = await import('./jewish');
+const { nearby: aroundMe } = await import('./aroundme');
 const { explainGeminiError, hasGeminiCredentials, runGeminiChat, withVisitorKey, checkGemini } = await import('./gemini');
 // On Vercel there is no local Claude login, and the Agent SDK is far too large for a function: the subscription provider is left out there.
 const ON_VERCEL = Boolean(process.env.VERCEL);
@@ -148,6 +150,24 @@ app.get('/api/examples/:id', (req, res) => {
 
 app.get('/api/gemini/check', async (_req, res) => {
   res.json(await checkGemini());
+});
+
+// Places of one layer around a point (see server/nearby.ts). The point arrives already rounded by the browser.
+app.get('/api/nearby', async (req, res) => {
+  const layer = String(req.query.layer ?? '');
+  const lat = Number(req.query.lat);
+  const lng = Number(req.query.lng);
+  const r = Math.round(Number(req.query.r));
+  if (!(layer in OSM_FILTER) || !Number.isFinite(lat) || !Number.isFinite(lng) || Math.abs(lat) > 90 || Math.abs(lng) > 180 || !(r >= 100 && r <= 4000)) {
+    res.status(400).json({ error: 'Bad request' });
+    return;
+  }
+  const items = await aroundMe(layer as keyof typeof OSM_FILTER, lat, lng, r);
+  if (!items) {
+    res.status(502).json({ error: 'The map data service did not answer' });
+    return;
+  }
+  res.json({ items });
 });
 
 app.get('/api/health', (_req, res) => {

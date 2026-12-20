@@ -12,7 +12,9 @@ import { dayColor, formatDuration } from '../lib/meta';
 import { usePhone } from '../lib/phone';
 import { useApp } from '../store';
 import { MapView } from './LazyMap';
+import { NearbyPanel } from './NearbyPanel';
 import { PlaceImage } from './PlaceImage';
+import { useNearbyLoader } from '../lib/around';
 
 const MODE: Record<DayLeg['mode'], { label: string; icon: typeof Car; maps: string | null }> = {
   drive: { label: 'נסיעה', icon: Car, maps: 'driving' },
@@ -43,11 +45,22 @@ export function TodayView() {
   useEffect(() => () => stopLive(), []);
 
   const plan = useMemo(() => dayPlan(trip, day), [trip, day]);
+  // The layers look around the traveller, or around the next stop when asked to (or when no position is open).
+  const me = useApp((s) => s.live.pos);
+  const centerPick = useApp((s) => s.nearbyCenter);
+  const nextStop = plan.stops.find((p) => !mode.done.includes(p.id)) ?? plan.stops[plan.stops.length - 1] ?? null;
+  const at = centerPick === 'me' ? (me ? { lat: me.lat, lng: me.lng } : null) : nextStop ? { lat: nextStop.lat, lng: nextStop.lng } : null;
+  useEffect(() => {
+    useApp.getState().setNearbyAt(at);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [at?.lat, at?.lng]);
+  useNearbyLoader(at);
   const color = dayColor(day);
 
   const list = (
     <div className="scroll-soft min-h-0 flex-1 space-y-3 overflow-y-auto px-4 pt-3 pb-8">
       <NextStop plan={plan} done={mode.done} day={day} />
+      <NearbyPanel resting={Boolean(plan.rest?.resting)} />
       <RestBlock plan={plan} />
       <AllStops plan={plan} done={mode.done} color={color} />
       <Logistics trip={trip} day={day} />

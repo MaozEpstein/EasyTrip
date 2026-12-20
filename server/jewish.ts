@@ -8,7 +8,7 @@ import { fileURLToPath } from 'node:url';
 
 const UA = 'EasyTrip-MVP/0.1 (trip planner; local development)';
 // The public servers are shared and often busy: ask each in turn, and once more after a pause.
-const MIRRORS = ['https://overpass-api.de/api/interpreter', 'https://overpass.private.coffee/api/interpreter', 'https://overpass.kumi.systems/api/interpreter'];
+const MIRRORS = ['https://overpass.openstreetmap.fr/api/interpreter', 'https://maps.mail.ru/osm/tools/overpass/api/interpreter', 'https://overpass-api.de/api/interpreter', 'https://overpass.private.coffee/api/interpreter', 'https://overpass.kumi.systems/api/interpreter'];
 
 export interface JewishSite {
   id: string;

@@ -9,7 +9,7 @@ import { foodNeed, wantsVegan } from '../shared/food';
 import type { Trip } from '../shared/types';
 
 const UA = 'EasyTrip-MVP/0.1 (trip planner; local development)';
-const MIRRORS = ['https://overpass-api.de/api/interpreter', 'https://overpass.private.coffee/api/interpreter', 'https://overpass.kumi.systems/api/interpreter'];
+const MIRRORS = ['https://overpass.openstreetmap.fr/api/interpreter', 'https://maps.mail.ru/osm/tools/overpass/api/interpreter', 'https://overpass-api.de/api/interpreter', 'https://overpass.private.coffee/api/interpreter', 'https://overpass.kumi.systems/api/interpreter'];
 const FILE = join(dirname(fileURLToPath(import.meta.url)), '..', 'data', 'vegan.json');
 const RADIUS_KM = 4;
 const DAY = 24 * 3600_000;
