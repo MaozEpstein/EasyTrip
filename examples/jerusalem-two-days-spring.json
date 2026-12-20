@@ -1,544 +1,561 @@
 {
- "title": "יומיים בירושלים: כותל, שוק ועין כרם",
- "description": "יומיים רגועים באביב, זוג ברכב: ממילא והעיר העתיקה ברגל מהדירה, הכותל, ארוחת טעימות במחנה יהודה, שקיעה בימין משה, ביום השני מוזיאון ישראל ועין כרם. כל ארוחה במקום אחר, ולכל יום שתי חלופות. נבנה ב-20.12.2026; כשרות, שעות ומחירים צריך לוודא, כי הנתונים באים ממקורות באינטרנט.",
- "builtAt": "2026-12-20",
- "countries": [
-  "ישראל"
- ],
- "styles": [
-  "couple",
-  "city",
-  "culture",
-  "food",
-  "relaxed",
-  "car",
-  "shabbat"
- ],
- "trip": {
-  "destination": "ירושלים",
   "title": "יומיים בירושלים: כותל, שוק ועין כרם",
-  "daysCount": 2,
-  "preferences": {
-   "party": "couple",
-   "pace": "relaxed",
-   "transport": "car",
-   "carDays": null,
-   "interests": [
+  "description": "יומיים רגועים באביב, זוג ברכב: ממילא והעיר העתיקה ברגל מהדירה, הכותל, ארוחת טעימות במחנה יהודה, שקיעה בימין משה, ביום השני מוזיאון ישראל ועין כרם. כל ארוחה במקום אחר, ולכל יום שתי חלופות. נבנה ב-20.12.2026; כשרות, שעות ומחירים צריך לוודא, כי הנתונים באים ממקורות באינטרנט.",
+  "builtAt": "2026-12-20",
+  "countries": [
+    "ישראל"
+  ],
+  "styles": [
+    "couple",
+    "city",
     "culture",
-    "food"
-   ],
-   "diet": "kosher",
-   "budget": null
-  },
-  "days": [
-   {
-    "number": 1,
-    "title": "העיר העתיקה, השוק והשקיעה",
-    "stops": [
-     "p_j_arrive",
-     "p_j_walk",
-     "p_j_jq",
-     "p_j_kotel",
-     "p_j_davidson",
-     "p_j_shuk",
-     "p_j_sunset",
-     "p_j_ticho",
-     "p_j_nachlaot"
-    ],
-    "base": {
-     "name": "רחביה",
-     "searchArea": "Rehavia, Jerusalem, Israel",
-     "lat": 31.7745,
-     "lng": 35.215
+    "food",
+    "relaxed",
+    "car",
+    "shabbat"
+  ],
+  "trip": {
+    "destination": "ירושלים",
+    "title": "יומיים בירושלים: כותל, שוק ועין כרם",
+    "daysCount": 2,
+    "preferences": {
+      "party": "couple",
+      "pace": "relaxed",
+      "transport": "car",
+      "carDays": null,
+      "interests": [
+        "culture",
+        "food"
+      ],
+      "diet": "kosher",
+      "budget": null
     },
-    "nightSeparate": false,
-    "nightSkipped": false,
-    "startTime": "09:00"
-   },
-   {
-    "number": 2,
-    "title": "מוזיאון, כפר ירוק והדרך הביתה",
-    "stops": [
-     "p_j_brk",
-     "p_j_museum",
-     "p_j_ek",
-     "p_j_lunch",
-     "p_j_dinner",
-     "p_j_haas"
+    "days": [
+      {
+        "number": 1,
+        "title": "העיר העתיקה, השוק והשקיעה",
+        "stops": [
+          "p_j_arrive",
+          "p_j_walk",
+          "p_j_jq",
+          "p_j_kotel",
+          "p_j_davidson",
+          "p_j_shuk",
+          "p_j_sunset",
+          "p_j_ticho",
+          "p_j_nachlaot"
+        ],
+        "base": {
+          "name": "רחביה",
+          "searchArea": "Rehavia, Jerusalem, Israel",
+          "lat": 31.7745,
+          "lng": 35.215
+        },
+        "nightSeparate": false,
+        "nightSkipped": false,
+        "startTime": "09:00"
+      },
+      {
+        "number": 2,
+        "title": "מוזיאון, כפר ירוק והדרך הביתה",
+        "stops": [
+          "p_j_brk",
+          "p_j_checkout",
+          "p_j_museum",
+          "p_j_lunch",
+          "p_j_ek",
+          "p_j_haas",
+          "p_j_dinner"
+        ],
+        "base": {
+          "name": "רחביה",
+          "searchArea": "Rehavia, Jerusalem, Israel",
+          "lat": 31.7745,
+          "lng": 35.215
+        },
+        "nightSeparate": false,
+        "nightSkipped": true,
+        "startTime": null
+      }
     ],
-    "base": {
-     "name": "רחביה",
-     "searchArea": "Rehavia, Jerusalem, Israel",
-     "lat": 31.7745,
-     "lng": 35.215
+    "places": {
+      "p_j_walk": {
+        "id": "p_j_walk",
+        "name": "הליכה דרך ממילא לשער יפו",
+        "area": "העיר החדשה",
+        "description": "יורדים מרחביה דרך גן העצמאות ושדרת ממילא, ונכנסים לעיר העתיקה משער יפו.",
+        "durationMinutes": 50,
+        "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/eb/Old_city_walls_and_mamilla_ave._at_night_-_as_seen_from_%22Rooftop%22_restauran_-_Jerusalem%2C_Israel.jpg/960px-Old_city_walls_and_mamilla_ave._at_night_-_as_seen_from_%22Rooftop%22_restauran_-_Jerusalem%2C_Israel.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+        "sourceUrl": null,
+        "status": "in_trip",
+        "lookup": "Mamilla Avenue Jerusalem",
+        "category": "city",
+        "lat": 31.7787,
+        "lng": 35.2243,
+        "note": "כ-3 ק״מ ברגל, בעיקר בצל. בבוקר של אפריל נעים מאוד. כדאי נעליים נוחות."
+      },
+      "p_j_jq": {
+        "id": "p_j_jq",
+        "name": "הרובע היהודי: חורבת הורבה והקארדו",
+        "area": "העיר העתיקה",
+        "description": "שוק רומי-ביזנטי מתחת לאדמה, וחורבת בית הכנסת הורבה עם הקשת הגבוהה.",
+        "durationMinutes": 70,
+        "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/26/18067-Jerusalem_%2828992334565%29.jpg/960px-18067-Jerusalem_%2828992334565%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+        "sourceUrl": "https://www.itraveljerusalem.com/",
+        "status": "in_trip",
+        "lookup": "Hurva Synagogue",
+        "category": "culture",
+        "lat": 31.77566,
+        "lng": 35.23194,
+        "note": "הקארדו פתוח תמיד וחינם. מי שרוצה את הנוף מהגג של הורבה צריך כרטיס, ובדרך כלל סוגרים באמצע אחר הצהריים."
+      },
+      "p_j_kotel": {
+        "id": "p_j_kotel",
+        "name": "הכותל המערבי",
+        "area": "העיר העתיקה",
+        "description": "רחבת הכותל, פתוחה כל היום והלילה. ביום שלישי בבוקר עוד שקט יחסית.",
+        "durationMinutes": 60,
+        "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/17/Westernwall2.jpg/960px-Westernwall2.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+        "sourceUrl": "https://www.thekotel.org/",
+        "status": "in_trip",
+        "lookup": "Western Wall",
+        "category": "culture",
+        "lat": 31.7767,
+        "lng": 35.2345,
+        "note": "פתוח 24 שעות ואין כניסה בתשלום. לבוש צנוע, ובשעות היום יש בגדים להשאלה בכניסה. בימי שני וחמישי בבוקר צפוף יותר, בגלל קריאה בתורה ובר מצוות.",
+        "anchor": true,
+        "priority": "must"
+      },
+      "p_j_shuk": {
+        "id": "p_j_shuk",
+        "name": "ארוחת טעימות בשוק מחנה יהודה",
+        "area": "מחנה יהודה",
+        "description": "סיור טעימות בין הדוכנים: גבינות, מאפים, מטבח עיראקי וכורדי, חומוס, חלווה וקינוח ירושלמי.",
+        "durationMinutes": 120,
+        "imageUrl": null,
+        "sourceUrl": "https://www.tiuli.com/guided-tours/2918/",
+        "status": "in_trip",
+        "lookup": "Mahane Yehuda Market",
+        "category": "food",
+        "lat": 31.7851,
+        "lng": 35.2125,
+        "note": "זו ארוחת הצהריים, אז לבוא רעבים. באתר הסיור כתוב שכל הטעימות כשרות, אבל כדאי לשאול אם זו כשרות רגילה או למהדרין ואילו דוכנים נכללים. אפשר גם ללא מדריך: עוברים בין הדוכנים בעצמכם. הסיור דורש מינימום משתתפים: לסגור מראש 073-2757425. מהכותל לשוק: מונית (כ-12 דקות), או ברגל לשער יפו וברכבת הקלה לתחנת מחנה יהודה.",
+        "priority": "must",
+        "anchor": true
+      },
+      "p_j_sunset": {
+        "id": "p_j_sunset",
+        "name": "שקיעה בימין משה ובטחנת הרוח",
+        "area": "ימין משה",
+        "description": "שכונה של סמטאות אבן מול חומות העיר העתיקה, וטחנת הרוח של מונטיפיורי. עשרים דקות ברגל מהדירה.",
+        "durationMinutes": 50,
+        "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a3/16-03-30-Jerusalem-Innenstadt-RalfR-DSCF7584.jpg/960px-16-03-30-Jerusalem-Innenstadt-RalfR-DSCF7584.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+        "sourceUrl": "https://www.timeout.com/israel/attractions/the-montefiore-windmill",
+        "status": "in_trip",
+        "lookup": "Montefiore Windmill",
+        "category": "nature",
+        "lat": 31.77263,
+        "lng": 35.22262,
+        "note": "אחרי השוק חוזרים לדירה למנוחה ולהחלפת בגדים, ויוצאים משם שעה לפני השקיעה (כ-19:00 בתחילת אפריל). אפשר להמשיך בטיילת שלמעלה עד הקולנוע.",
+        "light": "sunset"
+      },
+      "p_j_ticho": {
+        "id": "p_j_ticho",
+        "name": "ארוחת ערב בבית טיכו: עשר מ-1868",
+        "area": "בית טיכו",
+        "description": "מסעדה חלבית בבית ערבי ותיק עם גינה, באמצע העיר. מטבח ישראלי מודרני לפי העונה.",
+        "durationMinutes": 100,
+        "imageUrl": null,
+        "sourceUrl": "https://www.kipa.co.il/1194978-0",
+        "status": "in_trip",
+        "lookup": "Ticho House Jerusalem",
+        "category": "food",
+        "lat": 31.78056,
+        "lng": 35.22241,
+        "note": "בכיפה כתוב שזו מסעדה חלבית כשרה (על פי רשימת מסעדות כשרות של הג׳ואיש כרוניקל, דצמבר 2024). הנתון לא נבדק: לוודא תעודה ושעות, ולהזמין מקום. לא ביום שבת.",
+        "evening": true
+      },
+      "p_j_davidson": {
+        "id": "p_j_davidson",
+        "name": "הפארק הארכאולוגי והמעלות הדרומיות",
+        "area": "מתחת לכותל",
+        "description": "המדרגות שעליהן עלו עולי הרגל לבית המקדש, וקשתות רובינסון.",
+        "durationMinutes": 90,
+        "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8f/East_Jerusalem_Batch_1_%28932%29.jpg/960px-East_Jerusalem_Batch_1_%28932%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+        "sourceUrl": "https://www.archpark.org.il/",
+        "status": "in_trip",
+        "lookup": "Jerusalem Archaeological Park",
+        "category": "culture",
+        "lat": 31.7742,
+        "lng": 35.2358,
+        "note": "צמוד לכותל, ולכן באותו בלוק של העיר העתיקה. צריך להזמין כרטיס מראש. אם נכנסים, הטעימות בשוק נדחות לכ-15:30. המקורות לא מסכימים על השעות: לוודא באתר. נכנסים בצד הדרומי של הרחבה.",
+        "priority": "spare"
+      },
+      "p_j_tower": {
+        "id": "p_j_tower",
+        "name": "מגדל דוד: המוזיאון והחומה",
+        "area": "שער יפו",
+        "description": "מוזיאון לתולדות העיר בתוך המצודה, ומגדל עם נוף על כל הסביבה.",
+        "durationMinutes": 90,
+        "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b8/%D7%9E%D7%92%D7%93%D7%9C_-%D7%93%D7%95%D7%93.jpg/960px-%D7%9E%D7%92%D7%93%D7%9C_-%D7%93%D7%95%D7%93.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+        "sourceUrl": "https://www.tod.org.il/",
+        "status": "suggested",
+        "lookup": "Tower of David",
+        "category": "culture",
+        "lat": 31.7767,
+        "lng": 35.2278,
+        "note": "במקום הרובע היהודי, או ביום חם. עולים למגדל לנוף, ובדרך כלל יש קפה קטן בכניסה.",
+        "backupDay": 1
+      },
+      "p_j_mamilla": {
+        "id": "p_j_mamilla",
+        "name": "ערב בשדרת ממילא ובשער יפו",
+        "area": "ממילא",
+        "description": "בדרך חזרה: חנויות, אולמות אוכל ושער יפו מוארים.",
+        "durationMinutes": 60,
+        "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/eb/Old_city_walls_and_mamilla_ave._at_night_-_as_seen_from_%22Rooftop%22_restauran_-_Jerusalem%2C_Israel.jpg/960px-Old_city_walls_and_mamilla_ave._at_night_-_as_seen_from_%22Rooftop%22_restauran_-_Jerusalem%2C_Israel.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+        "sourceUrl": null,
+        "status": "suggested",
+        "lookup": "Mamilla Mall",
+        "category": "city",
+        "lat": 31.7788,
+        "lng": 35.2243,
+        "note": "במקום השקיעה בימין משה, אם יורד גשם קל או הרוח חזקה. כל המסלול מקורה בחלקו.",
+        "backupDay": 1
+      },
+      "p_j_brk": {
+        "id": "p_j_brk",
+        "name": "ארוחת בוקר בלנדוור רחביה",
+        "area": "רחביה",
+        "description": "בית קפה מול שדרות רחביה, עם ארוחת בוקר טבעונית.",
+        "durationMinutes": 60,
+        "imageUrl": null,
+        "sourceUrl": "https://www.kipa.co.il/%D7%90%D7%95%D7%9B%D7%9C/1196453-0/",
+        "status": "in_trip",
+        "lookup": "Landwer Rehavia Jerusalem",
+        "category": "food",
+        "lat": 31.7712,
+        "lng": 35.2148,
+        "note": "בכיפה (ינואר 2025) כתוב שיש שם ארוחת בוקר טבעונית. ההכשר לא אומת: אם לא טבעוני, לבדוק תעודה לפני שמזמינים. הנקודה על המפה משוערת לפי השכונה.",
+        "approximate": true
+      },
+      "p_j_museum": {
+        "id": "p_j_museum",
+        "name": "מוזיאון ישראל",
+        "area": "גבעת רם",
+        "description": "קודש הספר, הדגם של ירושלים בימי בית שני, גן הפסלים והאמנות. קל לבלות כאן שעתיים וחצי.",
+        "durationMinutes": 150,
+        "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/39/Israel_museum.JPG/960px-Israel_museum.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+        "sourceUrl": "https://www.imj.org.il/",
+        "status": "in_trip",
+        "lookup": "Israel Museum",
+        "category": "culture",
+        "lat": 31.7727,
+        "lng": 35.2045,
+        "note": "במקורות רבים כתוב שביום רביעי פתוח 10:00-17:00, ובאחד כתוב סגור: לוודא באתר המוזיאון. כרטיסים מראש באינטרנט, בערך 54 ₪. הדגם של ירושלים בחוץ, אז באפריל כיף.",
+        "anchor": true,
+        "priority": "must",
+        "entry": {
+          "last": null,
+          "closes": "17:00",
+          "season": null,
+          "source": "https://www.imj.org.il/",
+          "confirmed": false
+        }
+      },
+      "p_j_ek": {
+        "id": "p_j_ek",
+        "name": "עין כרם: הכפר שבתוך ירושלים",
+        "area": "עין כרם",
+        "description": "אחרי הארוחה: שיטוט בכפר ירוק עם סמטאות, מעיין מרים, כנסיות ושביל קטן בין עצי זית.",
+        "durationMinutes": 120,
+        "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b2/%D7%A8%D7%97%D7%95%D7%91_%D7%94%D7%9E%D7%A2%D7%99%D7%9F_%283535862448%29.jpg/960px-%D7%A8%D7%97%D7%95%D7%91_%D7%94%D7%9E%D7%A2%D7%99%D7%9F_%283535862448%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "sourceUrl": "https://en.wikipedia.org/wiki/Ein_Karem",
+        "status": "in_trip",
+        "lookup": "Ein Karem",
+        "category": "nature",
+        "lat": 31.7647,
+        "lng": 35.1618,
+        "note": "באפריל הכול ירוק ופורח. הליכה בכפר לוקחת כשעה וחצי, ואפשר לעלות לכנסיית יוחנן המטביל. הרכב נשאר חונה ליד המסעדה."
+      },
+      "p_j_lunch": {
+        "id": "p_j_lunch",
+        "name": "ארוחת צהריים בחצר עין כרם",
+        "area": "עין כרם",
+        "description": "מסעדה בחצר אבן במדרגות הרומאים, בתוך הכפר.",
+        "durationMinutes": 75,
+        "imageUrl": null,
+        "sourceUrl": "https://wolt.com/en/isr/jerusalem/restaurant/hatzer-ein-kerem",
+        "status": "in_trip",
+        "lookup": "Hatzar Ein Kerem Jerusalem",
+        "category": "food",
+        "lat": 31.7653,
+        "lng": 35.1602,
+        "note": "על פי רישום ב-Wolt זו מסעדה חלבית בהשגחת הרבנות הראשית. הנתון לא נבדק: לוודא כשרות ושעות. הנקודה משוערת. ליד המסעדה בעין כרם חונים ברחוב הראשי או ליד המעיין, ויש עליות, אז לא להזמין מדי מאוחר.",
+        "approximate": true
+      },
+      "p_j_dinner": {
+        "id": "p_j_dinner",
+        "name": "ארוחה מוקדמת בתחנה הראשונה",
+        "area": "התחנה הראשונה",
+        "description": "תחנת רכבת עות׳מאנית מושבתת, היום מתחם אוכל ובילוי ליד עמק רפאים. הליכה קטנה על המסילה לפני הדרך הביתה.",
+        "durationMinutes": 90,
+        "imageUrl": null,
+        "sourceUrl": "https://www.kipa.co.il/%D7%90%D7%95%D7%9B%D7%9C/1205150-0/",
+        "status": "in_trip",
+        "lookup": "First Station Jerusalem",
+        "category": "food",
+        "lat": 31.7634,
+        "lng": 35.2204,
+        "note": "בכיפה (יוני 2025) הסלון היווני נכלל ברשימת מסעדות כשרות, ומוגדר \"למהדרין\". הנתון לא נבדק: לוודא תעודה. יש חניה במתחם. לשבת בין 17:00 ל-17:30 כדי לצאת בשעה טובה."
+      },
+      "p_j_haas": {
+        "id": "p_j_haas",
+        "name": "טיילת האס (ארמון הנציב)",
+        "area": "תלפיות",
+        "description": "נוף דרומי אל העיר העתיקה והר הזיתים, ושביל של עצי ברוש.",
+        "durationMinutes": 45,
+        "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cf/Relocation_of_US_Embassy_in_Israel_from_Tel_Aviv_to_Jerusalem_IMG_9141_%2827241623647%29.jpg/960px-Relocation_of_US_Embassy_in_Israel_from_Tel_Aviv_to_Jerusalem_IMG_9141_%2827241623647%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "sourceUrl": "https://jerusalemfoundation.org/old-project/jerome-s-glazer-promenade/",
+        "status": "in_trip",
+        "lookup": "Haas Promenade",
+        "category": "nature",
+        "lat": 31.7497,
+        "lng": 35.2285,
+        "note": "הדרך מעין כרם כ-25 דקות, ומשם 10 דקות לתחנה הראשונה. אור אחר הצהריים יפה לצילום. מוותרים עליה אם כבר מאוחר: כך האוכל בתחנה הראשונה יוצא ב-17:00 והיציאה הביתה בזמן.",
+        "priority": "spare"
+      },
+      "p_j_bible": {
+        "id": "p_j_bible",
+        "name": "מוזיאון ארצות המקרא",
+        "area": "גבעת רם",
+        "description": "מוזיאון קטן וקל לעומת מוזיאון ישראל, ממש מולו.",
+        "durationMinutes": 90,
+        "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/53/JRSLM_300116_Bible_Land_Museum_02.jpg/960px-JRSLM_300116_Bible_Land_Museum_02.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+        "sourceUrl": null,
+        "status": "suggested",
+        "lookup": "Bible Lands Museum",
+        "category": "culture",
+        "lat": 31.7737,
+        "lng": 35.2055,
+        "note": "במקום מוזיאון ישראל, אם הוא סגור או גדול מדי. לפי המקורות פתוח ברביעי 10:00-21:00. לוודא.",
+        "backupDay": 2
+      },
+      "p_j_garden": {
+        "id": "p_j_garden",
+        "name": "הגנים הבוטניים בגבעת רם",
+        "area": "גבעת רם",
+        "description": "גן בוטני של האוניברסיטה העברית בלב העיר, עם אזורי אקלים שונים.",
+        "durationMinutes": 90,
+        "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/07/99922_jerusalem_-_the_botanical_garden_PikiWiki_Israel.jpg/960px-99922_jerusalem_-_the_botanical_garden_PikiWiki_Israel.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+        "sourceUrl": null,
+        "status": "suggested",
+        "lookup": "Jerusalem Botanical Gardens Givat Ram",
+        "category": "nature",
+        "lat": 31.7766,
+        "lng": 35.1996,
+        "note": "במקום עין כרם, אם הגשם מאיים או שרוצים משהו קרוב. אפריל הוא עונת הפריחה. שעות: לוודא.",
+        "backupDay": 2
+      },
+      "p_j_arrive": {
+        "id": "p_j_arrive",
+        "name": "הגעה לרחביה: חניה והשארת התיקים",
+        "area": "רחביה",
+        "description": "עוצרים ליד הדירה, משאירים את הרכב ואת התיקים, ומשם ממשיכים ברגל.",
+        "durationMinutes": 20,
+        "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e8/RehaviaMay062023.jpg/960px-RehaviaMay062023.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+        "sourceUrl": null,
+        "status": "in_trip",
+        "lookup": "Rehavia Jerusalem",
+        "category": "city",
+        "lat": 31.7745,
+        "lng": 35.215,
+        "approximate": true,
+        "note": "הרכב נשאר כאן עד מחר בבוקר, ובעיר העתיקה אין בו צורך. כדאי לבחור דירה עם חניה, ולבקש מהמארח להשאיר תיקים לפני שעת הכניסה. בלי חניה בדירה: חניון ממילא התת-קרקעי (כ-10 דקות הליכה לשער יפו), או חניה כחולה-לבנה עם אפליקציית פנגו."
+      },
+      "p_j_nachlaot": {
+        "id": "p_j_nachlaot",
+        "name": "נחלאות בערב",
+        "area": "נחלאות",
+        "description": "שכונה של חצרות וסמטאות ליד השוק, עם בתי קפה ובארים קטנים.",
+        "durationMinutes": 45,
+        "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ec/Nachlaot.JPG/960px-Nachlaot.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+        "sourceUrl": null,
+        "status": "in_trip",
+        "lookup": "Nachlaot Jerusalem",
+        "category": "city",
+        "lat": 31.7835,
+        "lng": 35.215,
+        "evening": true,
+        "priority": "spare",
+        "note": "אם נשארו כוחות אחרי ארוחת הערב: עשר דקות הליכה מבית טיכו, וחזרה לרחביה ברגל או במונית. הראשון לוותר עליו."
+      },
+      "p_j_checkout": {
+        "id": "p_j_checkout",
+        "name": "יציאה מהדירה והעמסת הרכב",
+        "area": "רחביה",
+        "description": "אורזים, מסיימים עם הדירה, ומעמיסים את הרכב. מכאן עד הבית הרכב איתכם.",
+        "durationMinutes": 25,
+        "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e8/RehaviaMay062023.jpg/960px-RehaviaMay062023.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+        "sourceUrl": null,
+        "status": "in_trip",
+        "lookup": "Rehavia Jerusalem",
+        "category": "city",
+        "lat": 31.7745,
+        "lng": 35.215,
+        "approximate": true,
+        "note": "לוודא שעת צ׳ק-אאוט מול המארח. ארוחת הבוקר ברגל, כמה דקות מהדירה, ואחריה חוזרים לרכב ויוצאים למוזיאון."
+      }
     },
-    "nightSeparate": false,
-    "nightSkipped": true,
-    "startTime": null
-   }
-  ],
-  "places": {
-   "p_j_walk": {
-    "id": "p_j_walk",
-    "name": "הליכה דרך ממילא לשער יפו",
-    "area": "העיר החדשה",
-    "description": "יורדים מרחביה דרך גן העצמאות ושדרת ממילא, ונכנסים לעיר העתיקה משער יפו.",
-    "durationMinutes": 50,
-    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/eb/Old_city_walls_and_mamilla_ave._at_night_-_as_seen_from_%22Rooftop%22_restauran_-_Jerusalem%2C_Israel.jpg/960px-Old_city_walls_and_mamilla_ave._at_night_-_as_seen_from_%22Rooftop%22_restauran_-_Jerusalem%2C_Israel.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-    "sourceUrl": null,
-    "status": "in_trip",
-    "lookup": "Mamilla Avenue Jerusalem",
-    "category": "city",
-    "lat": 31.7787,
-    "lng": 35.2243,
-    "note": "כ-3 ק״מ ברגל, בעיקר בצל. בבוקר של אפריל נעים מאוד. כדאי נעליים נוחות."
-   },
-   "p_j_jq": {
-    "id": "p_j_jq",
-    "name": "הרובע היהודי: חורבת הורבה והקארדו",
-    "area": "העיר העתיקה",
-    "description": "שוק רומי-ביזנטי מתחת לאדמה, וחורבת בית הכנסת הורבה עם הקשת הגבוהה.",
-    "durationMinutes": 70,
-    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/26/18067-Jerusalem_%2828992334565%29.jpg/960px-18067-Jerusalem_%2828992334565%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-    "sourceUrl": "https://www.itraveljerusalem.com/",
-    "status": "in_trip",
-    "lookup": "Hurva Synagogue",
-    "category": "culture",
-    "lat": 31.77566,
-    "lng": 35.23194,
-    "note": "הקארדו פתוח תמיד וחינם. מי שרוצה את הנוף מהגג של הורבה צריך כרטיס, ובדרך כלל סוגרים באמצע אחר הצהריים."
-   },
-   "p_j_kotel": {
-    "id": "p_j_kotel",
-    "name": "הכותל המערבי",
-    "area": "העיר העתיקה",
-    "description": "רחבת הכותל, פתוחה כל היום והלילה. ביום שלישי בבוקר עוד שקט יחסית.",
-    "durationMinutes": 60,
-    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/17/Westernwall2.jpg/960px-Westernwall2.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-    "sourceUrl": "https://www.thekotel.org/",
-    "status": "in_trip",
-    "lookup": "Western Wall",
-    "category": "culture",
-    "lat": 31.7767,
-    "lng": 35.2345,
-    "note": "פתוח 24 שעות ואין כניסה בתשלום. לבוש צנוע, ובשעות היום יש בגדים להשאלה בכניסה. בימי שני וחמישי בבוקר צפוף יותר, בגלל קריאה בתורה ובר מצוות.",
-    "anchor": true,
-    "priority": "must"
-   },
-   "p_j_shuk": {
-    "id": "p_j_shuk",
-    "name": "ארוחת טעימות בשוק מחנה יהודה",
-    "area": "מחנה יהודה",
-    "description": "סיור טעימות בין הדוכנים: גבינות, מאפים, מטבח עיראקי וכורדי, חומוס, חלווה וקינוח ירושלמי.",
-    "durationMinutes": 120,
-    "imageUrl": null,
-    "sourceUrl": "https://www.tiuli.com/guided-tours/2918/",
-    "status": "in_trip",
-    "lookup": "Mahane Yehuda Market",
-    "category": "food",
-    "lat": 31.7851,
-    "lng": 35.2125,
-    "note": "זו ארוחת הצהריים, אז לבוא רעבים. באתר הסיור כתוב שכל הטעימות כשרות, אבל כדאי לשאול אם זו כשרות רגילה או למהדרין ואילו דוכנים נכללים. אפשר גם ללא מדריך: עוברים בין הדוכנים בעצמכם. הסיור דורש מינימום משתתפים: לסגור מראש 073-2757425. מהכותל לשוק: מונית (כ-12 דקות), או ברגל לשער יפו וברכבת הקלה לתחנת מחנה יהודה.",
-    "priority": "must",
-    "anchor": true
-   },
-   "p_j_sunset": {
-    "id": "p_j_sunset",
-    "name": "שקיעה בימין משה ובטחנת הרוח",
-    "area": "ימין משה",
-    "description": "שכונה של סמטאות אבן מול חומות העיר העתיקה, וטחנת הרוח של מונטיפיורי. עשרים דקות ברגל מהדירה.",
-    "durationMinutes": 50,
-    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a3/16-03-30-Jerusalem-Innenstadt-RalfR-DSCF7584.jpg/960px-16-03-30-Jerusalem-Innenstadt-RalfR-DSCF7584.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-    "sourceUrl": "https://www.timeout.com/israel/attractions/the-montefiore-windmill",
-    "status": "in_trip",
-    "lookup": "Montefiore Windmill",
-    "category": "nature",
-    "lat": 31.77263,
-    "lng": 35.22262,
-    "note": "אחרי השוק חוזרים לדירה למנוחה ולהחלפת בגדים, ויוצאים משם שעה לפני השקיעה (כ-19:00 בתחילת אפריל). אפשר להמשיך בטיילת שלמעלה עד הקולנוע.",
-    "light": "sunset"
-   },
-   "p_j_ticho": {
-    "id": "p_j_ticho",
-    "name": "ארוחת ערב בבית טיכו: עשר מ-1868",
-    "area": "בית טיכו",
-    "description": "מסעדה חלבית בבית ערבי ותיק עם גינה, באמצע העיר. מטבח ישראלי מודרני לפי העונה.",
-    "durationMinutes": 100,
-    "imageUrl": null,
-    "sourceUrl": "https://www.kipa.co.il/1194978-0",
-    "status": "in_trip",
-    "lookup": "Ticho House Jerusalem",
-    "category": "food",
-    "lat": 31.78056,
-    "lng": 35.22241,
-    "note": "בכיפה כתוב שזו מסעדה חלבית כשרה (על פי רשימת מסעדות כשרות של הג׳ואיש כרוניקל, דצמבר 2024). הנתון לא נבדק: לוודא תעודה ושעות, ולהזמין מקום. לא ביום שבת.",
-    "evening": true
-   },
-   "p_j_davidson": {
-    "id": "p_j_davidson",
-    "name": "הפארק הארכאולוגי והמעלות הדרומיות",
-    "area": "מתחת לכותל",
-    "description": "המדרגות שעליהן עלו עולי הרגל לבית המקדש, וקשתות רובינסון.",
-    "durationMinutes": 90,
-    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8f/East_Jerusalem_Batch_1_%28932%29.jpg/960px-East_Jerusalem_Batch_1_%28932%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-    "sourceUrl": "https://www.archpark.org.il/",
-    "status": "in_trip",
-    "lookup": "Jerusalem Archaeological Park",
-    "category": "culture",
-    "lat": 31.7742,
-    "lng": 35.2358,
-    "note": "צמוד לכותל, ולכן באותו בלוק של העיר העתיקה. צריך להזמין כרטיס מראש. אם נכנסים, הטעימות בשוק נדחות לכ-15:30. המקורות לא מסכימים על השעות: לוודא באתר. נכנסים בצד הדרומי של הרחבה.",
-    "priority": "spare"
-   },
-   "p_j_tower": {
-    "id": "p_j_tower",
-    "name": "מגדל דוד: המוזיאון והחומה",
-    "area": "שער יפו",
-    "description": "מוזיאון לתולדות העיר בתוך המצודה, ומגדל עם נוף על כל הסביבה.",
-    "durationMinutes": 90,
-    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b8/%D7%9E%D7%92%D7%93%D7%9C_-%D7%93%D7%95%D7%93.jpg/960px-%D7%9E%D7%92%D7%93%D7%9C_-%D7%93%D7%95%D7%93.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-    "sourceUrl": "https://www.tod.org.il/",
-    "status": "suggested",
-    "lookup": "Tower of David",
-    "category": "culture",
-    "lat": 31.7767,
-    "lng": 35.2278,
-    "note": "במקום הרובע היהודי, או ביום חם. עולים למגדל לנוף, ובדרך כלל יש קפה קטן בכניסה.",
-    "backupDay": 1
-   },
-   "p_j_mamilla": {
-    "id": "p_j_mamilla",
-    "name": "ערב בשדרת ממילא ובשער יפו",
-    "area": "ממילא",
-    "description": "בדרך חזרה: חנויות, אולמות אוכל ושער יפו מוארים.",
-    "durationMinutes": 60,
-    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/eb/Old_city_walls_and_mamilla_ave._at_night_-_as_seen_from_%22Rooftop%22_restauran_-_Jerusalem%2C_Israel.jpg/960px-Old_city_walls_and_mamilla_ave._at_night_-_as_seen_from_%22Rooftop%22_restauran_-_Jerusalem%2C_Israel.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-    "sourceUrl": null,
-    "status": "suggested",
-    "lookup": "Mamilla Mall",
-    "category": "city",
-    "lat": 31.7788,
-    "lng": 35.2243,
-    "note": "במקום השקיעה בימין משה, אם יורד גשם קל או הרוח חזקה. כל המסלול מקורה בחלקו.",
-    "backupDay": 1
-   },
-   "p_j_brk": {
-    "id": "p_j_brk",
-    "name": "ארוחת בוקר בלנדוור רחביה",
-    "area": "רחביה",
-    "description": "בית קפה מול שדרות רחביה, עם ארוחת בוקר טבעונית.",
-    "durationMinutes": 60,
-    "imageUrl": null,
-    "sourceUrl": "https://www.kipa.co.il/%D7%90%D7%95%D7%9B%D7%9C/1196453-0/",
-    "status": "in_trip",
-    "lookup": "Landwer Rehavia Jerusalem",
-    "category": "food",
-    "lat": 31.7712,
-    "lng": 35.2148,
-    "note": "בכיפה (ינואר 2025) כתוב שיש שם ארוחת בוקר טבעונית. ההכשר לא אומת: אם לא טבעוני, לבדוק תעודה לפני שמזמינים. הנקודה על המפה משוערת לפי השכונה.",
-    "approximate": true
-   },
-   "p_j_museum": {
-    "id": "p_j_museum",
-    "name": "מוזיאון ישראל",
-    "area": "גבעת רם",
-    "description": "קודש הספר, הדגם של ירושלים בימי בית שני, גן הפסלים והאמנות. קל לבלות כאן שעתיים וחצי.",
-    "durationMinutes": 150,
-    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/39/Israel_museum.JPG/960px-Israel_museum.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-    "sourceUrl": "https://www.imj.org.il/",
-    "status": "in_trip",
-    "lookup": "Israel Museum",
-    "category": "culture",
-    "lat": 31.7727,
-    "lng": 35.2045,
-    "note": "במקורות רבים כתוב שביום רביעי פתוח 10:00-17:00, ובאחד כתוב סגור: לוודא באתר המוזיאון. כרטיסים מראש באינטרנט, בערך 54 ₪. הדגם של ירושלים בחוץ, אז באפריל כיף.",
-    "anchor": true,
-    "priority": "must",
-    "entry": {
-     "last": null,
-     "closes": "17:00",
-     "season": null,
-     "source": "https://www.imj.org.il/",
-     "confirmed": false
-    }
-   },
-   "p_j_ek": {
-    "id": "p_j_ek",
-    "name": "עין כרם: הכפר שבתוך ירושלים",
-    "area": "עין כרם",
-    "description": "כפר ירוק עם סמטאות, מעיין מרים, כנסיות ושביל קטן בין עצי זית.",
-    "durationMinutes": 120,
-    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b2/%D7%A8%D7%97%D7%95%D7%91_%D7%94%D7%9E%D7%A2%D7%99%D7%9F_%283535862448%29.jpg/960px-%D7%A8%D7%97%D7%95%D7%91_%D7%94%D7%9E%D7%A2%D7%99%D7%9F_%283535862448%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "sourceUrl": "https://en.wikipedia.org/wiki/Ein_Karem",
-    "status": "in_trip",
-    "lookup": "Ein Karem",
-    "category": "nature",
-    "lat": 31.7647,
-    "lng": 35.1618,
-    "note": "באפריל הכול ירוק ופורח. הליכה בכפר לוקחת שעה וחצי, ואפשר לעלות לכנסיית יוחנן המטביל. חניה ליד המעיין או ברחוב הראשי."
-   },
-   "p_j_lunch": {
-    "id": "p_j_lunch",
-    "name": "ארוחת צהריים בחצר עין כרם",
-    "area": "עין כרם",
-    "description": "מסעדה בחצר אבן במדרגות הרומאים, בתוך הכפר.",
-    "durationMinutes": 75,
-    "imageUrl": null,
-    "sourceUrl": "https://wolt.com/en/isr/jerusalem/restaurant/hatzer-ein-kerem",
-    "status": "in_trip",
-    "lookup": "Hatzar Ein Kerem Jerusalem",
-    "category": "food",
-    "lat": 31.7653,
-    "lng": 35.1602,
-    "note": "על פי רישום ב-Wolt זו מסעדה חלבית בהשגחת הרבנות הראשית. הנתון לא נבדק: לוודא כשרות ושעות. הנקודה משוערת.",
-    "approximate": true
-   },
-   "p_j_dinner": {
-    "id": "p_j_dinner",
-    "name": "ארוחה מוקדמת בתחנה הראשונה",
-    "area": "התחנה הראשונה",
-    "description": "תחנת רכבת עות׳מאנית מושבתת, היום מתחם אוכל ובילוי ליד עמק רפאים. הליכה קטנה על המסילה לפני הדרך הביתה.",
-    "durationMinutes": 90,
-    "imageUrl": null,
-    "sourceUrl": "https://www.kipa.co.il/%D7%90%D7%95%D7%9B%D7%9C/1205150-0/",
-    "status": "in_trip",
-    "lookup": "First Station Jerusalem",
-    "category": "food",
-    "lat": 31.7634,
-    "lng": 35.2204,
-    "note": "בכיפה (יוני 2025) הסלון היווני נכלל ברשימת מסעדות כשרות, ומוגדר \"למהדרין\". הנתון לא נבדק: לוודא תעודה. יש חניה במתחם. לשבת כבר ב-17:00 כדי לצאת בשעה טובה."
-   },
-   "p_j_haas": {
-    "id": "p_j_haas",
-    "name": "טיילת האס (ארמון הנציב)",
-    "area": "תלפיות",
-    "description": "נוף דרומי אל העיר העתיקה והר הזיתים, ושביל של עצי ברוש.",
-    "durationMinutes": 45,
-    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cf/Relocation_of_US_Embassy_in_Israel_from_Tel_Aviv_to_Jerusalem_IMG_9141_%2827241623647%29.jpg/960px-Relocation_of_US_Embassy_in_Israel_from_Tel_Aviv_to_Jerusalem_IMG_9141_%2827241623647%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "sourceUrl": "https://jerusalemfoundation.org/old-project/jerome-s-glazer-promenade/",
-    "status": "in_trip",
-    "lookup": "Haas Promenade",
-    "category": "nature",
-    "lat": 31.7497,
-    "lng": 35.2285,
-    "note": "אם נשאר זמן אחרי עין כרם. אור אחר הצהריים יפה לצילום. לא להאריך אם היציאה הביתה מתקרבת.",
-    "priority": "spare"
-   },
-   "p_j_bible": {
-    "id": "p_j_bible",
-    "name": "מוזיאון ארצות המקרא",
-    "area": "גבעת רם",
-    "description": "מוזיאון קטן וקל לעומת מוזיאון ישראל, ממש מולו.",
-    "durationMinutes": 90,
-    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/53/JRSLM_300116_Bible_Land_Museum_02.jpg/960px-JRSLM_300116_Bible_Land_Museum_02.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-    "sourceUrl": null,
-    "status": "suggested",
-    "lookup": "Bible Lands Museum",
-    "category": "culture",
-    "lat": 31.7737,
-    "lng": 35.2055,
-    "note": "במקום מוזיאון ישראל, אם הוא סגור או גדול מדי. לפי המקורות פתוח ברביעי 10:00-21:00. לוודא.",
-    "backupDay": 2
-   },
-   "p_j_garden": {
-    "id": "p_j_garden",
-    "name": "הגנים הבוטניים בגבעת רם",
-    "area": "גבעת רם",
-    "description": "גן בוטני של האוניברסיטה העברית בלב העיר, עם אזורי אקלים שונים.",
-    "durationMinutes": 90,
-    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/07/99922_jerusalem_-_the_botanical_garden_PikiWiki_Israel.jpg/960px-99922_jerusalem_-_the_botanical_garden_PikiWiki_Israel.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-    "sourceUrl": null,
-    "status": "suggested",
-    "lookup": "Jerusalem Botanical Gardens Givat Ram",
-    "category": "nature",
-    "lat": 31.7766,
-    "lng": 35.1996,
-    "note": "במקום עין כרם, אם הגשם מאיים או שרוצים משהו קרוב. אפריל הוא עונת הפריחה. שעות: לוודא.",
-    "backupDay": 2
-   },
-   "p_j_arrive": {
-    "id": "p_j_arrive",
-    "name": "הגעה לרחביה: חניה והשארת התיקים",
-    "area": "רחביה",
-    "description": "עוצרים ליד הדירה, משאירים את הרכב ואת התיקים, ומשם ממשיכים ברגל.",
-    "durationMinutes": 20,
-    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e8/RehaviaMay062023.jpg/960px-RehaviaMay062023.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-    "sourceUrl": null,
-    "status": "in_trip",
-    "lookup": "Rehavia Jerusalem",
-    "category": "city",
-    "lat": 31.7745,
-    "lng": 35.215,
-    "approximate": true,
-    "note": "הרכב נשאר כאן עד מחר בבוקר, ובעיר העתיקה אין בו צורך. כדאי לבחור דירה עם חניה, ולבקש מהמארח להשאיר תיקים לפני שעת הכניסה. בלי חניה בדירה: חניון ממילא התת-קרקעי (כ-10 דקות הליכה לשער יפו), או חניה כחולה-לבנה עם אפליקציית פנגו."
-   },
-   "p_j_nachlaot": {
-    "id": "p_j_nachlaot",
-    "name": "נחלאות בערב",
-    "area": "נחלאות",
-    "description": "שכונה של חצרות וסמטאות ליד השוק, עם בתי קפה ובארים קטנים.",
-    "durationMinutes": 45,
-    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ec/Nachlaot.JPG/960px-Nachlaot.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-    "sourceUrl": null,
-    "status": "in_trip",
-    "lookup": "Nachlaot Jerusalem",
-    "category": "city",
-    "lat": 31.7835,
-    "lng": 35.215,
-    "evening": true,
-    "priority": "spare",
-    "note": "אם נשארו כוחות אחרי ארוחת הערב: עשר דקות הליכה מבית טיכו, וחזרה לרחביה ברגל או במונית. הראשון לוותר עליו."
-   }
-  },
-  "destinationSpots": [
-   {
-    "name": "ירושלים",
-    "lat": 31.7767,
-    "lng": 35.22
-   }
-  ],
-  "origin": "אשדוד",
-  "startDate": null,
-  "startMonth": "2027-04",
-  "datesOpen": false,
-  "travelers": {
-   "adults": 2,
-   "children": 0,
-   "childAges": []
-  },
-  "arrival": {
-   "name": "אשדוד",
-   "searchArea": "Ashdod, Israel",
-   "lat": 31.8044,
-   "lng": 34.6553
-  },
-  "departure": {
-   "name": "אשדוד",
-   "searchArea": "Ashdod, Israel",
-   "lat": 31.8044,
-   "lng": 34.6553
-  },
-  "landingTime": null,
-  "takeoffTime": null,
-  "searchArea": null,
-  "stays": {
-   "s_j": {
-    "id": "s_j",
-    "name": "דירת Airbnb ברחביה",
-    "searchArea": "Rehavia, Jerusalem, Israel",
-    "style": "apartment",
-    "budget": null,
-    "description": "לבחור דירה ברחביה עם חניה: הרכב נשאר בה מהבוקר של היום הראשון ועד היציאה ביום השני.",
-    "nights": [
-     1
+    "destinationSpots": [
+      {
+        "name": "ירושלים",
+        "lat": 31.7767,
+        "lng": 35.22
+      }
     ],
-    "lat": 31.7745,
-    "lng": 35.215,
-    "imageUrl": null,
-    "status": "in_trip",
-    "booked": false
-   }
-  },
-  "lodgingBrief": null,
-  "attractionsBrief": null,
-  "slotBriefs": {},
-  "observance": {
-   "shabbat": true,
-   "holidays": true,
-   "arriveHoursBefore": 3,
-   "outMinutes": 30,
-   "walkKm": 4,
-   "manualCandle": null,
-   "manualEnds": null,
-   "startWeekday": null
-  },
-  "flights": {
-   "out": {
-    "date": null,
-    "fromName": "",
-    "fromCode": null,
-    "toName": "",
-    "toCode": null,
-    "departTime": null,
-    "arriveTime": null,
-    "arriveDayOffset": 0,
-    "airline": "",
-    "number": "",
-    "booked": false
-   },
-   "back": {
-    "date": null,
-    "fromName": "",
-    "fromCode": null,
-    "toName": "",
-    "toCode": null,
-    "departTime": null,
-    "arriveTime": null,
-    "arriveDayOffset": 0,
-    "airline": "",
-    "number": "",
-    "booked": false
-   }
-  },
-  "logistics": [
-   {
-    "id": "l_j_dates",
-    "kind": "other",
-    "title": "לבחור תאריכים בין יום ראשון לחמישי",
-    "detail": "בחרנו אפריל. הטיול לא מתאים לשישי ושבת (הכותל פתוח, אבל שאר היום לא). פסח 2027 מתחיל בערב 21.4, אז עדיף להקדים לשבוע הראשון או השני של החודש.",
-    "link": null,
-    "day": null
-   },
-   {
-    "id": "l_j_car",
-    "kind": "car",
-    "title": "לסדר חניה לפני שמגיעים",
-    "detail": "יציאה ב-09:00, הגעה כ-10:00 ישר לדירה ברחביה. לשאול את המארח על חניה ועל השארת תיקים. אחרי זה היום כולו ברגל, במונית וברכבת הקלה, והרכב לא זז עד מחר בבוקר. בלי חניה בדירה: חניון ממילא, או חניה כחולה-לבנה עם פנגו.",
-    "link": null,
-    "day": 1
-   },
-   {
-    "id": "l_j_shuk",
-    "kind": "booking",
-    "title": "לשריין את סיור הטעימות במחנה יהודה",
-    "detail": "073-2757425, אם סגורים על סיור ולא הולכים בעצמכם. לשאול אם הטעימות רגילות או למהדרין.",
-    "link": "https://www.tiuli.com/guided-tours/2918/",
-    "day": 1
-   },
-   {
-    "id": "l_j_ticho",
-    "kind": "booking",
-    "title": "להזמין שולחן בבית טיכו",
-    "detail": "לוודא שעות ותעודת כשרות. אם אין מקום, יש גם את מגדל דוד ואת שדרת ממילא ליד.",
-    "link": null,
-    "day": 1
-   },
-   {
-    "id": "l_j_museum",
-    "kind": "booking",
-    "title": "לקנות כרטיסים למוזיאון ישראל ולוודא שעות",
-    "detail": "בעמוד של המוזיאון, באינטרנט. בסביבות 54 ₪ לכרטיס. יש חניון ליד המוזיאון: לוודא מחיר.",
-    "link": "https://www.imj.org.il/",
-    "day": 2
-   },
-   {
-    "id": "l_j_back",
-    "kind": "car",
-    "title": "לצאת חזרה ב-18:15 לכל המאוחר",
-    "detail": "כך מגיעים הביתה בסביבות 20:00. אם נוסעים בשעה אחרי כן, כדאי לוותר על טיילת האס.",
-    "link": null,
-    "day": 2
-   },
-   {
-    "id": "l_j_bring",
-    "kind": "other",
-    "title": "לקחת",
-    "detail": "נעליים נוחות, כובע ובקבוק מים, מעיל קל לערב, ובגד עם שרוולים לכותל. כרטיס רב-קו או אפליקציה לרכבת הקלה.",
-    "link": null,
-    "day": 1
-   }
-  ],
-  "diary": {},
-  "stage": "summary"
- }
+    "origin": "אשדוד",
+    "startDate": null,
+    "startMonth": "2027-04",
+    "datesOpen": false,
+    "travelers": {
+      "adults": 2,
+      "children": 0,
+      "childAges": []
+    },
+    "arrival": {
+      "name": "אשדוד",
+      "searchArea": "Ashdod, Israel",
+      "lat": 31.8044,
+      "lng": 34.6553
+    },
+    "departure": {
+      "name": "אשדוד",
+      "searchArea": "Ashdod, Israel",
+      "lat": 31.8044,
+      "lng": 34.6553
+    },
+    "landingTime": null,
+    "takeoffTime": null,
+    "searchArea": null,
+    "stays": {
+      "s_j": {
+        "id": "s_j",
+        "name": "דירת Airbnb ברחביה",
+        "searchArea": "Rehavia, Jerusalem, Israel",
+        "style": "apartment",
+        "budget": null,
+        "description": "לבחור דירה ברחביה עם חניה: הרכב נשאר בה מהבוקר של היום הראשון ועד היציאה ביום השני.",
+        "nights": [
+          1
+        ],
+        "lat": 31.7745,
+        "lng": 35.215,
+        "imageUrl": null,
+        "status": "in_trip",
+        "booked": false
+      }
+    },
+    "lodgingBrief": null,
+    "attractionsBrief": null,
+    "slotBriefs": {},
+    "observance": {
+      "shabbat": true,
+      "holidays": true,
+      "arriveHoursBefore": 3,
+      "outMinutes": 30,
+      "walkKm": 4,
+      "manualCandle": null,
+      "manualEnds": null,
+      "startWeekday": null
+    },
+    "flights": {
+      "out": {
+        "date": null,
+        "fromName": "",
+        "fromCode": null,
+        "toName": "",
+        "toCode": null,
+        "departTime": null,
+        "arriveTime": null,
+        "arriveDayOffset": 0,
+        "airline": "",
+        "number": "",
+        "booked": false
+      },
+      "back": {
+        "date": null,
+        "fromName": "",
+        "fromCode": null,
+        "toName": "",
+        "toCode": null,
+        "departTime": null,
+        "arriveTime": null,
+        "arriveDayOffset": 0,
+        "airline": "",
+        "number": "",
+        "booked": false
+      }
+    },
+    "logistics": [
+      {
+        "id": "l_j_dates",
+        "kind": "other",
+        "title": "לבחור תאריכים בין יום ראשון לחמישי",
+        "detail": "בחרנו אפריל. הטיול לא מתאים לשישי ושבת (הכותל פתוח, אבל שאר היום לא). פסח 2027 מתחיל בערב 21.4, אז עדיף להקדים לשבוע הראשון או השני של החודש.",
+        "link": null,
+        "day": null
+      },
+      {
+        "id": "l_j_car",
+        "kind": "car",
+        "title": "לסדר חניה לפני שמגיעים",
+        "detail": "יציאה ב-09:00, הגעה כ-10:00 ישר לדירה ברחביה. לשאול את המארח על חניה ועל השארת תיקים. אחרי זה היום כולו ברגל, במונית וברכבת הקלה, והרכב לא זז עד מחר בבוקר. בלי חניה בדירה: חניון ממילא, או חניה כחולה-לבנה עם פנגו.",
+        "link": null,
+        "day": 1
+      },
+      {
+        "id": "l_j_shuk",
+        "kind": "booking",
+        "title": "לשריין את סיור הטעימות במחנה יהודה",
+        "detail": "073-2757425, אם סגורים על סיור ולא הולכים בעצמכם. לשאול אם הטעימות רגילות או למהדרין.",
+        "link": "https://www.tiuli.com/guided-tours/2918/",
+        "day": 1
+      },
+      {
+        "id": "l_j_ticho",
+        "kind": "booking",
+        "title": "להזמין שולחן בבית טיכו",
+        "detail": "לוודא שעות ותעודת כשרות. אם אין מקום, יש גם את מגדל דוד ואת שדרת ממילא ליד.",
+        "link": null,
+        "day": 1
+      },
+      {
+        "id": "l_j_museum",
+        "kind": "booking",
+        "title": "לקנות כרטיסים למוזיאון ישראל ולוודא שעות",
+        "detail": "בעמוד של המוזיאון, באינטרנט. בסביבות 54 ₪ לכרטיס. יש חניון ליד המוזיאון: לוודא מחיר.",
+        "link": "https://www.imj.org.il/",
+        "day": 2
+      },
+      {
+        "id": "l_j_back",
+        "kind": "car",
+        "title": "לצאת חזרה ב-18:15 לכל המאוחר",
+        "detail": "כך מגיעים הביתה בסביבות 20:00. אם טיילת האס נכנסה, זה מצמצם את הארוחה: לוודא שהיא נגמרת עד 18:15.",
+        "link": null,
+        "day": 2
+      },
+      {
+        "id": "l_j_bring",
+        "kind": "other",
+        "title": "לקחת",
+        "detail": "נעליים נוחות, כובע ובקבוק מים, מעיל קל לערב, ובגד עם שרוולים לכותל. כרטיס רב-קו או אפליקציה לרכבת הקלה.",
+        "link": null,
+        "day": 1
+      }
+    ],
+    "diary": {},
+    "stage": "summary"
+  }
 }
