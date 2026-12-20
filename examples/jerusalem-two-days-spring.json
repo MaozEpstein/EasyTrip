@@ -41,6 +41,7 @@
           "p_j_kotel",
           "p_j_davidson",
           "p_j_shuk",
+          "p_j_rest",
           "p_j_sunset",
           "p_j_ticho",
           "p_j_nachlaot"
@@ -80,10 +81,10 @@
     "places": {
       "p_j_walk": {
         "id": "p_j_walk",
-        "name": "הליכה דרך ממילא לשער יפו",
+        "name": "מרחביה לשער יפו: גן העצמאות וממילא",
         "area": "העיר החדשה",
-        "description": "יורדים מרחביה דרך גן העצמאות ושדרת ממילא, ונכנסים לעיר העתיקה משער יפו.",
-        "durationMinutes": 50,
+        "description": "יורדים מהדירה דרך גן העצמאות ושדרת ממילא, ונכנסים לעיר העתיקה משער יפו.",
+        "durationMinutes": 30,
         "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/eb/Old_city_walls_and_mamilla_ave._at_night_-_as_seen_from_%22Rooftop%22_restauran_-_Jerusalem%2C_Israel.jpg/960px-Old_city_walls_and_mamilla_ave._at_night_-_as_seen_from_%22Rooftop%22_restauran_-_Jerusalem%2C_Israel.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
         "sourceUrl": null,
         "status": "in_trip",
@@ -91,14 +92,14 @@
         "category": "city",
         "lat": 31.7787,
         "lng": 35.2243,
-        "note": "כ-3 ק״מ ברגל, בעיקר בצל. בבוקר של אפריל נעים מאוד. כדאי נעליים נוחות."
+        "note": "כ-2 ק״מ, בעיקר בצל ובשיפוע קל. אם חם או שמישהו עייף: מונית (כ-7 דקות) ישר לשער יפו, ומרוויחים חצי שעה. בבוקר של אפריל הליכה נעימה."
       },
       "p_j_jq": {
         "id": "p_j_jq",
         "name": "הרובע היהודי: חורבת הורבה והקארדו",
         "area": "העיר העתיקה",
         "description": "שוק רומי-ביזנטי מתחת לאדמה, וחורבת בית הכנסת הורבה עם הקשת הגבוהה.",
-        "durationMinutes": 70,
+        "durationMinutes": 60,
         "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/26/18067-Jerusalem_%2828992334565%29.jpg/960px-18067-Jerusalem_%2828992334565%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
         "sourceUrl": "https://www.itraveljerusalem.com/",
         "status": "in_trip",
@@ -138,7 +139,7 @@
         "category": "food",
         "lat": 31.7851,
         "lng": 35.2125,
-        "note": "זו ארוחת הצהריים, אז לבוא רעבים. באתר הסיור כתוב שכל הטעימות כשרות, אבל כדאי לשאול אם זו כשרות רגילה או למהדרין ואילו דוכנים נכללים. אפשר גם ללא מדריך: עוברים בין הדוכנים בעצמכם. הסיור דורש מינימום משתתפים: לסגור מראש 073-2757425. מהכותל לשוק: מונית (כ-12 דקות), או ברגל לשער יפו וברכבת הקלה לתחנת מחנה יהודה.",
+        "note": "זו ארוחת הצהריים, אז לבוא רעבים. באתר הסיור כתוב שכל הטעימות כשרות, אבל כדאי לשאול אם זו כשרות רגילה או למהדרין ואילו דוכנים נכללים. אפשר גם ללא מדריך: עוברים בין הדוכנים בעצמכם. הסיור דורש מינימום משתתפים: לסגור מראש 073-2757425. מהכותל לשוק: מונית (כ-12 דקות), או ברגל לשער יפו וברכבת הקלה לתחנת מחנה יהודה. כך נשארים כוחות לשוק.",
         "priority": "must",
         "anchor": true
       },
@@ -155,7 +156,7 @@
         "category": "nature",
         "lat": 31.77263,
         "lng": 35.22262,
-        "note": "אחרי השוק חוזרים לדירה למנוחה ולהחלפת בגדים, ויוצאים משם שעה לפני השקיעה (כ-19:00 בתחילת אפריל). אפשר להמשיך בטיילת שלמעלה עד הקולנוע.",
+        "note": "יוצאים מהדירה שעה לפני השקיעה (כ-19:00 בתחילת אפריל). אפשר להמשיך בטיילת שלמעלה עד הקולנוע.",
         "light": "sunset"
       },
       "p_j_ticho": {
@@ -163,7 +164,7 @@
         "name": "ארוחת ערב בבית טיכו: עשר מ-1868",
         "area": "בית טיכו",
         "description": "מסעדה חלבית בבית ערבי ותיק עם גינה, באמצע העיר. מטבח ישראלי מודרני לפי העונה.",
-        "durationMinutes": 100,
+        "durationMinutes": 90,
         "imageUrl": null,
         "sourceUrl": "https://www.kipa.co.il/1194978-0",
         "status": "in_trip",
@@ -388,6 +389,22 @@
         "lng": 35.215,
         "approximate": true,
         "note": "לוודא שעת צ׳ק-אאוט מול המארח. ארוחת הבוקר ברגל, כמה דקות מהדירה, ואחריה חוזרים לרכב ויוצאים למוזיאון."
+      },
+      "p_j_rest": {
+        "id": "p_j_rest",
+        "name": "מנוחה בדירה",
+        "area": "רחביה",
+        "description": "חוזרים לדירה אחרי השוק: להתרענן, לנוח ולהחליף בגדים לערב.",
+        "durationMinutes": 90,
+        "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e8/RehaviaMay062023.jpg/960px-RehaviaMay062023.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+        "sourceUrl": null,
+        "status": "in_trip",
+        "lookup": "Rehavia Jerusalem",
+        "category": "city",
+        "lat": 31.7745,
+        "lng": 35.215,
+        "approximate": true,
+        "note": "מהשוק לרחביה מונית של כ-10 דקות, או ברכבת הקלה ועוד הליכה קצרה. שעת הכניסה בדרך כלל 15:00, ואם עוד לא אפשר, התיקים כבר שם מהבוקר. זו ההפסקה שמאפשרת ערב בלי לרוץ."
       }
     },
     "destinationSpots": [
@@ -534,6 +551,14 @@
         "kind": "other",
         "title": "לקחת",
         "detail": "נעליים נוחות, כובע ובקבוק מים, מעיל קל לערב, ובגד עם שרוולים לכותל. כרטיס רב-קו או אפליקציה לרכבת הקלה.",
+        "link": null,
+        "day": 1
+      },
+      {
+        "id": "l_j_pace",
+        "kind": "other",
+        "title": "קצב יום 1: שלושה חלקים",
+        "detail": "בוקר בעיר העתיקה (עד כ-13:00), אחר הצהריים בשוק, ואז מנוחה בדירה לפני השקיעה והארוחה. מי שמרגיש טוב מדלג על המנוחה, ומי שעייף מוותר על ימין משה ועובר ישר לארוחה.",
         "link": null,
         "day": 1
       }
