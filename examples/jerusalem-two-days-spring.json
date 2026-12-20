@@ -1,6 +1,6 @@
 {
   "title": "יומיים בירושלים: כותל, שוק ועין כרם",
-  "description": "יומיים רגועים באביב, זוג ברכב: ממילא והעיר העתיקה ברגל מהדירה, הכותל, ארוחת טעימות במחנה יהודה, שקיעה בימין משה, ביום השני מוזיאון ישראל ועין כרם. כל ארוחה במקום אחר, ולכל יום שתי חלופות. נבנה ב-20.12.2026; כשרות, שעות ומחירים צריך לוודא, כי הנתונים באים ממקורות באינטרנט.",
+  "description": "יומיים רגועים באביב, זוג ברכב: ממילא והעיר העתיקה ברגל מהדירה, הכותל, ארוחת טעימות במחנה יהודה, שקיעה בימין משה, ביום השני מוזיאון ישראל בלי למהר, ועין כרם. כל ארוחה במקום אחר, ולכל יום שתי חלופות. נבנה ב-20.12.2026; כשרות, שעות ומחירים צריך לוודא, כי הנתונים באים ממקורות באינטרנט.",
   "builtAt": "2026-12-20",
   "countries": [
     "ישראל"
@@ -64,7 +64,6 @@
           "p_j_museum",
           "p_j_lunch",
           "p_j_ek",
-          "p_j_haas",
           "p_j_dinner"
         ],
         "base": {
@@ -243,8 +242,8 @@
         "id": "p_j_museum",
         "name": "מוזיאון ישראל",
         "area": "גבעת רם",
-        "description": "קודש הספר, הדגם של ירושלים בימי בית שני, גן הפסלים והאמנות. קל לבלות כאן שעתיים וחצי.",
-        "durationMinutes": 150,
+        "description": "קודש הספר, הדגם של ירושלים בימי בית שני, גן הפסלים והאמנות. שלוש שעות הן המינימום, ואפשר להישאר יותר.",
+        "durationMinutes": 180,
         "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/39/Israel_museum.JPG/960px-Israel_museum.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
         "sourceUrl": "https://www.imj.org.il/",
         "status": "in_trip",
@@ -252,7 +251,7 @@
         "category": "culture",
         "lat": 31.7727,
         "lng": 35.2045,
-        "note": "במקורות רבים כתוב שביום רביעי פתוח 10:00-17:00, ובאחד כתוב סגור: לוודא באתר המוזיאון. כרטיסים מראש באינטרנט, בערך 54 ₪. הדגם של ירושלים בחוץ, אז באפריל כיף.",
+        "note": "במקורות רבים כתוב שביום רביעי פתוח 10:00-17:00, ובאחד כתוב סגור: לוודא באתר המוזיאון. כרטיסים מראש באינטרנט, בערך 54 ₪. הדגם של ירושלים בחוץ, אז באפריל כיף. התוכנית משאירה לו את כל הבוקר, עד אחת בצהריים בערך.",
         "anchor": true,
         "priority": "must",
         "entry": {
@@ -268,7 +267,7 @@
         "name": "עין כרם: הכפר שבתוך ירושלים",
         "area": "עין כרם",
         "description": "אחרי הארוחה: שיטוט בכפר ירוק עם סמטאות, מעיין מרים, כנסיות ושביל קטן בין עצי זית.",
-        "durationMinutes": 120,
+        "durationMinutes": 75,
         "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b2/%D7%A8%D7%97%D7%95%D7%91_%D7%94%D7%9E%D7%A2%D7%99%D7%9F_%283535862448%29.jpg/960px-%D7%A8%D7%97%D7%95%D7%91_%D7%94%D7%9E%D7%A2%D7%99%D7%9F_%283535862448%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
         "sourceUrl": "https://en.wikipedia.org/wiki/Ein_Karem",
         "status": "in_trip",
@@ -276,7 +275,7 @@
         "category": "nature",
         "lat": 31.7647,
         "lng": 35.1618,
-        "note": "באפריל הכול ירוק ופורח. הליכה בכפר לוקחת כשעה וחצי, ואפשר לעלות לכנסיית יוחנן המטביל. הרכב נשאר חונה ליד המסעדה."
+        "note": "באפריל הכול ירוק ופורח. סיבוב קצר בכפר לוקח כשעה: מעיין מרים, הסמטאות והכנסייה. הרכב נשאר חונה ליד המסעדה."
       },
       "p_j_lunch": {
         "id": "p_j_lunch",
@@ -299,7 +298,7 @@
         "name": "ארוחה מוקדמת בתחנה הראשונה",
         "area": "התחנה הראשונה",
         "description": "תחנת רכבת עות׳מאנית מושבתת, היום מתחם אוכל ובילוי ליד עמק רפאים. הליכה קטנה על המסילה לפני הדרך הביתה.",
-        "durationMinutes": 90,
+        "durationMinutes": 75,
         "imageUrl": null,
         "sourceUrl": "https://www.kipa.co.il/%D7%90%D7%95%D7%9B%D7%9C/1205150-0/",
         "status": "in_trip",
@@ -308,22 +307,6 @@
         "lat": 31.7634,
         "lng": 35.2204,
         "note": "בכיפה (יוני 2025) הסלון היווני נכלל ברשימת מסעדות כשרות, ומוגדר \"למהדרין\". הנתון לא נבדק: לוודא תעודה. יש חניה במתחם. לשבת בין 17:00 ל-17:30 כדי לצאת בשעה טובה."
-      },
-      "p_j_haas": {
-        "id": "p_j_haas",
-        "name": "טיילת האס (ארמון הנציב)",
-        "area": "תלפיות",
-        "description": "נוף דרומי אל העיר העתיקה והר הזיתים, ושביל של עצי ברוש.",
-        "durationMinutes": 45,
-        "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cf/Relocation_of_US_Embassy_in_Israel_from_Tel_Aviv_to_Jerusalem_IMG_9141_%2827241623647%29.jpg/960px-Relocation_of_US_Embassy_in_Israel_from_Tel_Aviv_to_Jerusalem_IMG_9141_%2827241623647%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-        "sourceUrl": "https://jerusalemfoundation.org/old-project/jerome-s-glazer-promenade/",
-        "status": "in_trip",
-        "lookup": "Haas Promenade",
-        "category": "nature",
-        "lat": 31.7497,
-        "lng": 35.2285,
-        "note": "הדרך מעין כרם כ-25 דקות, ומשם 10 דקות לתחנה הראשונה. אור אחר הצהריים יפה לצילום. מוותרים עליה אם כבר מאוחר: כך האוכל בתחנה הראשונה יוצא ב-17:00 והיציאה הביתה בזמן.",
-        "priority": "spare"
       },
       "p_j_bible": {
         "id": "p_j_bible",
@@ -542,7 +525,7 @@
         "id": "l_j_back",
         "kind": "car",
         "title": "לצאת חזרה ב-18:15 לכל המאוחר",
-        "detail": "כך מגיעים הביתה בסביבות 20:00. אם טיילת האס נכנסה, זה מצמצם את הארוחה: לוודא שהיא נגמרת עד 18:15.",
+        "detail": "כך מגיעים הביתה בסביבות 20:00. בין עין כרם לתחנה הראשונה אין עוד עצירות, כדי שהיום יישאר רגוע.",
         "link": null,
         "day": 2
       },
