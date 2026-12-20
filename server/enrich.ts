@@ -251,6 +251,16 @@ function wikiPage(p: any): WikiPage {
   };
 }
 
+/** Articles with a photo around a point, the best known first: for "beautiful places near me". One request. */
+export async function sightsAround(at: LatLng, radiusM: number): Promise<{ title: string; lat: number; lng: number; imageUrl: string; url: string | null; readers: number | null }[] | null> {
+  const data = await getJson('wiki', `https://en.wikipedia.org/w/api.php?${new URLSearchParams({ action: 'query', format: 'json', generator: 'geosearch', ggscoord: `${at.lat}|${at.lng}`, ggsradius: String(Math.min(10_000, Math.max(100, radiusM))), ggslimit: '50', ggsnamespace: '0', ...PAGE_PROPS })}`);
+  if (!data || data.error) return null;
+  return (Object.values(data.query?.pages ?? {}) as any[])
+    .map(wikiPage)
+    .flatMap((p) => (p.coords && p.imageUrl ? [{ title: p.title, lat: p.coords.lat, lng: p.coords.lng, imageUrl: p.imageUrl, url: p.url, readers: p.readers }] : []))
+    .sort((a, b) => (b.readers ?? 0) - (a.readers ?? 0));
+}
+
 const titled = new Map<string, WikiPage>();
 /** Names that are no article's title: not asked again, since every request counts against the few a minute Wikipedia allows. */
 const untitled = new Set<string>();

@@ -20,7 +20,7 @@ import { useShownNearby } from '../lib/around';
 import { layerOf } from '../../shared/layers';
 import { fetchOutline } from '../lib/outline';
 import { EndBadge } from './EndBadge';
-import { useApp } from '../store';
+import { DEFAULT_MAP_HIDDEN, useApp } from '../store';
 import { DayPicker } from './DayPicker';
 import { FoodFacts, FoodSeals } from './FoodMarks';
 import { EventTag } from './EventTag';
@@ -922,7 +922,7 @@ export function MapView() {
           </MapButton>
         </div>
         {/* Something is off the map: say so, or a missing pin looks like a lost place. */}
-        {mapHidden.length > 0 && <span className="pointer-events-none absolute -top-1 -right-1 h-3 w-3 rounded-full bg-coral-500 ring-2 ring-white" />}
+        {mapHidden.some((x) => !DEFAULT_MAP_HIDDEN.includes(x)) && <span className="pointer-events-none absolute -top-1 -right-1 h-3 w-3 rounded-full bg-coral-500 ring-2 ring-white" />}
         {stylesOpen && (
           <div dir="rtl" className="animate-rise scroll-soft absolute top-0 left-12 z-50 w-[210px] overflow-y-auto rounded-2xl bg-white p-1.5 shadow-float ring-1 ring-sand-200" style={{ maxHeight: Math.max(160, Math.min(440, (containerRef.current?.clientHeight ?? 520) - 108 - 16)) }}>
             <div className="px-2.5 pt-1.5 pb-1 text-[12px] font-semibold text-ink-500">סגנון המפה</div>

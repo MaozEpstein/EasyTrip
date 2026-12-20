@@ -162,6 +162,9 @@ interface AppState {
 /** No sign of life from the server for this long: give up instead of spinning forever. */
 const STALL_MS = 150_000;
 const SLOW_MS = 30_000;
+/** Off the map until the user opens them (in the map's layer menu): the Shabbat walking range, the bases and skeleton, and the suggestions. */
+export const DEFAULT_MAP_HIDDEN = ['walk', 'bases', 'suggestions'];
+
 let activeRequest: AbortController | null = null;
 /** Undo steps kept, and the last change made by hand (a burst of the same kind counts as one). */
 const MAX_UNDO = 40;
@@ -248,7 +251,7 @@ export const useApp = create<AppState>()(
       observanceDefault: { ...DEFAULT_OBSERVANCE },
       // The hours and the weekday belong to one trip, not to every new one.
       saveObservanceDefault: () => set((s) => ({ observanceDefault: { ...s.trip.observance, manualCandle: null, manualEnds: null, startWeekday: null } })),
-      mapHidden: [],
+      mapHidden: [...DEFAULT_MAP_HIDDEN],
       drawing: null,
       startDrawing: (purpose) => set({ drawing: { purpose }, selectedId: null }),
       stopDrawing: () => set({ drawing: null }),
@@ -580,6 +583,9 @@ export const useApp = create<AppState>()(
     }),
     {
       name: 'autoroute-v1',
+      // Version 2: the map's defaults changed; whoever never chose gets them too.
+      version: 2,
+      migrate: (state, version) => (version < 2 ? { ...(state as object), mapHidden: [...DEFAULT_MAP_HIDDEN] } : state) as never,
       // A trip saved by an older version lacks the newer fields (lodging, dates).
       merge: (saved, current) => {
         const s = (saved ?? {}) as Partial<AppState>;

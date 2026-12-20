@@ -5,7 +5,7 @@ import { kmLabel, useShownNearby, walkMinutes, type Shown } from '../lib/around'
 import { startLive } from '../lib/live';
 import { useApp } from '../store';
 
-const RADII = [500, 1000, 2000];
+const RADII = [500, 1000, 2000, 3000];
 const walkTo = (p: { lat: number; lng: number }) => `https://www.google.com/maps/dir/?api=1&destination=${p.lat.toFixed(6)},${p.lng.toFixed(6)}&travelmode=walking`;
 
 /**
@@ -115,9 +115,13 @@ function Row({ item, selected, onShow }: { item: Shown; selected: boolean; onSho
   return (
     <li className={`flex items-center gap-2.5 py-2 ${selected ? 'rounded-xl bg-sand-50' : ''}`}>
       <button onClick={onShow} className="flex min-w-0 flex-1 items-center gap-2.5 text-start">
-        <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full text-[17px] ring-2" style={{ background: '#fff', '--tw-ring-color': l.color } as React.CSSProperties} aria-hidden>
-          {l.emoji}
-        </span>
+        {item.image ? (
+          <img src={item.image} alt="" loading="lazy" referrerPolicy="no-referrer" className="h-11 w-11 shrink-0 rounded-xl object-cover ring-2" style={{ '--tw-ring-color': l.color } as React.CSSProperties} />
+        ) : (
+          <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full text-[17px] ring-2" style={{ background: '#fff', '--tw-ring-color': l.color } as React.CSSProperties} aria-hidden>
+            {l.emoji}
+          </span>
+        )}
         <span className="min-w-0 flex-1">
           <span className="block truncate text-[14px] font-semibold text-ink-900">{item.name}</span>
           <span className="block truncate text-[12px] text-ink-500">

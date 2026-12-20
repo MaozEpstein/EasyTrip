@@ -58,3 +58,8 @@ test('"around me" layers all start closed, open one by one, and close when the t
   s().exitTripMode();
   assert.deepEqual(s().nearbyOn, []);
 });
+
+test('on the map, the Shabbat range, the bases and the suggestions start hidden', async () => {
+  const { DEFAULT_MAP_HIDDEN } = await import('../src/store');
+  assert.deepEqual([...DEFAULT_MAP_HIDDEN].sort(), ['bases', 'suggestions', 'walk']);
+});

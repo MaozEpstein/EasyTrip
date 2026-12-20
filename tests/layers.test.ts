@@ -5,7 +5,7 @@ import { LAYERS, OSM_FILTER, itemsOf, noteOf } from '../shared/layers';
 const el = (id: number, tags: Record<string, string>, extra: object = { lat: 47.5, lon: 19.04 }) => ({ type: 'node', id, tags, ...extra });
 
 test('every layer but the synagogues has a map query', () => {
-  for (const l of LAYERS) if (l.id !== 'jewish') assert.ok(OSM_FILTER[l.id as keyof typeof OSM_FILTER], l.id);
+  for (const l of LAYERS) if (l.id !== 'jewish' && l.id !== 'sights') assert.ok(OSM_FILTER[l.id as keyof typeof OSM_FILTER], l.id);
 });
 
 test('a vegan place is told apart: vegan only, or with vegan options; one with no name is dropped', () => {
@@ -33,4 +33,18 @@ test('notes stay short and carry the hours when the map has them', () => {
   assert.equal(noteOf('pharmacy', { opening_hours: 'Mo-Fr 08:00-20:00' }), 'שעות: Mo-Fr 08:00-20:00');
   assert.equal(noteOf('atm', {}), null);
   assert.equal(noteOf('pharmacy', { opening_hours: 'x'.repeat(200) }), null);
+});
+
+test('the new layers read their kinds from the map tags', () => {
+  assert.equal(noteOf('market', { amenity: 'marketplace' }), 'שוק');
+  assert.equal(noteOf('market', { shop: 'mall' }), 'קניון');
+  assert.equal(noteOf('transit', { railway: 'station', station: 'subway' }), 'מטרו');
+  assert.equal(noteOf('transit', { railway: 'tram_stop' }), 'חשמלית');
+  assert.equal(noteOf('bus', { route_ref: '5;7' }), 'קווים: 5, 7');
+  assert.equal(noteOf('trailwater', { natural: 'spring', drinking_water: 'yes' }), 'מעיין · מים לשתייה');
+  assert.match(noteOf('trailwater', { amenity: 'water_point' })!, /לוודא/);
+});
+
+test('every layer has one or more queries, and the sights are served by their own route', () => {
+  for (const l of LAYERS) if (l.id !== 'jewish' && l.id !== 'sights') assert.ok(Array.isArray(OSM_FILTER[l.id as keyof typeof OSM_FILTER]) && OSM_FILTER[l.id as keyof typeof OSM_FILTER].length > 0, l.id);
 });

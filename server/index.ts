@@ -158,11 +158,11 @@ app.get('/api/nearby', async (req, res) => {
   const lat = Number(req.query.lat);
   const lng = Number(req.query.lng);
   const r = Math.round(Number(req.query.r));
-  if (!(layer in OSM_FILTER) || !Number.isFinite(lat) || !Number.isFinite(lng) || Math.abs(lat) > 90 || Math.abs(lng) > 180 || !(r >= 100 && r <= 4000)) {
+  if (!(layer in OSM_FILTER || layer === 'sights') || !Number.isFinite(lat) || !Number.isFinite(lng) || Math.abs(lat) > 90 || Math.abs(lng) > 180 || !(r >= 100 && r <= 4000)) {
     res.status(400).json({ error: 'Bad request' });
     return;
   }
-  const items = await aroundMe(layer as keyof typeof OSM_FILTER, lat, lng, r);
+  const items = await aroundMe(layer as keyof typeof OSM_FILTER | 'sights', lat, lng, r);
   if (!items) {
     res.status(502).json({ error: 'The map data service did not answer' });
     return;
