@@ -1168,6 +1168,8 @@ function Pin(props: {
 }) {
   const { place, stop, active, quiet, faded } = props;
   const Icon = CATEGORY[place.category].icon;
+  // "If we manage": a hollow mark in the colour of its day, so it reads as optional.
+  const spare = !!stop && place.priority === 'spare';
   return (
     <button
       type="button"
@@ -1182,11 +1184,14 @@ function Pin(props: {
       }}
     >
       {quiet && stop ? (
-        <span className="pin-dot" style={{ background: dayColor(stop.day) }}>
+        <span className={`pin-dot ${spare ? 'pin-spare' : ''}`} style={spare ? { color: dayColor(stop.day), borderColor: dayColor(stop.day) } : { background: dayColor(stop.day) }}>
           {faded ? '' : stop.day}
         </span>
       ) : (
-        <span className={`pin ${stop ? 'pin-trip' : 'pin-suggested'}`} style={stop ? { background: dayColor(stop.day) } : undefined}>
+        <span
+          className={`pin ${stop ? 'pin-trip' : 'pin-suggested'} ${spare ? 'pin-spare' : ''}`}
+          style={stop ? (spare ? { color: dayColor(stop.day), borderColor: dayColor(stop.day) } : { background: dayColor(stop.day) }) : undefined}
+        >
           <span>{stop ? stop.order : <Icon size={16} strokeWidth={2.3} />}</span>
         </span>
       )}

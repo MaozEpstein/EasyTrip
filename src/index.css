@@ -192,6 +192,16 @@ button:disabled {
   font-weight: 700;
   font-size: 14px;
 }
+/* An "if we manage" stop: hollow, with a dashed ring in the colour of its day. */
+.pin.pin-spare,
+.pin-dot.pin-spare {
+  background: #fff;
+  border-style: dashed;
+  border-width: 2.5px;
+}
+.pin-dot.pin-spare {
+  border-width: 2px;
+}
 /* A stop of a day that is not in focus: a dot with the number of its day, standing exactly on the place. */
 .pin-wrap-dot {
   translate: 0 50%;
