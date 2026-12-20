@@ -9,6 +9,8 @@ export interface WhenChip {
   phrase: string;
   startDate?: string;
   startMonth?: string;
+  /** The length of the trip, when the dates have an end. */
+  days?: number;
 }
 
 const pad = (n: number) => String(n).padStart(2, '0');
@@ -36,6 +38,28 @@ function nextHoliday(from: Date): { name: string; date: Date } | null {
     if (hit) return { name: hit.name, date };
   }
   return null;
+}
+
+const parse = (s: string) => {
+  const d = new Date(`${s}T12:00:00`);
+  return Number.isNaN(d.getTime()) ? null : d;
+};
+
+/** Dates the user picked on a calendar: a start, and an end when they have one. */
+export function customWhen(from: string, to: string | null): WhenChip | null {
+  const a = parse(from);
+  if (!a) return null;
+  const b = to ? parse(to) : null;
+  const end = b && b >= a ? b : null;
+  const days = end ? Math.round((end.getTime() - a.getTime()) / 86_400_000) + 1 : undefined;
+  return {
+    id: 'custom',
+    label: 'התאריכים שלי',
+    hint: end ? `${short(a)}–${short(end)}` : short(a),
+    phrase: end ? `בין ${long(a)} ל-${long(end)}` : `החל מ-${long(a)}`,
+    startDate: from,
+    days,
+  };
 }
 
 export function whenChips(now: Date = new Date()): WhenChip[] {

@@ -1,8 +1,8 @@
-import { ArrowRight, ArrowUp, CalendarDays, ClipboardList, FolderOpen, Plane, Route, Search } from 'lucide-react';
+import { ArrowRight, ArrowUp, CalendarDays, ChevronDown, ClipboardList, FolderOpen, Plane, Route, Search } from 'lucide-react';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { dayColor, formatWhen } from '../lib/meta';
 import { usePhone } from '../lib/phone';
-import { whenChips } from '../lib/when';
+import { customWhen, whenChips } from '../lib/when';
 import { locateDestination, useApp } from '../store';
 import { ExamplesWindow, type Tab } from './Examples';
 import { FlightLinksWindow } from './FlightLinks';
@@ -40,7 +40,12 @@ export function Welcome() {
   const [flights, setFlights] = useState(false);
   const [mine, setMine] = useState(0);
   const [when, setWhen] = useState<string | null>(null);
-  const chips = useMemo(() => whenChips(), []);
+  const [custom, setCustom] = useState<{ from: string; to: string } | null>(null);
+  const [picker, setPicker] = useState(false);
+  const base = useMemo(() => whenChips(), []);
+  const customChip = custom ? customWhen(custom.from, custom.to || null) : null;
+  const chips = customChip ? [...base, customChip] : base;
+  const today = new Date().toLocaleDateString('en-CA');
   const chosen = chips.find((c) => c.id === when);
   const phone = usePhone();
   const input = useRef<HTMLInputElement>(null);
@@ -76,7 +81,7 @@ export function Welcome() {
   };
   const pick = (name: string) => {
     if (!startNew()) return;
-    dispatch({ type: 'set_trip', destination: name, ...(chosen?.startDate && { startDate: chosen.startDate }), ...(chosen?.startMonth && { startMonth: chosen.startMonth }) });
+    dispatch({ type: 'set_trip', destination: name, ...(chosen?.startDate && { startDate: chosen.startDate }), ...(chosen?.startMonth && { startMonth: chosen.startMonth }), ...(chosen?.days && { daysCount: chosen.days }) });
     goToStage('frame');
     void locateDestination(name).then((spots) => {
       if (useApp.getState().trip.destination === name) dispatch({ type: 'set_trip', destinationSpots: spots });
@@ -141,9 +146,15 @@ export function Welcome() {
               ))}
             </div>
             <div role="group" aria-label="מתי" className="scrollbar-none -mx-6 mt-3 flex items-center gap-2 overflow-x-auto px-6 sm:mx-0 sm:flex-wrap sm:justify-center sm:overflow-visible sm:px-0">
-              <span className="flex shrink-0 items-center gap-1.5 text-[13px] font-semibold text-ink-500">
+              <button
+                onClick={() => setPicker((p) => !p)}
+                aria-expanded={picker}
+                title="לבחור תאריכים בלוח שנה"
+                className="flex shrink-0 items-center gap-1.5 rounded-full px-2.5 py-1.5 text-[13px] font-semibold text-ink-600 transition hover:bg-white hover:text-ink-900"
+              >
                 <CalendarDays className="h-4 w-4" /> מתי?
-              </span>
+                <ChevronDown className={`h-3.5 w-3.5 transition ${picker ? 'rotate-180' : ''}`} />
+              </button>
               {chips.map((c) => {
                 const on = when === c.id;
                 return (
@@ -158,6 +169,46 @@ export function Welcome() {
                 );
               })}
             </div>
+            {picker && (
+              <div className="mx-auto mt-3 flex max-w-[560px] flex-wrap items-end justify-center gap-3 rounded-2xl bg-white p-4 text-start shadow-card ring-1 ring-sand-200">
+                {([['from', 'מתאריך'], ['to', 'עד תאריך (לא חובה)']] as const).map(([key, label]) => (
+                  <label key={key} className="flex flex-col gap-1 text-[13px] font-semibold text-ink-600">
+                    {label}
+                    <input
+                      type="date"
+                      min={key === 'from' ? today : custom?.from || today}
+                      value={custom?.[key] ?? ''}
+                      disabled={key === 'to' && !custom}
+                      onChange={(e) => {
+                        const v = e.target.value;
+                        if (key === 'from') {
+                          if (!v) return void (setCustom(null), when === 'custom' && setWhen(null));
+                          setCustom((c) => ({ from: v, to: c?.to && c.to >= v ? c.to : '' }));
+                          setWhen('custom');
+                        } else setCustom((c) => (c ? { ...c, to: v } : c));
+                      }}
+                      className="h-10 rounded-xl bg-sand-100 px-3 text-[15px] font-normal text-ink-900 ring-1 ring-sand-200 outline-none focus:ring-2 focus:ring-brand-400 disabled:opacity-50"
+                    />
+                  </label>
+                ))}
+                <div className="flex items-center gap-1">
+                  <button onClick={() => setPicker(false)} className="h-10 rounded-full bg-brand-500 px-5 text-[14px] font-bold text-white transition hover:bg-brand-600">
+                    אישור
+                  </button>
+                  {custom && (
+                    <button
+                      onClick={() => {
+                        setCustom(null);
+                        if (when === 'custom') setWhen(null);
+                      }}
+                      className="h-10 rounded-full px-3 text-[14px] font-semibold text-ink-600 transition hover:bg-sand-100"
+                    >
+                      נקה
+                    </button>
+                  )}
+                </div>
+              </div>
+            )}
           </section>
 
           {home && <ResumeCard />}

@@ -14,7 +14,7 @@ export const outlineOf = (trip: Trip) =>
     title: d.title || d.base?.name || '',
     stops: d.stops.flatMap((pid) => {
       const p = trip.places[pid];
-      return p ? [{ name: p.name, priority: p.priority ?? null, note: p.note ?? null }] : [];
+      return p ? [{ name: p.name, priority: p.priority ?? null, note: p.note ?? null, image: p.imageUrl ?? null }] : [];
     }),
   }));
 
