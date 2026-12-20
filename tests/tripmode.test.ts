@@ -63,3 +63,21 @@ test('on the map, the Shabbat range, the bases and the suggestions start hidden'
   const { DEFAULT_MAP_HIDDEN } = await import('../src/store');
   assert.deepEqual([...DEFAULT_MAP_HIDDEN].sort(), ['bases', 'suggestions', 'walk']);
 });
+
+test('map days: each click adds or removes a day and the choice stays', () => {
+  const all = [1, 2, 3, 4, 5, 6, 7];
+  const s = () => useApp.getState();
+  useApp.setState({ shownDays: null });
+  s().toggleDay(1, all);
+  assert.deepEqual(s().shownDays, [1]);
+  s().toggleDay(7, all);
+  assert.deepEqual(s().shownDays, [1, 7]);
+  s().toggleDay(1, all);
+  assert.deepEqual(s().shownDays, [7]);
+  s().toggleDay(7, all);
+  assert.equal(s().shownDays, null);
+  // When every day is picked one by one, it is the same as showing all.
+  useApp.setState({ shownDays: [1, 2, 3, 4, 5, 6] });
+  s().toggleDay(7, all);
+  assert.equal(s().shownDays, null);
+});

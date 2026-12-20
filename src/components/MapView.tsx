@@ -352,6 +352,9 @@ export function MapView() {
 
   // --- One day in focus: its stops are numbered pins, and the other days step back to small dots
   const planDays = trip.days.filter((d) => d.stops.length).map((d) => d.number);
+  // The days picked on purpose: none while everything (or the whole open chapter) shows.
+  const poolDays = openChapter ? openChapter.days : planDays;
+  const pickedDays = shownDays && shownDays.filter((d) => poolDays.includes(d)).length < poolDays.length ? shownDays.filter((d) => poolDays.includes(d)) : [];
   const focusDay = shownDays?.length === 1 && trip.days.some((d) => d.number === shownDays[0]) ? shownDays[0] : null;
   // Each stage shows what it deals with; the rest would only cover it.
   const planning = trip.stage === 'attractions' || trip.stage === 'summary';
@@ -1003,8 +1006,8 @@ export function MapView() {
             <span className="flex flex-wrap items-center gap-1.5" role="group" aria-label="איזה יום בפוקוס">
               <button
                 onClick={() => useApp.getState().showAllDays()}
-                aria-pressed={focusDay === null}
-                className={`h-7 rounded-full px-3 text-[13px] font-semibold transition ${focusDay === null ? 'bg-ink-900 text-white' : 'text-ink-700 hover:bg-sand-100'}`}
+                aria-pressed={pickedDays.length === 0}
+                className={`h-7 rounded-full px-3 text-[13px] font-semibold transition ${pickedDays.length === 0 ? 'bg-ink-900 text-white' : 'text-ink-700 hover:bg-sand-100'}`}
               >
                 {chapters ? 'כל הטיול' : 'כל הימים'}
               </button>
@@ -1027,11 +1030,17 @@ export function MapView() {
               {(chapters ? (openChapter ? planDays.filter((d) => openChapter.days.includes(d)) : []) : planDays).map((d) => (
                 <button
                   key={d}
-                  onClick={() => (openChapter && focusDay === d ? useApp.getState().showDays(openChapter.days) : useApp.getState().soloDay(d))}
-                  aria-pressed={focusDay === d}
+                  onClick={() => {
+                    // Days are picked one by one and stay picked until clicked again (day 1 and day 7 together, say).
+                    const st = useApp.getState();
+                    const pool = openChapter ? openChapter.days : planDays;
+                    st.toggleDay(d, pool);
+                    if (openChapter && useApp.getState().shownDays === null) st.showDays(openChapter.days);
+                  }}
+                  aria-pressed={pickedDays.includes(d)}
                   aria-label={`יום ${d}`}
-                  title={focusDay === d ? 'חזרה לכל הימים' : `יום ${d}${trip.days[d - 1]?.title ? ` · ${trip.days[d - 1].title}` : ''}`}
-                  className={`grid h-7 min-w-7 place-items-center rounded-full px-1 text-[13px] font-bold text-white transition hover:opacity-100 ${focusDay === d ? 'mx-0.5 ring-2 ring-ink-900 ring-offset-2' : focusDay === null ? '' : 'opacity-40'}`}
+                  title={pickedDays.includes(d) ? `להוריד את יום ${d} מהתצוגה` : `יום ${d}${trip.days[d - 1]?.title ? ` · ${trip.days[d - 1].title}` : ''}`}
+                  className={`grid h-7 min-w-7 place-items-center rounded-full px-1 text-[13px] font-bold text-white transition hover:opacity-100 ${pickedDays.includes(d) ? 'mx-0.5 ring-2 ring-ink-900 ring-offset-2' : pickedDays.length === 0 ? '' : 'opacity-40'}`}
                   style={{ background: dayColor(d) }}
                 >
                   {d}

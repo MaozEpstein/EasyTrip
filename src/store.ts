@@ -515,7 +515,8 @@ export const useApp = create<AppState>()(
       toggleDay: (day, all) =>
         set((s) => {
           const now = s.shownDays?.filter((d) => all.includes(d)) ?? [];
-          if (!now.length) return { shownDays: [day] };
+          // Everything is showing: the first click picks that day. After that each click adds a day or takes it off, and the choice stays until it is clicked again.
+          if (!now.length || now.length === all.length) return { shownDays: [day] };
           const next = now.includes(day) ? now.filter((d) => d !== day) : [...now, day];
           return { shownDays: next.length === 0 || next.length === all.length ? null : next };
         }),
