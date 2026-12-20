@@ -1,6 +1,8 @@
-import { ArrowRight, ArrowUp, ClipboardList, FolderOpen, Plane, Route, Search } from 'lucide-react';
-import { useEffect, useRef, useState } from 'react';
-import { dayColor } from '../lib/meta';
+import { ArrowRight, ArrowUp, CalendarDays, ClipboardList, FolderOpen, Plane, Route, Search } from 'lucide-react';
+import { useEffect, useMemo, useRef, useState } from 'react';
+import { dayColor, formatWhen } from '../lib/meta';
+import { usePhone } from '../lib/phone';
+import { whenChips } from '../lib/when';
 import { locateDestination, useApp } from '../store';
 import { ExamplesWindow, type Tab } from './Examples';
 import { FlightLinksWindow } from './FlightLinks';
@@ -26,6 +28,8 @@ interface Example {
   days: number;
   places: number;
   countries: string[];
+  cover: string | null;
+  highlights: string[];
 }
 
 /** Before there is a trip, one question on the whole screen. Every way to answer it leads to the same board. */
@@ -35,10 +39,13 @@ export function Welcome() {
   const [library, setLibrary] = useState<Tab | null>(null);
   const [flights, setFlights] = useState(false);
   const [mine, setMine] = useState(0);
+  const [when, setWhen] = useState<string | null>(null);
+  const chips = useMemo(() => whenChips(), []);
+  const chosen = chips.find((c) => c.id === when);
+  const phone = usePhone();
   const input = useRef<HTMLInputElement>(null);
   const home = useApp((s) => s.home);
-  const openTitle = useApp((s) => s.trip.title || s.trip.destination || '');
-  const { send, dispatch, goToStage, loadExample, setChatMode, resetAll, leaveHome } = useApp.getState();
+  const { send, dispatch, goToStage, loadExample, setChatMode, resetAll } = useApp.getState();
   // Back here from a trip, the trip is still open: starting something else replaces it, so the user is asked first.
   const REPLACE = 'להתחיל טיול חדש? הטיול הפתוח יוחלף, וייעלם אם לא שמרתם אותו בתפריט "הטיולים שלי". להמשיך?';
   const startNew = () => {
@@ -64,11 +71,12 @@ export function Welcome() {
     if (!startNew()) return;
     // The answer comes in the chat: it opens with it, even if it was folded away last time.
     if (useApp.getState().chatMode === 'collapsed') setChatMode('normal');
-    void send(words);
+    // The when the user picked is said after their words, so the assistant has the dates.
+    void send(chosen ? `${words.trim()} ${chosen.phrase}` : words);
   };
   const pick = (name: string) => {
     if (!startNew()) return;
-    dispatch({ type: 'set_trip', destination: name });
+    dispatch({ type: 'set_trip', destination: name, ...(chosen?.startDate && { startDate: chosen.startDate }), ...(chosen?.startMonth && { startMonth: chosen.startMonth }) });
     goToStage('frame');
     void locateDestination(name).then((spots) => {
       if (useApp.getState().trip.destination === name) dispatch({ type: 'set_trip', destinationSpots: spots });
@@ -82,8 +90,9 @@ export function Welcome() {
   };
 
   return (
-    <div className="scroll-soft h-full overflow-y-auto">
-      <div className="mx-auto flex min-h-full w-full max-w-[1120px] flex-col px-6 pb-6">
+    <div className="scroll-soft relative h-full overflow-y-auto">
+      <HeroBackdrop />
+      <div className="relative mx-auto flex min-h-full w-full max-w-[1120px] flex-col px-6 pb-6">
         <header className="flex items-center gap-3 py-5">
           <span className="grid h-10 w-10 place-items-center rounded-xl bg-ink-900 text-white">
             <Route className="h-5 w-5" strokeWidth={2.2} />
@@ -98,15 +107,6 @@ export function Welcome() {
             <span className="max-sm:hidden">חפש טיסה</span>
             <span className="sm:hidden">טיסה</span>
           </button>
-          {home && (
-            <button
-              onClick={leaveHome}
-              className="flex max-w-[60%] items-center gap-2 rounded-full bg-brand-500 px-4 py-2 text-[14px] font-bold text-white shadow-card transition hover:bg-brand-600"
-            >
-              <ArrowRight className="h-4 w-4 shrink-0" strokeWidth={2.5} />
-              <span className="truncate">חזרה לטיול{openTitle && <span className="max-sm:hidden">: {openTitle}</span>}</span>
-            </button>
-          )}
           <MainMenu />
         </header>
 
@@ -125,7 +125,7 @@ export function Welcome() {
                 autoFocus
                 value={text}
                 onChange={(e) => setText(e.target.value)}
-                placeholder="למשל: 5 ימים בליסבון באביב, עם חוף ואוכל טוב"
+                placeholder={phone ? 'תאר את הטיול שלך, ואני אתכנן אותו 😉' : 'תאר את הטיול שלך כמה שיותר מפורט - אני כבר אתכנן לך אותו 😉'}
                 aria-label="לאן נוסעים?"
                 className="h-11 min-w-0 flex-1 bg-transparent text-[17px] outline-none placeholder:text-ink-400"
               />
@@ -140,7 +140,27 @@ export function Welcome() {
                 </button>
               ))}
             </div>
+            <div role="group" aria-label="מתי" className="scrollbar-none -mx-6 mt-3 flex items-center gap-2 overflow-x-auto px-6 sm:mx-0 sm:flex-wrap sm:justify-center sm:overflow-visible sm:px-0">
+              <span className="flex shrink-0 items-center gap-1.5 text-[13px] font-semibold text-ink-500">
+                <CalendarDays className="h-4 w-4" /> מתי?
+              </span>
+              {chips.map((c) => {
+                const on = when === c.id;
+                return (
+                  <button
+                    key={c.id}
+                    aria-pressed={on}
+                    onClick={() => setWhen(on ? null : c.id)}
+                    className={`shrink-0 rounded-full px-3.5 py-1.5 text-[14px] font-medium ring-1 transition ${on ? 'bg-brand-500 text-white ring-brand-500' : 'text-ink-700 ring-sand-300 hover:bg-white hover:ring-ink-400'}`}
+                  >
+                    {c.label} <span className={`text-[12.5px] ${on ? 'text-white/80' : 'text-ink-400'}`}>{c.hint}</span>
+                  </button>
+                );
+              })}
+            </div>
           </section>
+
+          {home && <ResumeCard />}
 
           <section aria-label="יעדים" className="grid grid-cols-2 gap-3 md:grid-cols-4">
             {DESTINATIONS.map((d) => (
@@ -171,15 +191,24 @@ export function Welcome() {
               </div>
               <div className="grid gap-3 md:grid-cols-3">
                 {examples.slice(0, 3).map((e) => (
-                  <button key={e.id} onClick={() => void openExample(e.id)} className="rounded-2xl bg-white p-4 text-start shadow-card ring-1 ring-sand-200 transition hover:ring-ink-300">
-                    <span className="block truncate text-[15px] font-bold text-ink-900">{e.title}</span>
-                    <span className="mt-0.5 block truncate text-[13px] text-ink-500">
-                      {e.days} ימים · {e.places} מקומות
-                    </span>
-                    <span className="mt-3 flex gap-1" aria-hidden>
-                      {Array.from({ length: Math.min(e.days, 14) }, (_, i) => (
-                        <span key={i} className="h-1.5 flex-1 rounded-full" style={{ background: dayColor(i + 1) }} />
-                      ))}
+                  <button
+                    key={e.id}
+                    onClick={() => void openExample(e.id)}
+                    className="group relative flex h-[210px] flex-col justify-end overflow-hidden rounded-3xl bg-ink-800 text-start text-white shadow-card transition hover:shadow-float short:h-[170px]"
+                  >
+                    {e.cover && <img src={e.cover} alt="" loading="lazy" referrerPolicy="no-referrer" className="absolute inset-0 h-full w-full object-cover transition duration-700 group-hover:scale-105" />}
+                    <span className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/40 to-black/5" />
+                    <span className="relative px-4 pb-3.5">
+                      <span className="line-clamp-2 block text-[17px] leading-snug font-extrabold">{e.title}</span>
+                      <span className="mt-0.5 block text-[13px] text-white/85">
+                        {e.days} ימים · {e.places} מקומות
+                      </span>
+                      {e.highlights.length > 0 && <span className="mt-1 block truncate text-[12.5px] text-white/70">{e.highlights.join(' · ')}</span>}
+                      <span className="mt-2.5 flex gap-1" aria-hidden>
+                        {Array.from({ length: Math.min(e.days, 14) }, (_, i) => (
+                          <span key={i} className="h-1.5 flex-1 rounded-full" style={{ background: dayColor(i + 1) }} />
+                        ))}
+                      </span>
                     </span>
                   </button>
                 ))}
@@ -225,5 +254,77 @@ function Way({ icon: Icon, onClick, children }: { icon: typeof Plane; onClick: (
     <button onClick={onClick} className="flex items-center gap-2 rounded-full px-4 py-2 text-[14px] font-semibold text-ink-700 transition hover:bg-white hover:text-ink-900">
       <Icon className="h-4 w-4 text-ink-400" /> {children}
     </button>
+  );
+}
+
+/** Photos of the destinations fade into one another, softly, behind the headline. Still when the system asks for less motion. */
+function HeroBackdrop() {
+  const [at, setAt] = useState(() => Math.floor(Math.random() * DESTINATIONS.length));
+  const still = useMemo(() => window.matchMedia('(prefers-reduced-motion: reduce)').matches, []);
+  useEffect(() => {
+    if (still) return;
+    const timer = setInterval(() => setAt((i) => (i + 1) % DESTINATIONS.length), 7000);
+    return () => clearInterval(timer);
+  }, [still]);
+  return (
+    <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 h-[540px] overflow-hidden [-webkit-mask-image:linear-gradient(to_bottom,#000_25%,transparent)] [mask-image:linear-gradient(to_bottom,#000_25%,transparent)]">
+      {DESTINATIONS.map((d, i) => (
+        <img
+          key={d.id}
+          src={`${import.meta.env.BASE_URL}welcome/${d.id}.jpg`}
+          alt=""
+          className="absolute inset-0 h-full w-full object-cover"
+          style={{ opacity: i === at ? 0.3 : 0, transform: i === at && !still ? 'scale(1.08)' : 'scale(1)', transition: still ? 'none' : 'opacity 1.8s ease, transform 9s linear' }}
+        />
+      ))}
+      <div className="absolute inset-0 bg-[#f5f1ea]/40" />
+    </div>
+  );
+}
+
+/** Back on this page with a trip still open: the way back to it, with what it is and how far off it is. */
+function ResumeCard() {
+  const trip = useApp((s) => s.trip);
+  const leaveHome = useApp((s) => s.leaveHome);
+  const stops = trip.days.flatMap((d) => d.stops.flatMap((pid) => (trip.places[pid] ? [trip.places[pid]] : [])));
+  const cover = stops.find((p) => p.imageUrl)?.imageUrl ?? null;
+  const title = trip.title || trip.destination || 'הטיול שלך';
+  const places = Object.keys(trip.places).length;
+  const meta = [formatWhen(trip), trip.daysCount ? `${trip.daysCount} ימים` : null, places ? `${places} מקומות` : null].filter(Boolean).join(' · ');
+  let countdown: string | null = null;
+  if (trip.startDate) {
+    const now = new Date();
+    const diff = Math.round((new Date(`${trip.startDate}T00:00:00`).getTime() - new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime()) / 86_400_000);
+    if (diff > 1) countdown = `בעוד ${diff} ימים`;
+    else if (diff === 1) countdown = 'מחר';
+    else if (diff === 0) countdown = 'היום';
+    else if (diff + trip.daysCount > 0) countdown = 'הטיול כבר התחיל';
+  }
+  return (
+    <section className="mx-auto w-full max-w-[760px]" aria-label="הטיול הפתוח">
+      <button
+        onClick={leaveHome}
+        className="group flex w-full items-stretch overflow-hidden rounded-3xl bg-white text-start shadow-card ring-1 ring-sand-200 transition hover:shadow-float hover:ring-brand-400"
+      >
+        <span className="relative block w-[34%] min-w-[104px] shrink-0 bg-gradient-to-br from-brand-500 to-ink-800">
+          {cover ? (
+            <img src={cover} alt="" referrerPolicy="no-referrer" className="absolute inset-0 h-full w-full object-cover transition duration-700 group-hover:scale-105" />
+          ) : (
+            <Route className="absolute inset-0 m-auto h-9 w-9 text-white/70" />
+          )}
+        </span>
+        <span className="flex min-w-0 flex-1 flex-col justify-center gap-1 px-5 py-4">
+          <span className="text-[12px] font-bold tracking-wide text-brand-700">הטיול הפתוח שלך</span>
+          <span className="truncate text-[19px] leading-tight font-extrabold text-ink-900">{title}</span>
+          {meta && <span className="truncate text-[13.5px] text-ink-500">{meta}</span>}
+          <span className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1.5">
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-brand-500 px-4 py-1.5 text-[14px] font-bold text-white transition group-hover:bg-brand-600">
+              המשך לתכנן <ArrowRight className="h-4 w-4" strokeWidth={2.5} />
+            </span>
+            {countdown && <span className="text-[13px] font-semibold text-ink-700">{countdown}</span>}
+          </span>
+        </span>
+      </button>
+    </section>
   );
 }

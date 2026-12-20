@@ -35,7 +35,11 @@ export function listExamples(dir = EXAMPLES_DIR) {
     const e = readExample(id, dir);
     if (!e) return [];
     const strings = (v: unknown, max: number) => (Array.isArray(v) ? v.filter((x): x is string => typeof x === 'string' && x.length <= 60).slice(0, max) : []);
-    return [{ id, title: e.title, description: e.description, countries: strings(e.countries, 12), styles: strings(e.styles, 12).filter((x) => EXAMPLE_STYLES.some((s) => s.id === x)), days: e.trip.daysCount, places: Object.keys(e.trip.places).length, outline: outlineOf(e.trip) }];
+    // A photo for the card and three names to read: the stops in day order, the ones that must be done first.
+    const stops = e.trip.days.flatMap((d) => d.stops.flatMap((pid) => (e.trip.places[pid] ? [e.trip.places[pid]] : [])));
+    const cover = stops.find((p) => p.imageUrl)?.imageUrl ?? null;
+    const highlights = [...stops.filter((p) => p.priority === 'must'), ...stops.filter((p) => p.priority !== 'must')].slice(0, 3).map((p) => p.name);
+    return [{ id, cover, highlights, title: e.title, description: e.description, countries: strings(e.countries, 12), styles: strings(e.styles, 12).filter((x) => EXAMPLE_STYLES.some((s) => s.id === x)), days: e.trip.daysCount, places: Object.keys(e.trip.places).length, outline: outlineOf(e.trip) }];
   });
 }
 

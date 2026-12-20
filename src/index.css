@@ -439,3 +439,11 @@ button:disabled {
   font-size: 10.5pt;
   line-height: 1.4;
 }
+
+/* A row that scrolls sideways without showing its bar (the "when?" chips on a phone). */
+.scrollbar-none {
+  scrollbar-width: none;
+}
+.scrollbar-none::-webkit-scrollbar {
+  display: none;
+}
