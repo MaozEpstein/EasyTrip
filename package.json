@@ -6,6 +6,7 @@
   "scripts": {
     "dev": "concurrently -k -n server,web -c green,cyan \"tsx --use-system-ca server/index.ts\" \"vite\"",
     "build": "vite build",
+    "build:pages": "tsx scripts/build-pages.ts",
     "build:vercel": "vite build && node scripts/build-vercel.mjs",
     "start": "tsx --use-system-ca server/index.ts",
     "typecheck": "tsc --noEmit",

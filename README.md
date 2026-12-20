@@ -6,9 +6,11 @@
 
 **מתכננים טיול בשיחה, ורואים אותו נבנה על המפה.**
 
-[![אפליקציה חיה](https://img.shields.io/badge/%D7%90%D7%A4%D7%9C%D7%99%D7%A7%D7%A6%D7%99%D7%94_%D7%97%D7%99%D7%94-easytrip.vercel.app-0f8f7d?style=for-the-badge&logo=vercel&logoColor=white)](https://easytrip.vercel.app)
+[![אפליקציה חיה](https://img.shields.io/badge/%D7%94%D7%93%D7%92%D7%9E%D7%94_%D7%97%D7%99%D7%94-GitHub_Pages-0f8f7d?style=for-the-badge&logo=github&logoColor=white)](https://maozepstein.github.io/EasyTrip/)
 
-[**🌍 לפתיחת האפליקציה: easytrip.vercel.app**](https://easytrip.vercel.app)
+[**🌍 לפתיחת האפליקציה: maozepstein.github.io/EasyTrip**](https://maozepstein.github.io/EasyTrip/)
+
+<sub>גרסת הדגמה: הטיולים המוכנים והמפה פתוחים לכולם. הצ'אט והשמירה זמינים כשמריצים את האפליקציה במחשב.</sub>
 
 <br>
 
@@ -106,7 +108,13 @@ npm start                # http://localhost:8787
 
 > 🔒 קובץ `.env` לא עולה ל-Git. אל תשתפו את המפתחות.
 
-## העלאה ל-Vercel
+## גרסת ההדגמה ב-GitHub Pages
+
+הכתובת בראש העמוד היא גרסה סטטית של האפליקציה, שמתעדכנת מעצמה בכל דחיפה ל-`main` (ה-workflow ב-[`.github/workflows/pages.yml`](.github/workflows/pages.yml)). GitHub Pages לא מריץ שרתים, ולכן שכבה קטנה בדפדפן ([`src/demo.ts`](src/demo.ts)) עונה על הקריאות לשרת: הטיולים המוכנים אמיתיים, והצ'אט, השמירה וחיפושים חיים אינם זמינים.
+
+לבנייה מקומית של ההדגמה: `npm run build:pages` (התוצאה ב-`dist-pages/`).
+
+## העלאה ל-Vercel (הגרסה המלאה, עם השרת)
 
 [![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2FMaozEpstein%2FEasyTrip&env=GEMINI_API_KEY&envDescription=%D7%9E%D7%A4%D7%AA%D7%97%20%D7%97%D7%99%D7%A0%D7%9E%D7%99%20%D7%9E-Google%20AI%20Studio)
 

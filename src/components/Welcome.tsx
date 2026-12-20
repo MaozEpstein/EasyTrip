@@ -116,7 +116,7 @@ export function Welcome() {
                 onClick={() => pick(d.name)}
                 className="group relative h-[168px] overflow-hidden rounded-3xl text-start text-white shadow-card transition hover:shadow-float short:h-[128px]"
               >
-                <img src={`/welcome/${d.id}.jpg`} alt="" className="absolute inset-0 h-full w-full object-cover transition duration-700 group-hover:scale-105" />
+                <img src={`${import.meta.env.BASE_URL}welcome/${d.id}.jpg`} alt="" className="absolute inset-0 h-full w-full object-cover transition duration-700 group-hover:scale-105" />
                 <span className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-transparent" />
                 <span className="absolute inset-x-4 bottom-3">
                   <span className="block text-[20px] leading-tight font-extrabold">{d.name}</span>

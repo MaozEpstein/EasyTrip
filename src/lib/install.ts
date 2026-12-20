@@ -18,7 +18,7 @@ if (typeof window !== 'undefined') {
     tell();
   });
   // The service worker is what lets the browser treat the page as an app. Not while developing: it would cache old code.
-  if ('serviceWorker' in navigator && import.meta.env.PROD) window.addEventListener('load', () => void navigator.serviceWorker.register('/sw.js').catch(() => {}));
+  if ('serviceWorker' in navigator && import.meta.env.PROD && !import.meta.env.VITE_DEMO) window.addEventListener('load', () => void navigator.serviceWorker.register('/sw.js').catch(() => {}));
 }
 
 const standalone = () => window.matchMedia('(display-mode: standalone)').matches || (navigator as Navigator & { standalone?: boolean }).standalone === true;

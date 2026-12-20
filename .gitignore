@@ -9,3 +9,4 @@ e2e-profile2
 *.pdf
 tsconfig.tsbuildinfo
 .vercel
+dist-pages

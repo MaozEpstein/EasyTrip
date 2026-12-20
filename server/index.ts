@@ -2,7 +2,7 @@ import express from 'express';
 import { randomUUID } from 'node:crypto';
 import { existsSync, mkdirSync, readFileSync, readdirSync, unlinkSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
-import { EXAMPLE_STYLES } from '../shared/examples';
+import { exampleTrip, listExamples, outlineOf } from './examples';
 import { applyCommand, normalizeTrip } from '../shared/reducer';
 import type { ChatRequest, ServerEvent, Trip } from '../shared/types';
 import { fallbackReplies } from './replies';
@@ -44,27 +44,6 @@ const app = express();
 // The pages of a PDF carry their photos and maps inside them, so this one request may be large.
 app.use('/api/pdf', express.json({ limit: '80mb' }));
 app.use(express.json({ limit: '10mb' }));
-
-// Ready-made trips, built once and kept as files in examples/: the user opens one and has a finished plan to look at.
-const EXAMPLES_DIR = path.resolve(process.cwd(), 'examples');
-const readExample = (id: string) => {
-  if (!/^[a-z0-9-]+$/.test(id)) return null;
-  try {
-    return JSON.parse(readFileSync(path.join(EXAMPLES_DIR, `${id}.json`), 'utf8')) as { title: string; description: string; countries?: string[]; styles?: string[]; trip: Trip };
-  } catch {
-    return null;
-  }
-};
-// What each day holds, so a list can be read before a trip is opened.
-const outlineOf = (trip: Trip) =>
-  trip.days.map((d) => ({
-    day: d.number,
-    title: d.title || d.base?.name || '',
-    stops: d.stops.flatMap((pid) => {
-      const p = trip.places[pid];
-      return p ? [{ name: p.name, priority: p.priority ?? null, note: p.note ?? null }] : [];
-    }),
-  }));
 
 // The user's own trips, saved by name. Files in data/ (not shared, not part of the project): one per trip.
 const MY_DIR = path.resolve(process.cwd(), 'data', 'my-trips');
@@ -153,22 +132,12 @@ app.post('/api/fare-scout', async (req, res) => {
 });
 
 app.get('/api/examples', (_req, res) => {
-  const list = existsSync(EXAMPLES_DIR) ? readdirSync(EXAMPLES_DIR).filter((f) => /^[a-z0-9-]+\.json$/.test(f)) : [];
-  res.json(
-    list.flatMap((f) => {
-      const id = f.slice(0, -5);
-      const e = readExample(id);
-      if (!e) return [];
-      const outline = outlineOf(e.trip);
-      const strings = (v: unknown, max: number) => (Array.isArray(v) ? v.filter((x): x is string => typeof x === 'string' && x.length <= 60).slice(0, max) : []);
-      return [{ id, title: e.title, description: e.description, countries: strings(e.countries, 12), styles: strings(e.styles, 12).filter((x) => EXAMPLE_STYLES.some((s) => s.id === x)), days: e.trip.daysCount, places: Object.keys(e.trip.places).length, outline }];
-    }),
-  );
+  res.json(listExamples());
 });
 app.get('/api/examples/:id', (req, res) => {
-  const e = readExample(req.params.id);
+  const e = exampleTrip(req.params.id);
   if (!e) res.status(404).json({ error: 'No such example' });
-  else res.json({ trip: normalizeTrip({ ...e.trip, title: e.trip.title || e.title }) });
+  else res.json(e);
 });
 
 app.get('/api/health', (_req, res) => {

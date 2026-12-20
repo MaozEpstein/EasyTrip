@@ -50,7 +50,7 @@ const HOME: { center: [number, number]; zoom: number } = { center: [14, 44], zoo
 
 // Hebrew place names on the map need the right-to-left text plugin.
 if (maplibregl.getRTLTextPluginStatus() === 'unavailable') {
-  void maplibregl.setRTLTextPlugin('/vendor/mapbox-gl-rtl-text.js', true).catch(() => undefined);
+  void maplibregl.setRTLTextPlugin(`${import.meta.env.BASE_URL}vendor/mapbox-gl-rtl-text.js`, true).catch(() => undefined);
 }
 
 interface RouteFeature {
