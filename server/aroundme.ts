@@ -2,6 +2,7 @@
 // The browser sends a point rounded to about half a kilometre and works out the true distances itself, so the
 // traveller's exact position never reaches this server. Answers are kept for a few hours.
 import { haversineKm } from '../shared/geo';
+import { KOSHER_LISTS } from '../shared/kosher';
 import { OSM_FILTER, itemsOf, type NearbyItem, type OsmElement } from '../shared/layers';
 import { sightsAround } from './enrich';
 
@@ -47,6 +48,17 @@ async function sights(lat: number, lng: number, radiusM: number): Promise<Nearby
   return items.slice(0, 50);
 }
 
+/** A place on the community's checked list stands first, with its supervision and the day it was read; the map's own mark for the same place is dropped. */
+function withKosherLists(tagged: NearbyItem[], lat: number, lng: number, radiusM: number): NearbyItem[] {
+  const listed: NearbyItem[] = [];
+  for (const list of KOSHER_LISTS)
+    for (const e of list.places)
+      if (haversineKm({ lat, lng }, e) * 1000 <= radiusM)
+        listed.push({ id: `kosher:l${e.page}`, layer: 'kosher', name: e.name, lat: e.lat, lng: e.lng, note: `✔ ${e.kind} · ${e.supervision} · לפי ${list.source}, נקרא ב-${list.read}` });
+  const rest = tagged.filter((t) => !KOSHER_LISTS.some((l) => l.places.some((e) => (e.called.test(t.name) && haversineKm(t, e) <= (e.reachKm ?? 0.3)))));
+  return [...listed, ...rest];
+}
+
 export async function nearby(layer: keyof typeof OSM_FILTER | 'sights', lat: number, lng: number, radiusM: number): Promise<NearbyItem[] | null> {
   const key = `${layer}|${lat.toFixed(3)}|${lng.toFixed(3)}|${radiusM}`;
   const hit = cache.get(key);
@@ -56,8 +68,11 @@ export async function nearby(layer: keyof typeof OSM_FILTER | 'sights', lat: num
   else {
     const around = `(around:${radiusM},${lat.toFixed(5)},${lng.toFixed(5)})`;
     const els = await overpass(`[out:json][timeout:20];(${OSM_FILTER[layer].map((f) => `nwr${f}${around};`).join('')});out tags center ${layer === 'bus' || layer === 'parking' ? 600 : 300};`);
-    if (!els) return null;
-    items = itemsOf(layer, els)
+    // The checked list needs no outside service, so it still answers when the map servers are down.
+    if (!els && layer !== 'kosher') return null;
+    items = itemsOf(layer, els ?? []);
+    if (layer === 'kosher') items = withKosherLists(items, lat, lng, radiusM);
+    items = items
       .sort((a, b) => haversineKm({ lat, lng }, a) - haversineKm({ lat, lng }, b))
       .slice(0, MAX_ITEMS);
   }

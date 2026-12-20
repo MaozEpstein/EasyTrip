@@ -3,7 +3,7 @@
  * from OpenStreetMap (and, for synagogues and Chabad houses, the files we already keep), so a missing place is
  * only a place nobody mapped yet: the card says where the data comes from.
  */
-export type LayerId = 'vegan' | 'jewish' | 'sights' | 'market' | 'transit' | 'bus' | 'trailwater' | 'supermarket' | 'pharmacy' | 'toilets' | 'water' | 'atm' | 'playground' | 'hospital' | 'parking';
+export type LayerId = 'vegan' | 'kosher' | 'jewish' | 'sights' | 'market' | 'transit' | 'bus' | 'trailwater' | 'supermarket' | 'pharmacy' | 'toilets' | 'water' | 'atm' | 'playground' | 'hospital' | 'parking';
 
 export interface LayerDef {
   id: LayerId;
@@ -15,6 +15,7 @@ export interface LayerDef {
 
 export const LAYERS: LayerDef[] = [
   { id: 'vegan', label: 'טבעוני', emoji: '🌱', color: '#2f9e44', group: 'food' },
+  { id: 'kosher', label: 'אוכל כשר', emoji: '✡️', color: '#1d4f91', group: 'food' },
   { id: 'jewish', label: 'בתי כנסת וחב״ד', emoji: '🕍', color: '#1f4e8c', group: 'jewish' },
   { id: 'sights', label: 'מקומות יפים', emoji: '📸', color: '#b4511e', group: 'see' },
   { id: 'market', label: 'שוק וקניות', emoji: '🛍️', color: '#be3a76', group: 'see' },
@@ -55,6 +56,8 @@ export interface NearbyItem {
 
 /** The OpenStreetMap filter of each layer served by the map-data route (synagogues come from their own files). */
 export const OSM_FILTER: Record<Exclude<LayerId, 'jewish' | 'sights'>, string[]> = {
+  // Only what the map itself calls kosher. A vegan mark is never read as a kosher one.
+  kosher: ['["diet:kosher"~"^(only|yes)$"]["amenity"~"^(restaurant|cafe|fast_food|ice_cream|bar|pub|food_court)$"]', '["diet:kosher"~"^(only|yes)$"]["shop"~"^(bakery|butcher|deli|confectionery|supermarket|convenience)$"]'],
   vegan: ['["diet:vegan"~"^(only|yes)$"]["amenity"~"^(restaurant|cafe|fast_food|ice_cream|bar|pub|food_court)$"]'],
   market: ['["amenity"="marketplace"]', '["shop"~"^(mall|department_store)$"]'],
   transit: ['["railway"~"^(station|tram_stop|halt)$"]', '["railway"="subway_entrance"]', '["amenity"="bus_station"]'],
@@ -99,6 +102,7 @@ export function noteOf(layer: LayerId, t: Record<string, string>): string | null
     else parts.push('לוודא שהמים ראויים לשתייה');
   }
   if (layer === 'vegan') parts.push(t['diet:vegan'] === 'only' ? 'טבעוני בלבד' : 'יש אפשרויות טבעוניות');
+  if (layer === 'kosher') parts.push(t['diet:kosher'] === 'only' ? 'מסומן במפה ככשר, לא נבדק' : 'מסומן במפה: יש אפשרות כשרה, לא נבדק');
   if (layer === 'parking') {
     if (PARKING_KIND[t.parking]) parts.push(PARKING_KIND[t.parking]);
     if (t.fee === 'yes') parts.push('בתשלום');
@@ -113,6 +117,7 @@ export function noteOf(layer: LayerId, t: Record<string, string>): string | null
 
 const FALLBACK_NAME: Record<LayerId, string> = {
   vegan: 'מקום טבעוני',
+  kosher: 'מקום מסומן ככשר',
   sights: 'מקום מעניין',
   market: 'שוק או חנויות',
   transit: 'תחנה',
@@ -138,7 +143,7 @@ export function itemsOf(layer: Exclude<LayerId, 'jewish' | 'sights'>, elements: 
     if (typeof lat !== 'number' || typeof lng !== 'number') continue;
     const name = (t['name:he'] || t.name || t['name:en'] || t.brand || t.operator || '').trim().slice(0, 80);
     // A place to eat with no name is of no use; the others may stand without one.
-    if (layer === 'vegan' && !name) continue;
+    if ((layer === 'vegan' || layer === 'kosher') && !name) continue;
     out.push({ id: `${layer}:${e.type[0]}${e.id}`, layer, name: name || FALLBACK_NAME[layer], lat, lng, note: noteOf(layer, t) });
   }
   return out;

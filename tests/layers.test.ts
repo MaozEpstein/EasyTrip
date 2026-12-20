@@ -48,3 +48,10 @@ test('the new layers read their kinds from the map tags', () => {
 test('every layer has one or more queries, and the sights are served by their own route', () => {
   for (const l of LAYERS) if (l.id !== 'jewish' && l.id !== 'sights') assert.ok(Array.isArray(OSM_FILTER[l.id as keyof typeof OSM_FILTER]) && OSM_FILTER[l.id as keyof typeof OSM_FILTER].length > 0, l.id);
 });
+
+test('kosher: only the map\'s own kosher mark counts, never a vegan one, and the note says it was not checked', () => {
+  const items = itemsOf('kosher', [el(1, { name: 'Cafe K', 'diet:kosher': 'only', amenity: 'cafe' }), el(2, { name: 'Maybe', 'diet:kosher': 'yes', amenity: 'restaurant' }), el(3, { 'diet:kosher': 'only', amenity: 'cafe' })]);
+  assert.equal(items.length, 2);
+  assert.match(items[0].note!, /לא נבדק/);
+  assert.ok(OSM_FILTER.kosher.every((f) => f.includes('diet:kosher') && !f.includes('vegan')));
+});
