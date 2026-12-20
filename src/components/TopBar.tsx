@@ -1,4 +1,4 @@
-import { CalendarDays, Flame, FolderOpen, Library, Menu, Download, Monitor, RotateCcw, Route, Save, Smartphone, Settings as Gear, Undo2, Users } from 'lucide-react';
+import { CalendarDays, Flame, FolderOpen, House, Library, Menu, Download, Monitor, RotateCcw, Route, Save, Smartphone, Settings as Gear, Undo2, Users } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import { formatTravelers, formatWhen } from '../lib/meta';
 import { useInstall } from '../lib/install';
@@ -15,6 +15,7 @@ export function TopBar() {
     return (
       <header className="@container px-3 pt-[max(0.5rem,env(safe-area-inset-top))] pb-1">
         <div className="flex items-center gap-1">
+          <HomeButton />
           <div className="min-w-0 flex-1 [&>button]:max-w-full [&>button]:shrink">
             <TripName />
           </div>
@@ -27,10 +28,26 @@ export function TopBar() {
     );
   return (
     <header className="flex items-center gap-4 px-5 py-3 @max-[1100px]:gap-2 @max-[1100px]:px-4">
+      <HomeButton />
       <TripName />
       <Stepper />
       <MainMenu />
     </header>
+  );
+}
+
+/** Back to the welcome page. The trip is not touched: the page offers a way back into it. */
+function HomeButton() {
+  const goHome = useApp((s) => s.goHome);
+  return (
+    <button
+      onClick={goHome}
+      aria-label="עמוד הפתיחה"
+      title="חזרה לעמוד הפתיחה. הטיול נשאר כמו שהוא, ואפשר לחזור אליו משם"
+      className="grid h-10 w-10 shrink-0 place-items-center rounded-xl text-ink-700 ring-1 ring-sand-200 transition hover:bg-white hover:text-ink-900 hover:ring-ink-300"
+    >
+      <House className="h-[18px] w-[18px]" />
+    </button>
   );
 }
 
@@ -74,7 +91,7 @@ export function MainMenu() {
     (s) => s.started || s.chat.length > 0 || Object.keys(s.trip.places).length > 0 || Boolean(s.trip.destination) || s.trip.daysCount > 0,
   );
   const canUndo = useApp((s) => s.undo !== null);
-  const { resetAll, undoReset } = useApp.getState();
+  const { resetAll, undoReset, goHome } = useApp.getState();
   const install = useInstall();
   const viewMode = useApp((s) => s.viewMode);
   const setViewMode = useApp((s) => s.setViewMode);
@@ -126,6 +143,17 @@ export function MainMenu() {
 
       {open === 'menu' && (
         <div role="menu" className="animate-rise absolute end-0 top-full z-50 mt-2 w-[236px] rounded-2xl bg-white p-1.5 shadow-float ring-1 ring-sand-200">
+          {hasTrip && (
+            <Row
+              icon={House}
+              onClick={() => {
+                setOpen(null);
+                goHome();
+              }}
+            >
+              עמוד הפתיחה
+            </Row>
+          )}
           <Row icon={FolderOpen} onClick={() => openLibrary('mine')}>
             הטיולים שלי
           </Row>

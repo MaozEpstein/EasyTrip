@@ -22,6 +22,7 @@ export default function App() {
   useRest(trip);
   useDetails(trip);
   usePhotoMove(trip);
+  const home = useApp((s) => s.home);
   const fresh = useApp((s) => !s.started && !s.chat.length && !s.trip.destination && !s.trip.daysCount && !Object.keys(s.trip.places).length);
   // Each stage gets the room it needs. Filling in details and reading the summary are done in the panel, with the
   // map beside it; placing things on days is done on the map, with the days beside it.
@@ -45,7 +46,7 @@ export default function App() {
   };
   const share = beside ? sizes.mapSide : sizes.mapStack;
 
-  if (fresh) return <Welcome />;
+  if (fresh || home) return <Welcome />;
   if (phone) return <PhoneShell beside={beside} />;
   return (
     <div className="flex h-full">

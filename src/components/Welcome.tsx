@@ -1,8 +1,9 @@
-import { ArrowUp, ClipboardList, FolderOpen, Plane, Route } from 'lucide-react';
+import { ArrowRight, ArrowUp, ClipboardList, FolderOpen, Plane, Route, Search } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import { dayColor } from '../lib/meta';
 import { locateDestination, useApp } from '../store';
 import { ExamplesWindow, type Tab } from './Examples';
+import { FlightLinksWindow } from './FlightLinks';
 import { MainMenu } from './TopBar';
 
 /** Photos from Wikimedia Commons, kept in public/welcome. Each licence asks for the name of its author. */
@@ -32,9 +33,20 @@ export function Welcome() {
   const [text, setText] = useState('');
   const [examples, setExamples] = useState<Example[]>([]);
   const [library, setLibrary] = useState<Tab | null>(null);
+  const [flights, setFlights] = useState(false);
   const [mine, setMine] = useState(0);
   const input = useRef<HTMLInputElement>(null);
-  const { send, dispatch, goToStage, loadExample, setChatMode } = useApp.getState();
+  const home = useApp((s) => s.home);
+  const openTitle = useApp((s) => s.trip.title || s.trip.destination || '');
+  const { send, dispatch, goToStage, loadExample, setChatMode, resetAll, leaveHome } = useApp.getState();
+  // Back here from a trip, the trip is still open: starting something else replaces it, so the user is asked first.
+  const REPLACE = 'להתחיל טיול חדש? הטיול הפתוח יוחלף, וייעלם אם לא שמרתם אותו בתפריט "הטיולים שלי". להמשיך?';
+  const startNew = () => {
+    if (!home) return true;
+    if (!window.confirm(REPLACE)) return false;
+    resetAll();
+    return true;
+  };
 
   useEffect(() => {
     fetch('/api/examples')
@@ -49,11 +61,13 @@ export function Welcome() {
 
   const ask = (words: string) => {
     if (!words.trim()) return input.current?.focus();
+    if (!startNew()) return;
     // The answer comes in the chat: it opens with it, even if it was folded away last time.
     if (useApp.getState().chatMode === 'collapsed') setChatMode('normal');
     void send(words);
   };
   const pick = (name: string) => {
+    if (!startNew()) return;
     dispatch({ type: 'set_trip', destination: name });
     goToStage('frame');
     void locateDestination(name).then((spots) => {
@@ -61,6 +75,8 @@ export function Welcome() {
     });
   };
   const openExample = async (id: string) => {
+    // An example replaces the open trip but keeps it for undo, so it only needs the question.
+    if (home && !window.confirm(REPLACE)) return;
     const r = await fetch(`/api/examples/${id}`).catch(() => null);
     if (r?.ok) loadExample((await r.json()).trip);
   };
@@ -74,6 +90,23 @@ export function Welcome() {
           </span>
           <span className="text-[17px] font-extrabold">EasyTrip</span>
           <div className="flex-1" />
+          <button
+            onClick={() => setFlights(true)}
+            className="flex items-center gap-2 rounded-full bg-white px-4 py-2 text-[14px] font-semibold text-ink-900 shadow-card ring-1 ring-sand-200 transition hover:ring-brand-400"
+          >
+            <Search className="h-4 w-4 text-brand-600" />
+            <span className="max-sm:hidden">חפש טיסה</span>
+            <span className="sm:hidden">טיסה</span>
+          </button>
+          {home && (
+            <button
+              onClick={leaveHome}
+              className="flex max-w-[60%] items-center gap-2 rounded-full bg-brand-500 px-4 py-2 text-[14px] font-bold text-white shadow-card transition hover:bg-brand-600"
+            >
+              <ArrowRight className="h-4 w-4 shrink-0" strokeWidth={2.5} />
+              <span className="truncate">חזרה לטיול{openTitle && <span className="max-sm:hidden">: {openTitle}</span>}</span>
+            </button>
+          )}
           <MainMenu />
         </header>
 
@@ -155,10 +188,13 @@ export function Welcome() {
           )}
 
           <section className="flex flex-wrap items-center justify-center gap-x-2 gap-y-1">
-            <Way icon={ClipboardList} onClick={() => goToStage('frame')}>
+            <Way icon={ClipboardList} onClick={() => startNew() && goToStage('frame')}>
               למלא טופס מסודר
             </Way>
-            <Way icon={Plane} onClick={() => goToStage('flight')}>
+            <Way icon={Search} onClick={() => setFlights(true)}>
+              חפש טיסה
+            </Way>
+            <Way icon={Plane} onClick={() => startNew() && goToStage('flight')}>
               יש לי כבר טיסות
             </Way>
             {mine > 0 && (
@@ -182,6 +218,7 @@ export function Welcome() {
         </footer>
       </div>
       {library && <ExamplesWindow initial={library} onClose={() => setLibrary(null)} />}
+      {flights && <FlightLinksWindow onClose={() => setFlights(false)} />}
     </div>
   );
 }

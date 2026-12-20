@@ -107,13 +107,30 @@ export function flightSites(trip: Trip): FlightSite[] {
     sites.push({ id: 'momondo', label: 'momondo', url: `https://www.momondo.com/flight-search/${from}-${to}/${date}${ret ? `/${ret}` : ''}/${pax}`, filled: true });
   } else {
     const q = `Flights${trip.origin ? ` from ${trip.origin}` : ''} to ${trip.destination ?? ''}${date ? ` on ${date}` : ''}`.trim();
-    sites.push({ id: 'google', label: 'Google Flights', url: `https://www.google.com/travel/flights?q=${encodeURIComponent(q)}`, filled: false });
+    sites.push({ id: 'google', label: 'Google Flights', url: trip.destination ? `https://www.google.com/travel/flights?q=${encodeURIComponent(q)}` : 'https://www.google.com/travel/flights', filled: false });
     sites.push({ id: 'skyscanner', label: 'Skyscanner', url: 'https://www.skyscanner.net/flights', filled: false });
     sites.push({ id: 'kayak', label: 'Kayak', url: 'https://www.kayak.com/flights', filled: false });
     sites.push({ id: 'momondo', label: 'momondo', url: 'https://www.momondo.com/flights', filled: false });
   }
   return sites;
 }
+
+/** More places to look for a fare, as front pages: they take no route in the address, or not reliably. */
+export const MORE_FINDERS: { label: string; url: string; note: string }[] = [
+  { label: 'Kiwi.com', url: 'https://www.kiwi.com', note: 'כולל חיבורים בין חברות שונות' },
+  { label: 'Booking.com טיסות', url: 'https://www.booking.com/flights', note: 'טיסה ולינה באותו אתר' },
+  { label: 'Expedia', url: 'https://www.expedia.com/Flights', note: 'השוואה בינלאומית רחבה' },
+  { label: 'Trip.com', url: 'https://www.trip.com/flights', note: 'מחירים טובים לפעמים ליעדים רחוקים' },
+  { label: 'eDreams', url: 'https://www.edreams.com', note: 'סוכנות אונליין אירופית' },
+  { label: 'Gotogate', url: 'https://www.gotogate.com', note: 'סוכנות אונליין, כולל מחירי לואו־קוסט' },
+  { label: 'איסתא', url: 'https://www.issta.co.il', note: 'סוכנות ישראלית, בעברית ובשקלים' },
+];
+
+/** For "I do not know where to fly yet": a map or a list of the cheapest places from home. */
+export const EXPLORE_SITES: { label: string; url: string; note: string }[] = [
+  { label: 'Google Flights Explore', url: 'https://www.google.com/travel/explore', note: 'מפה עם המחירים לכל יעד, לפי חודש' },
+  { label: 'Kayak Explore', url: 'https://www.kayak.com/explore', note: 'יעדים לפי תקציב וסוג טיול' },
+];
 
 /** Airlines' own sites: their front pages. */
 export const AIRLINE_SITES: { label: string; url: string }[] = [
@@ -123,5 +140,14 @@ export const AIRLINE_SITES: { label: string; url: string }[] = [
   { label: 'Wizz Air', url: 'https://wizzair.com' },
   { label: 'Ryanair', url: 'https://www.ryanair.com' },
   { label: 'easyJet', url: 'https://www.easyjet.com' },
+];
+
+/** More airlines, for the window of flight links. */
+export const MORE_AIRLINES: { label: string; url: string }[] = [
+  { label: 'Aegean', url: 'https://www.aegeanair.com' },
+  { label: 'Turkish Airlines', url: 'https://www.turkishairlines.com' },
+  { label: 'Lufthansa', url: 'https://www.lufthansa.com' },
+  { label: 'Austrian', url: 'https://www.austrian.com' },
+  { label: 'LOT', url: 'https://www.lot.com' },
 ];
 

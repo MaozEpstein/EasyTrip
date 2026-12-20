@@ -60,6 +60,10 @@ interface AppState {
   showDays: (days: number[]) => void;
   /** Past the welcome screen without a trip yet: the user chose to fill the form or open a stage. Not kept between visits. */
   started: boolean;
+  /** The user went back to the welcome page from a trip. The trip stays as it is; any move into a trip leaves the page. Not kept between visits. */
+  home: boolean;
+  goHome: () => void;
+  leaveHome: () => void;
   /** The lodging form in the chat. `followUp` is what to ask EasyTrip once it is submitted. */
   /** `night` = the form edits the preferences of that one lodging slot only. */
   lodgingForm: { followUp: string | null; night?: number } | null;
@@ -214,6 +218,7 @@ export const useApp = create<AppState>()(
       stopDrawing: () => set({ drawing: null }),
       shownDays: null,
       started: false,
+      home: false,
       lodgingForm: null,
       attractionsForm: null,
       movingStay: null,
@@ -249,6 +254,7 @@ export const useApp = create<AppState>()(
         const text = raw.trim();
         if (!text || get().busy) return;
         if (text === NEXT_OPEN) return get().closeOpen(true);
+        if (get().home) set({ home: false });
         const replyId = uid();
         const patchReply = (patch: (m: ChatMessage) => ChatMessage) =>
           set((s) => ({ chat: s.chat.map((m) => (m.id === replyId ? patch(m) : m)) }));
@@ -364,6 +370,7 @@ export const useApp = create<AppState>()(
           focusNight: null,
           shownDays: null,
           started: false,
+          home: false,
         })),
       loadExample: (trip) =>
         set((s) => ({
@@ -381,6 +388,7 @@ export const useApp = create<AppState>()(
           skeletonOptions: [],
           focusNight: null,
           shownDays: null,
+          home: false,
         })),
       openSaved: (trip, saved) =>
         set((s) => ({
@@ -398,8 +406,11 @@ export const useApp = create<AppState>()(
           skeletonOptions: [],
           focusNight: null,
           shownDays: null,
+          home: false,
         })),
       setSaved: (saved) => set({ saved }),
+      goHome: () => set({ home: true }),
+      leaveHome: () => set({ home: false }),
       stop: () => activeRequest?.abort(),
       setTrayOpen: (trayOpen) => set({ trayOpen }),
       setMapStyle: (mapStyle) => set({ mapStyle }),
@@ -460,6 +471,7 @@ export const useApp = create<AppState>()(
           trip: applyCommand(s.trip, { type: 'set_stage', stage }),
           trayOpen: true,
           started: true,
+          home: false,
           ...(night !== undefined && { focusNight: night }),
         })),
       // The preset buttons win over a dragged width; minimizing keeps it for when the chat comes back.
