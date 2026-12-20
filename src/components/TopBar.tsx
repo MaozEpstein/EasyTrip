@@ -7,6 +7,7 @@ import { useApp } from '../store';
 import { ExamplesWindow, type Tab } from './Examples';
 import { SettingsPanel } from './Settings';
 import { ShareDialog } from './ShareDialog';
+import { stepName } from '../store';
 import { todayOf } from '../lib/today';
 import { Stepper } from './Stepper';
 
@@ -42,6 +43,9 @@ export function TopBar() {
 
 /** Step back (and forward) through changes to the trip: ones made by hand, and a whole assistant turn as one. */
 function UndoRedo() {
+  const [menu, setMenu] = useState(false);
+  const past = useApp((s) => s.past);
+  const undoMany = useApp((s) => s.undoMany);
   const undo = useApp((s) => s.undoEdit);
   const redo = useApp((s) => s.redoEdit);
   const canUndo = useApp((s) => s.past.length > 0 && !s.busy);
@@ -52,6 +56,35 @@ function UndoRedo() {
       <button onClick={undo} disabled={!canUndo} aria-label="ביטול השינוי האחרון" title="ביטול השינוי האחרון (Ctrl+Z)" className={cls}>
         <Undo2 className="h-[18px] w-[18px]" />
       </button>
+      {canUndo && past.length > 1 && (
+        <div className="relative">
+          <button onClick={() => setMenu((m) => !m)} aria-expanded={menu} aria-label="היסטוריית שינויים" title="לחזור כמה שינויים אחורה בבת אחת" className="grid h-10 min-w-8 place-items-center rounded-xl px-1.5 text-[12px] font-bold text-ink-600 ring-1 ring-sand-200 transition hover:bg-white hover:text-ink-900">
+            {Math.min(past.length, 40)}
+          </button>
+          {menu && (
+            <>
+              <div className="fixed inset-0 z-40" onClick={() => setMenu(false)} />
+              <div role="menu" className="absolute end-0 top-12 z-50 max-h-[60vh] w-64 overflow-y-auto rounded-2xl bg-white p-1.5 shadow-float ring-1 ring-sand-200">
+                <div className="px-3 pt-1.5 pb-1 text-[12px] font-semibold text-ink-500">לחזור אחורה עד לפני:</div>
+                {[...past].reverse().slice(0, 15).map((state, i) => (
+                  <button
+                    key={past.length - i}
+                    role="menuitem"
+                    onClick={() => {
+                      undoMany(i + 1);
+                      setMenu(false);
+                    }}
+                    className="flex w-full items-center gap-2 rounded-xl px-3 py-2 text-start text-[13px] text-ink-800 hover:bg-sand-100"
+                  >
+                    <span className="grid h-5 min-w-5 place-items-center rounded-full bg-sand-200 px-1 text-[11px] font-bold">{i + 1}</span>
+                    <span className="min-w-0 flex-1 truncate">{stepName(state)}</span>
+                  </button>
+                ))}
+              </div>
+            </>
+          )}
+        </div>
+      )}
       {canRedo && (
         <button onClick={redo} aria-label="החזרת השינוי" title="החזרת השינוי (Ctrl+Shift+Z)" className={cls}>
           <Redo2 className="h-[18px] w-[18px]" />

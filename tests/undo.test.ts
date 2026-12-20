@@ -59,3 +59,28 @@ test('the history is capped', () => {
   for (let i = 0; i < 80; i++) useApp.getState().dispatch({ type: 'set_trip', destination: `d${i}`, daysCount: (i % 5) + 1 } as never);
   assert.ok(useApp.getState().past.length <= 40);
 });
+
+test('several steps back at once, and forward again one by one', async () => {
+  reset();
+  const { stepName } = await import('../src/store');
+  const s = () => useApp.getState();
+  const pause = () => new Promise((r) => setTimeout(r, 750)); // changes of one kind within 0.7 s count as one
+  s().dispatch({ type: 'set_trip', destination: 'רומא', daysCount: 2 } as never);
+  await pause();
+  s().dispatch({ type: 'set_trip', daysCount: 3 } as never);
+  await pause();
+  s().dispatch({ type: 'set_trip', daysCount: 4 } as never);
+  assert.equal(days(), 4);
+  assert.equal(s().past.length, 3);
+  assert.equal(stepName(s().past[2]), 'שינוי פרטי הטיול');
+  s().undoMany(2);
+  assert.equal(days(), 2);
+  assert.equal(s().past.length, 1);
+  s().redoEdit();
+  assert.equal(days(), 3);
+  s().redoEdit();
+  assert.equal(days(), 4);
+  s().undoMany(99);
+  assert.equal(days(), 0);
+  assert.equal(s().past.length, 0);
+});

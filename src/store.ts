@@ -125,6 +125,8 @@ interface AppState {
   past: Trip[];
   future: Trip[];
   undoEdit: () => void;
+  /** Goes back several steps at once (1 = the same as undoEdit). The steps passed can be brought back with redo. */
+  undoMany: (steps: number) => void;
   redoEdit: () => void;
   send: (text: string) => Promise<void>;
   /** Stops the answer that is currently streaming. */
@@ -169,6 +171,33 @@ let activeRequest: AbortController | null = null;
 /** Undo steps kept, and the last change made by hand (a burst of the same kind counts as one). */
 const MAX_UNDO = 40;
 let lastEdit = { type: '', at: 0 };
+/** What the change after a saved state was, in words, so the history list can name its steps. Keyed by the state object itself. */
+const STEP_NAME: Record<string, string> = {
+  assign: 'הוספת תחנה ליום',
+  unassign: 'הוצאת תחנה מהיום',
+  order_day: 'שינוי סדר התחנות',
+  dismiss: 'הסרת מקום',
+  restore: 'החזרת מקומות שהוסרו',
+  update_place: 'עריכת מקום',
+  show_suggestions: 'הצעות חדשות',
+  set_bases: 'שינוי בסיסים',
+  set_endpoints: 'שינוי הגעה ויציאה',
+  set_night: 'שינוי לילה',
+  set_day_start: 'שינוי שעת התחלה',
+  set_trip: 'שינוי פרטי הטיול',
+  choose_stay: 'בחירת לינה',
+  unchoose_stay: 'ביטול בחירת לינה',
+  update_stay: 'עריכת לינה',
+  set_logistics: 'שינוי ברשימת ההכנות',
+  remove_logistics: 'הסרה מרשימת ההכנות',
+  set_flight: 'שינוי בטיסה',
+  set_chapters: 'שינוי פרקים',
+};
+const stepNames = new WeakMap<object, string>();
+const nameStep = (state: object, name: string) => void stepNames.set(state, name);
+/** The name of the change made after this saved state. */
+export const stepName = (state: object) => stepNames.get(state) ?? 'שינוי';
+
 /** Set when the assistant's commands reached the trip during the turn being streamed. */
 let turnTouched = false;
 
@@ -292,6 +321,7 @@ export const useApp = create<AppState>()(
             const now = Date.now();
             const merge = lastEdit.type === command.type && now - lastEdit.at < 700 && s.past.length > 0;
             lastEdit = { type: command.type, at: now };
+            if (!merge) nameStep(s.trip, STEP_NAME[command.type] ?? 'שינוי');
             return { trip: next, past: merge ? s.past : [...s.past, s.trip].slice(-MAX_UNDO), future: [] };
           });
         }
@@ -325,6 +355,15 @@ export const useApp = create<AppState>()(
           if (!back || s.busy) return {};
           lastEdit = { type: '', at: 0 };
           return { trip: back, past: s.past.slice(0, -1), future: [s.trip, ...s.future].slice(0, MAX_UNDO) };
+        }),
+      undoMany: (steps) =>
+        set((s) => {
+          const k = Math.min(Math.floor(steps), s.past.length);
+          if (k < 1 || s.busy) return {};
+          lastEdit = { type: '', at: 0 };
+          const at = s.past.length - k;
+          // What was undone stays ahead, oldest first, so redo walks forward through it again.
+          return { trip: s.past[at], past: s.past.slice(0, at), future: [...s.past.slice(at + 1), s.trip, ...s.future].slice(0, MAX_UNDO) };
         }),
       redoEdit: () =>
         set((s) => {
@@ -435,6 +474,7 @@ export const useApp = create<AppState>()(
           if (activeRequest === controller) activeRequest = null;
           patchReply((m) => (m.text ? m : { ...m, text: 'עדכנתי את הלוח ✓' }));
           // A whole turn of the assistant is one step to undo, and only if it changed the board.
+          if (turnTouched) nameStep(before, 'שינוי של העוזר');
           set((s) => (turnTouched && s.trip !== before ? { busy: false, statusText: null, past: [...s.past, before].slice(-MAX_UNDO), future: [] } : { busy: false, statusText: null }));
         }
       },
