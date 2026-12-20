@@ -94,7 +94,13 @@ interface AppState {
   hoveredId: string | null;
   selectedId: string | null;
 
-  dispatch: (command: Command) => void;
+  /** `silent` = background enrichment (photos, details): not a step the user can undo. */
+  dispatch: (command: Command, silent?: boolean) => void;
+  /** Earlier states of the trip, newest last: what undo goes back to. Not kept between visits. */
+  past: Trip[];
+  future: Trip[];
+  undoEdit: () => void;
+  redoEdit: () => void;
   send: (text: string) => Promise<void>;
   /** Stops the answer that is currently streaming. */
   stop: () => void;
@@ -132,6 +138,11 @@ interface AppState {
 const STALL_MS = 150_000;
 const SLOW_MS = 30_000;
 let activeRequest: AbortController | null = null;
+/** Undo steps kept, and the last change made by hand (a burst of the same kind counts as one). */
+const MAX_UNDO = 40;
+let lastEdit = { type: '', at: 0 };
+/** Set when the assistant's commands reached the trip during the turn being streamed. */
+let turnTouched = false;
 
 const uid = () => Math.random().toString(36).slice(2, 10);
 
@@ -234,7 +245,7 @@ export const useApp = create<AppState>()(
       hoveredId: null,
       selectedId: null,
 
-      dispatch: (command) => {
+      dispatch: (command, silent) => {
         if (command.type === 'focus_map') {
           set({ focus: { points: command.points, nonce: Date.now() } });
         } else if (command.type === 'lodging_form') {
@@ -246,9 +257,33 @@ export const useApp = create<AppState>()(
         } else if (command.type === 'quick_replies') {
           set({ quickReplies: command.options });
         } else {
-          set((s) => ({ trip: applyCommand(s.trip, command) }));
+          set((s) => {
+            const next = applyCommand(s.trip, command);
+            if (silent || s.busy || next === s.trip) return { trip: next };
+            // A burst of the same kind of change (dragging, typing) is one step.
+            const now = Date.now();
+            const merge = lastEdit.type === command.type && now - lastEdit.at < 700 && s.past.length > 0;
+            lastEdit = { type: command.type, at: now };
+            return { trip: next, past: merge ? s.past : [...s.past, s.trip].slice(-MAX_UNDO), future: [] };
+          });
         }
       },
+      past: [],
+      future: [],
+      undoEdit: () =>
+        set((s) => {
+          const back = s.past.at(-1);
+          if (!back || s.busy) return {};
+          lastEdit = { type: '', at: 0 };
+          return { trip: back, past: s.past.slice(0, -1), future: [s.trip, ...s.future].slice(0, MAX_UNDO) };
+        }),
+      redoEdit: () =>
+        set((s) => {
+          const [forward, ...rest] = s.future;
+          if (!forward || s.busy) return {};
+          lastEdit = { type: '', at: 0 };
+          return { trip: forward, past: [...s.past, s.trip].slice(-MAX_UNDO), future: rest };
+        }),
 
       send: async (raw) => {
         const text = raw.trim();
@@ -274,6 +309,8 @@ export const useApp = create<AppState>()(
             transcript: chat.filter((m) => m.text && !m.error).map(({ role, text }) => ({ role, text })),
           }),
         };
+        const before = get().trip;
+        turnTouched = false;
         set((s) => ({
           undo: null,
           busy: true,
@@ -311,6 +348,7 @@ export const useApp = create<AppState>()(
                 break;
               case 'command': {
                 const c = event.command;
+                if (!['focus_map', 'quick_replies', 'skeleton_options', 'lodging_form', 'attractions_form'].includes(c.type)) turnTouched = true;
                 get().dispatch(c);
                 // The assistant builds the screen: what it just put on the board comes into view.
                 if (c.type === 'show_stays' && c.stays.length) get().goToStage('lodging', Math.min(...c.stays[0].nights));
@@ -347,7 +385,8 @@ export const useApp = create<AppState>()(
           window.clearTimeout(slow);
           if (activeRequest === controller) activeRequest = null;
           patchReply((m) => (m.text ? m : { ...m, text: 'עדכנתי את הלוח ✓' }));
-          set({ busy: false, statusText: null });
+          // A whole turn of the assistant is one step to undo, and only if it changed the board.
+          set((s) => (turnTouched && s.trip !== before ? { busy: false, statusText: null, past: [...s.past, before].slice(-MAX_UNDO), future: [] } : { busy: false, statusText: null }));
         }
       },
 
@@ -371,6 +410,8 @@ export const useApp = create<AppState>()(
           shownDays: null,
           started: false,
           home: false,
+          past: [],
+          future: [],
         })),
       loadExample: (trip) =>
         set((s) => ({
@@ -389,6 +430,8 @@ export const useApp = create<AppState>()(
           focusNight: null,
           shownDays: null,
           home: false,
+          past: [],
+          future: [],
         })),
       openSaved: (trip, saved) =>
         set((s) => ({
@@ -407,6 +450,8 @@ export const useApp = create<AppState>()(
           focusNight: null,
           shownDays: null,
           home: false,
+          past: [],
+          future: [],
         })),
       setSaved: (saved) => set({ saved }),
       goHome: () => set({ home: true }),

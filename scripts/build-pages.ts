@@ -3,7 +3,7 @@
 import { execFileSync } from 'node:child_process';
 import { copyFileSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
-import { exampleTrip, listExamples } from '../server/examples';
+import { EXAMPLES_DIR, exampleTrip, listExamples } from '../server/examples';
 
 const base = process.env.PAGES_BASE ?? '/EasyTrip/';
 const out = path.resolve('dist-pages');
@@ -14,10 +14,10 @@ execFileSync(process.execPath, [path.resolve('node_modules/vite/bin/vite.js'), '
   env: { ...process.env, VITE_DEMO: '1' },
 });
 
-const list = listExamples();
+const list = listExamples(EXAMPLES_DIR);
 mkdirSync(path.join(out, 'demo', 'examples'), { recursive: true });
 writeFileSync(path.join(out, 'demo', 'examples.json'), JSON.stringify(list));
-for (const { id } of list) writeFileSync(path.join(out, 'demo', 'examples', `${id}.json`), JSON.stringify(exampleTrip(id)));
+for (const { id } of list) writeFileSync(path.join(out, 'demo', 'examples', `${id}.json`), JSON.stringify(exampleTrip(id, EXAMPLES_DIR)));
 // Pages answers unknown addresses with 404.html: the app itself, so a reload on any address still opens it.
 copyFileSync(path.join(out, 'index.html'), path.join(out, '404.html'));
 writeFileSync(path.join(out, '.nojekyll'), '');

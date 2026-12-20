@@ -25,7 +25,7 @@ function filler(wants: (p: Place) => boolean, ask: (p: Place) => Promise<Command
         if (!next) break;
         tries.set(next.id, (tries.get(next.id) ?? 0) + 1);
         const answer = await ask(next).catch(() => null);
-        if (answer) useApp.getState().dispatch(answer);
+        if (answer) useApp.getState().dispatch(answer, true);
         await new Promise((r) => setTimeout(r, answer ? gapMs : PAUSE_MS));
       }
     } finally {
@@ -96,7 +96,7 @@ async function photosAtOnce(trip: Trip): Promise<void> {
   const { found, complete } = res?.ok ? ((await res.json()) as { found: Record<string, { imageUrl: string; readers: number | null }>; complete: boolean }) : { found: {}, complete: false };
   for (const p of list) {
     const hit = found[p.id];
-    if (hit) useApp.getState().dispatch({ type: 'update_place', placeId: p.id, patch: p.imageUrl ? { readers: hit.readers ?? 0 } : { imageUrl: hit.imageUrl, readers: hit.readers ?? 0 } });
+    if (hit) useApp.getState().dispatch({ type: 'update_place', placeId: p.id, patch: p.imageUrl ? { readers: hit.readers ?? 0 } : { imageUrl: hit.imageUrl, readers: hit.readers ?? 0 } }, true);
     else if (!complete) batched.delete(p.id);
   }
   // The source was too busy to hear the whole list: once more in a minute, before the places are asked one by one.

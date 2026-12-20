@@ -1,6 +1,6 @@
 import { ChatPanel } from './components/ChatPanel';
 import { Itinerary } from './components/Itinerary';
-import { MapView } from './components/MapView';
+import { MapView } from './components/LazyMap';
 import { Splitter } from './components/Splitter';
 import { StagePanel } from './components/StagePanel';
 import { TopBar } from './components/TopBar';
@@ -9,7 +9,7 @@ import { useDetails } from './lib/details';
 import { usePhotoMove } from './lib/photos';
 import { useRest } from './lib/rest';
 import { useRoads } from './lib/roads';
-import { useRef } from 'react';
+import { useEffect, useRef } from 'react';
 import { usePhone, useViewport } from './lib/phone';
 import { PhoneShell } from './components/PhoneShell';
 import { useApp } from './store';
@@ -23,6 +23,22 @@ export default function App() {
   useDetails(trip);
   usePhotoMove(trip);
   const home = useApp((s) => s.home);
+  // Ctrl+Z / Ctrl+Shift+Z (Cmd on a Mac), except while typing: there the browser undoes the text.
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (!(e.ctrlKey || e.metaKey) || e.altKey) return;
+      const k = e.key.toLowerCase();
+      if (k !== 'z' && k !== 'y') return;
+      const el = e.target as HTMLElement | null;
+      if (el && (el.isContentEditable || /^(input|textarea|select)$/i.test(el.tagName))) return;
+      e.preventDefault();
+      const { undoEdit, redoEdit } = useApp.getState();
+      if (k === 'y' || e.shiftKey) redoEdit();
+      else undoEdit();
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, []);
   const fresh = useApp((s) => !s.started && !s.chat.length && !s.trip.destination && !s.trip.daysCount && !Object.keys(s.trip.places).length);
   // Each stage gets the room it needs. Filling in details and reading the summary are done in the panel, with the
   // map beside it; placing things on days is done on the map, with the days beside it.

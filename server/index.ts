@@ -23,7 +23,7 @@ const { resolveLodging, resolvePlace } = await import('./resolve');
 const { roadBetween, warmRoads } = await import('./roads');
 const { restSpans, warmRest } = await import('./shabbat');
 const { jewishSites } = await import('./jewish');
-const { explainGeminiError, hasGeminiCredentials, runGeminiChat } = await import('./gemini');
+const { explainGeminiError, hasGeminiCredentials, runGeminiChat, withVisitorKey, checkGemini } = await import('./gemini');
 // On Vercel there is no local Claude login, and the Agent SDK is far too large for a function: the subscription provider is left out there.
 const ON_VERCEL = Boolean(process.env.VERCEL);
 const { explainSubscriptionError, hasSubscriptionLogin, runSubscriptionChat } = ON_VERCEL
@@ -44,6 +44,12 @@ const app = express();
 // The pages of a PDF carry their photos and maps inside them, so this one request may be large.
 app.use('/api/pdf', express.json({ limit: '80mb' }));
 app.use(express.json({ limit: '10mb' }));
+// A visitor's own Gemini key (sent by their browser) is used for that request only: held in the request's context, never kept.
+app.use((req, _res, next) => {
+  const key = req.header('x-gemini-key')?.trim();
+  if (key && key.length <= 200 && /^[\w-]+$/.test(key)) withVisitorKey(key, next);
+  else next();
+});
 
 // The user's own trips, saved by name. Files in data/ (not shared, not part of the project): one per trip.
 const MY_DIR = path.resolve(process.cwd(), 'data', 'my-trips');
@@ -138,6 +144,10 @@ app.get('/api/examples/:id', (req, res) => {
   const e = exampleTrip(req.params.id);
   if (!e) res.status(404).json({ error: 'No such example' });
   else res.json(e);
+});
+
+app.get('/api/gemini/check', async (_req, res) => {
+  res.json(await checkGemini());
 });
 
 app.get('/api/health', (_req, res) => {

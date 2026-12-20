@@ -29,7 +29,7 @@ import {
   Pencil,
   Scissors,
 } from 'lucide-react';
-import { Fragment, useEffect, useState } from 'react';
+import { Fragment, Suspense, lazy, useEffect, useState } from 'react';
 import { BUDGET_LEVELS, INTERESTS, PACES, PARTIES, TRANSPORTS, carDaysOf, carRuns, frameMissing, rideOn, isPastDate, type FrameField } from '../../shared/frame';
 import { byRoad, flightIssues } from '../../shared/flights';
 import { haversineKm } from '../../shared/geo';
@@ -50,8 +50,8 @@ import { EndBadge } from './EndBadge';
 import { findLodging } from '../lib/resolve';
 import { PriceField, StaySuggestionCard } from './Stays';
 import { SummaryOverview } from './SummaryOverview';
-import { PdfExport } from './PdfExport';
-import { fileName } from '../lib/tripPdf';
+const PdfExport = lazy(() => import('./PdfExport').then((m) => ({ default: m.PdfExport })));
+import { fileName } from '../lib/fileName';
 import { calendarFile } from '../../shared/export';
 
 /** The working area under the map: one panel per stage of the plan. */
@@ -1672,7 +1672,11 @@ function SummaryStage() {
           )}
         </button>
       )}
-      {exporting && <PdfExport onClose={() => setExporting(false)} />}
+      {exporting && (
+        <Suspense fallback={null}>
+          <PdfExport onClose={() => setExporting(false)} />
+        </Suspense>
+      )}
     </Panel>
   );
 }

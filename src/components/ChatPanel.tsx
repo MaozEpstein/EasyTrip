@@ -1,10 +1,12 @@
-import { ArrowUp, Check, ChevronDown, CircleAlert, Maximize2, Square, MessageCircle, Minimize2, PanelRightClose, RotateCcw, Sparkles } from 'lucide-react';
+import { ArrowUp, Check, ChevronDown, CircleAlert, KeyRound, Maximize2, Square, MessageCircle, Minimize2, PanelRightClose, RotateCcw, Sparkles } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import Markdown from 'react-markdown';
 import type { Provider } from '../../shared/types';
+import { useGeminiKey } from '../lib/geminiKey';
 import { usePhone } from '../lib/phone';
 import { useApp } from '../store';
 import { AttractionsForm } from './AttractionsForm';
+import { GeminiKeyDialog } from './GeminiKeyDialog';
 import { LodgingForm } from './LodgingForm';
 
 const STARTERS = ['המלץ לי על יעד', 'טיול טבע באירופה', 'סופ״ש עירוני לזוג', 'טיול כוכב עם רכב'];
@@ -41,6 +43,8 @@ export function ChatPanel() {
   };
   const [draft, setDraft] = useState('');
   const [picking, setPicking] = useState(false);
+  const [keyOpen, setKeyOpen] = useState(false);
+  const ownKey = useGeminiKey();
   const [ready, setReady] = useState<Partial<Record<Provider, boolean>> | null>(null);
   const listRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLTextAreaElement>(null);
@@ -50,7 +54,7 @@ export function ChatPanel() {
       .then((r) => r.json())
       .then((d) => setReady(d.providers ?? {}))
       .catch(() => setReady({}));
-  }, [chat.length]);
+  }, [chat.length, ownKey]);
 
   useEffect(() => {
     listRef.current?.scrollTo({ top: listRef.current.scrollHeight, behavior: 'smooth' });
@@ -81,6 +85,7 @@ export function ChatPanel() {
 
   return (
     <>
+      {keyOpen && <GeminiKeyDialog onClose={() => setKeyOpen(false)} />}
       <aside
         className={`relative h-full overflow-hidden bg-white ${
           phone ? 'w-full' : `shrink-0 border-e border-sand-200 ${dragging ? 'select-none' : 'transition-[width] duration-300 ease-out'}`
@@ -133,6 +138,11 @@ export function ChatPanel() {
           <header className="flex items-center gap-2 border-b border-sand-200 px-4 py-2.5">
             <Sparkles className="h-[18px] w-[18px] text-brand-600" />
             <h2 className="min-w-0 flex-1 text-[15px] font-bold">EasyTrip</h2>
+            {provider === 'gemini' && (
+              <IconButton label={ownKey ? 'מפתח Gemini (מוגדר)' : 'מפתח Gemini'} onClick={() => setKeyOpen(true)}>
+                <KeyRound className={`h-4 w-4 ${ownKey ? 'text-brand-600' : ''}`} />
+              </IconButton>
+            )}
             {!phone && (
               <>
                 <IconButton
@@ -220,7 +230,15 @@ export function ChatPanel() {
           <div className="border-t border-sand-200 bg-white px-4 pt-3 pb-2">
             {ready && !ready[provider] && (
               <div className="mb-3 rounded-2xl bg-coral-50 px-3 py-2 text-xs leading-relaxed text-coral-600">
-                {current.envKey ? (
+                {provider === 'gemini' ? (
+                  <>
+                    כדי לדבר עם Gemini צריך מפתח API. אפשר לקבל אחד חינם בדקה ולהדביק אותו כאן:{' '}
+                    <button onClick={() => setKeyOpen(true)} className="font-bold underline">
+                      הוספת מפתח Gemini
+                    </button>
+                    .
+                  </>
+                ) : current.envKey ? (
                   <>
                     כדי לדבר עם {current.label} צריך מפתח API: הדביקו אותו בקובץ <b dir="ltr">.env</b> בשורה{' '}
                     <b dir="ltr">{current.envKey}=</b> והפעילו מחדש את השרת.

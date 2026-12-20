@@ -4,7 +4,7 @@ import { STAGES } from '../../shared/plan';
 import { useApp } from '../store';
 import { ChatPanel } from './ChatPanel';
 import { Itinerary } from './Itinerary';
-import { MapView } from './MapView';
+import { MapView } from './LazyMap';
 import { StagePanel } from './StagePanel';
 import { TopBar } from './TopBar';
 

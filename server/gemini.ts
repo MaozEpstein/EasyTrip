@@ -1,3 +1,4 @@
+import { AsyncLocalStorage } from 'node:async_hooks';
 import { ApiError, GoogleGenAI, type Content, type Part } from '@google/genai';
 import type { ChatRequest } from '../shared/types';
 import { nextFill } from '../shared/chapters';
@@ -7,10 +8,17 @@ import { eventsBlock, MAX_TOOL_ROUNDS, SYSTEM_PROMPT, checkHours, cleanTranscrip
 const MODEL = process.env.GEMINI_MODEL || 'gemini-flash-lite-latest';
 // When a stronger model is set and it is overloaded or out of quota, the turn goes on with this one instead of failing.
 const FALLBACK_MODEL = process.env.GEMINI_FALLBACK_MODEL || 'gemini-3.1-flash-lite';
-const apiKey = () => process.env.GEMINI_API_KEY || process.env.GOOGLE_API_KEY;
+/** The visitor's own key for the request being served (sent by the browser, never stored or logged here). */
+const visitorKey = new AsyncLocalStorage<string>();
+export const withVisitorKey = <T>(key: string | undefined, fn: () => T): T => (key ? visitorKey.run(key, fn) : fn());
+const apiKey = () => visitorKey.getStore() || process.env.GEMINI_API_KEY || process.env.GOOGLE_API_KEY;
 
 let client: GoogleGenAI | null = null;
-const getClient = () => (client ??= new GoogleGenAI({ apiKey: apiKey(), httpOptions: { apiVersion: 'v1beta' } }));
+const getClient = () => {
+  const own = visitorKey.getStore();
+  if (own) return new GoogleGenAI({ apiKey: own, httpOptions: { apiVersion: 'v1beta' } });
+  return (client ??= new GoogleGenAI({ apiKey: apiKey(), httpOptions: { apiVersion: 'v1beta' } }));
+};
 
 export const hasGeminiCredentials = () => Boolean(apiKey());
 
@@ -303,7 +311,7 @@ export async function runGeminiChat(req: ChatRequest, emit: Emit, signal: AbortS
 /** User-facing (Hebrew) explanation for a failed Gemini turn. */
 export function explainGeminiError(err: unknown): string {
   if (!hasGeminiCredentials()) {
-    return 'עוד לא הוגדר מפתח API של Gemini. הוסיפו GEMINI_API_KEY לקובץ ‎.env‎ ושמרו.';
+    return 'עוד לא הוגדר מפתח API של Gemini. אפשר להדביק מפתח משלכם (חינמי) בחלון "מפתח Gemini", או להגדיר GEMINI_API_KEY בקובץ ‎.env‎.';
   }
   if (err instanceof SilentModel) return 'Gemini הפסיק לענות באמצע, גם בניסיון שני. הלוח נשאר כמו שהיה. נסו לשלוח שוב, או לעבור למודל אחר למעלה.';
   if (err instanceof ApiError) {
@@ -314,10 +322,23 @@ export function explainGeminiError(err: unknown): string {
       return 'הגעתם למכסת השימוש החינמית של Gemini לרגע זה. נסו שוב בעוד דקה.';
     }
     if (err.status === 400 || err.status === 401 || err.status === 403) {
-      return `Gemini דחה את הבקשה (${err.status}). בדקו שהמפתח ב-‎.env‎ תקין. פירוט: ${err.message.slice(0, 300)}`;
+      return `Gemini דחה את הבקשה (${err.status}). בדקו שהמפתח תקין (במפתח אישי: בחלון "מפתח Gemini"; בהרצה במחשב: בקובץ ‎.env‎). פירוט: ${err.message.slice(0, 300)}`;
     }
     if (err.status === 404) return `המודל "${MODEL}" לא נמצא. אפשר להגדיר מודל אחר ב-GEMINI_MODEL בקובץ ‎.env‎.`;
     return `שגיאה מ-Gemini (${err.status}). נסו שוב בעוד רגע.`;
   }
   return `משהו השתבש מול Gemini: ${err instanceof Error ? err.message : String(err)}`;
+}
+
+/** A one-word question, to tell the visitor whether the key they pasted works. */
+export async function checkGemini(): Promise<{ ok: boolean; message?: string }> {
+  if (!hasGeminiCredentials()) return { ok: false, message: 'לא הוזן מפתח.' };
+  try {
+    await getClient().models.generateContent({ model: MODEL, contents: 'ok', config: { maxOutputTokens: 4 } });
+    return { ok: true };
+  } catch (err) {
+    if (err instanceof ApiError && (err.status === 400 || err.status === 401 || err.status === 403)) return { ok: false, message: 'Google דחתה את המפתח. בדקו שהעתקתם אותו במלואו.' };
+    if (err instanceof ApiError && err.status === 429) return { ok: true, message: 'המפתח תקין, אבל המכסה החינמית ברגע זה מלאה.' };
+    return { ok: false, message: 'לא הצלחנו לבדוק עכשיו. נסו שוב בעוד רגע.' };
+  }
 }

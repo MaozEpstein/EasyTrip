@@ -27,7 +27,7 @@ export function usePhotoMove(trip: Trip) {
       void storePhoto(before).then((url) => {
         // Only if the photo was not replaced in the meantime.
         if (url && useApp.getState().trip.stays[stay.id]?.imageUrl === before) {
-          useApp.getState().dispatch({ type: 'update_stay', stayId: stay.id, patch: { imageUrl: url } });
+          useApp.getState().dispatch({ type: 'update_stay', stayId: stay.id, patch: { imageUrl: url } }, true);
         }
       });
     }

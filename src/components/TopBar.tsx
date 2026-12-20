@@ -1,4 +1,4 @@
-import { CalendarDays, Flame, FolderOpen, House, Library, Menu, Download, Monitor, RotateCcw, Route, Save, Smartphone, Settings as Gear, Undo2, Users } from 'lucide-react';
+import { CalendarDays, Flame, FolderOpen, House, Library, Menu, Download, Monitor, RotateCcw, Route, Save, Smartphone, Settings as Gear, Share2, Undo2, Redo2, Users } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import { formatTravelers, formatWhen } from '../lib/meta';
 import { useInstall } from '../lib/install';
@@ -6,6 +6,7 @@ import { usePhone } from '../lib/phone';
 import { useApp } from '../store';
 import { ExamplesWindow, type Tab } from './Examples';
 import { SettingsPanel } from './Settings';
+import { ShareDialog } from './ShareDialog';
 import { Stepper } from './Stepper';
 
 /** One line: which trip this is, where in the plan we are, and one menu for everything else. */
@@ -19,6 +20,7 @@ export function TopBar() {
           <div className="min-w-0 flex-1 [&>button]:max-w-full [&>button]:shrink">
             <TripName />
           </div>
+          <UndoRedo />
           <MainMenu />
         </div>
         <div className="mt-1 flex">
@@ -31,8 +33,30 @@ export function TopBar() {
       <HomeButton />
       <TripName />
       <Stepper />
+      <UndoRedo />
       <MainMenu />
     </header>
+  );
+}
+
+/** Step back (and forward) through changes to the trip: ones made by hand, and a whole assistant turn as one. */
+function UndoRedo() {
+  const undo = useApp((s) => s.undoEdit);
+  const redo = useApp((s) => s.redoEdit);
+  const canUndo = useApp((s) => s.past.length > 0 && !s.busy);
+  const canRedo = useApp((s) => s.future.length > 0 && !s.busy);
+  const cls = 'grid h-10 w-10 shrink-0 place-items-center rounded-xl text-ink-700 ring-1 ring-sand-200 transition enabled:hover:bg-white enabled:hover:text-ink-900 enabled:hover:ring-ink-300 disabled:opacity-35';
+  return (
+    <div className="flex shrink-0 items-center gap-1">
+      <button onClick={undo} disabled={!canUndo} aria-label="ביטול השינוי האחרון" title="ביטול השינוי האחרון (Ctrl+Z)" className={cls}>
+        <Undo2 className="h-[18px] w-[18px]" />
+      </button>
+      {canRedo && (
+        <button onClick={redo} aria-label="החזרת השינוי" title="החזרת השינוי (Ctrl+Shift+Z)" className={cls}>
+          <Redo2 className="h-[18px] w-[18px]" />
+        </button>
+      )}
+    </div>
   );
 }
 
@@ -82,6 +106,7 @@ export function TripName() {
 export function MainMenu() {
   const [open, setOpen] = useState<'menu' | 'settings' | null>(null);
   const [library, setLibrary] = useState<Tab | null>(null);
+  const [sharing, setSharing] = useState(false);
   const box = useRef<HTMLDivElement>(null);
   const busy = useApp((s) => s.busy);
   const saved = useApp((s) => s.saved);
@@ -157,6 +182,15 @@ export function MainMenu() {
           <Row icon={FolderOpen} onClick={() => openLibrary('mine')}>
             הטיולים שלי
           </Row>
+          <Row
+            icon={Share2}
+            onClick={() => {
+              setOpen(null);
+              setSharing(true);
+            }}
+          >
+            שיתוף וגיבוי
+          </Row>
           <Row icon={Library} onClick={() => openLibrary('examples')} disabled={busy}>
             טיולים לדוגמה
           </Row>
@@ -209,6 +243,7 @@ export function MainMenu() {
       )}
       {open === 'settings' && <SettingsPanel onClose={() => setOpen(null)} />}
       {library && <ExamplesWindow initial={library} onClose={() => setLibrary(null)} />}
+      {sharing && <ShareDialog onClose={() => setSharing(false)} />}
     </div>
   );
 }

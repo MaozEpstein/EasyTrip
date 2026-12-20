@@ -10,6 +10,7 @@
     "build:vercel": "vite build && node scripts/build-vercel.mjs",
     "start": "tsx --use-system-ca server/index.ts",
     "typecheck": "tsc --noEmit",
+    "test": "node --import tsx --test tests/*.test.ts",
     "jewish:world": "node --use-system-ca scripts/jewish-world.mjs"
   },
   "dependencies": {

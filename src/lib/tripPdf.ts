@@ -283,7 +283,8 @@ function styles(): string {
   return css + PAPER;
 }
 
-export const fileName = (title: string, ext: string) => `${title.replace(/[\\/:*?"<>|]+/g, ' ').trim() || 'trip'}.${ext}`;
+import { fileName } from './fileName';
+export { fileName };
 
 /** Saves the pages as a file. 'no-browser': this computer has nothing to make a PDF with. */
 export async function savePdf(pages: string, title: string): Promise<'ok' | 'no-browser' | 'failed'> {

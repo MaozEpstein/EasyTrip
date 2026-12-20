@@ -1,11 +1,13 @@
-import { ArrowLeft, ArrowRight, ArrowUp, CalendarDays, ChevronDown, ClipboardList, FolderOpen, LayoutGrid, Plane, Route, Search } from 'lucide-react';
+import { ArrowLeft, ArrowRight, ArrowUp, CalendarDays, ChevronDown, ClipboardList, FolderOpen, KeyRound, LayoutGrid, Plane, Route, Search } from 'lucide-react';
 import { useEffect, useMemo, useRef, useState } from 'react';
+import { useGeminiKey } from '../lib/geminiKey';
 import { dayColor, formatWhen } from '../lib/meta';
 import { usePhone } from '../lib/phone';
 import { customWhen, whenChips } from '../lib/when';
 import { locateDestination, useApp } from '../store';
 import { ExamplesWindow, type Tab } from './Examples';
 import { FlightLinksWindow } from './FlightLinks';
+import { GeminiKeyDialog } from './GeminiKeyDialog';
 import { MainMenu } from './TopBar';
 
 /** Photos from Wikimedia Commons, kept in public/welcome. Each licence asks for the name of its author. */
@@ -42,6 +44,10 @@ export function Welcome() {
   const [when, setWhen] = useState<string | null>(null);
   const [custom, setCustom] = useState<{ from: string; to: string } | null>(null);
   const [picker, setPicker] = useState(false);
+  const [keyOpen, setKeyOpen] = useState(false);
+  const [aiReady, setAiReady] = useState(true);
+  const ownKey = useGeminiKey();
+  const provider = useApp((s) => s.provider);
   const base = useMemo(() => whenChips(), []);
   const customChip = custom ? customWhen(custom.from, custom.to || null) : null;
   const chips = customChip ? [...base, customChip] : base;
@@ -70,6 +76,13 @@ export function Welcome() {
       .then((l: unknown[]) => setMine(l.length))
       .catch(() => {});
   }, []);
+
+  useEffect(() => {
+    fetch('/api/health')
+      .then((r) => r.json())
+      .then((d) => setAiReady(d.providers?.[provider] !== false))
+      .catch(() => {});
+  }, [ownKey, provider]);
 
   const ask = (words: string) => {
     if (!words.trim()) return input.current?.focus();
@@ -138,6 +151,11 @@ export function Welcome() {
                 <ArrowUp className="h-5 w-5" strokeWidth={2.5} />
               </button>
             </form>
+            {!aiReady && provider === 'gemini' && (
+              <button onClick={() => setKeyOpen(true)} className="mx-auto mt-3 flex items-center gap-2 rounded-full bg-amber-50 px-4 py-2 text-[13px] font-semibold text-amber-800 ring-1 ring-amber-200 transition hover:bg-amber-100">
+                <KeyRound className="h-4 w-4" /> כדי שאתכנן לך טיול צריך מפתח Gemini חינמי משלך. מוסיפים בדקה
+              </button>
+            )}
             <div className="mt-4 flex flex-wrap justify-center gap-2">
               {IDEAS.map((idea) => (
                 <button key={idea} onClick={() => ask(idea)} className="rounded-full px-3.5 py-1.5 text-[14px] font-medium text-ink-700 ring-1 ring-sand-300 transition hover:bg-white hover:ring-ink-400">
@@ -304,6 +322,7 @@ export function Welcome() {
       </div>
       {library && <ExamplesWindow initial={library} onClose={() => setLibrary(null)} />}
       {flights && <FlightLinksWindow onClose={() => setFlights(false)} />}
+      {keyOpen && <GeminiKeyDialog onClose={() => setKeyOpen(false)} />}
     </div>
   );
 }
