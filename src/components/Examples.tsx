@@ -302,7 +302,7 @@ function Browser(props: { items: Item[]; empty: string; filters?: boolean; rende
       </nav>
 
       {current && (
-        <section className="flex min-w-0 flex-1 flex-col">
+        <section className="flex min-h-0 min-w-0 flex-1 flex-col">
           <div className="scroll-soft min-h-0 flex-1 overflow-y-auto px-7 py-6 max-md:px-4">
             <Collage images={spread(imgs, 3)} />
             <h3 className="mt-5 text-[26px] leading-tight font-extrabold text-ink-900 max-md:text-[22px]">{current.title}</h3>
