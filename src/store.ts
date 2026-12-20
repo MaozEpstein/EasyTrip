@@ -32,7 +32,7 @@ interface AppState {
   /** Chat width in px after the user dragged its edge; null = the preset width of the mode. */
   chatWidth: number | null;
   /** Sizes the user dragged: the map's share beside the panel and above it (0–1), and the day list's width in px. */
-  sizes: { mapSide: number | null; mapStack: number | null; days: number | null };
+  sizes: { mapSide: number | null; mapStack: number | null; days: number | null; today: number | null };
   /** Phone only: which of the screens is open, and whether the person asked for the computer view instead. */
   phoneTab: 'chat' | 'stage' | 'map' | 'days';
   viewMode: 'auto' | 'desktop';
@@ -137,7 +137,7 @@ interface AppState {
   setChatWidth: (width: number | null) => void;
   setPhoneTab: (tab: AppState['phoneTab']) => void;
   setViewMode: (mode: AppState['viewMode']) => void;
-  setSize: (key: 'mapSide' | 'mapStack' | 'days', value: number | null) => void;
+  setSize: (key: 'mapSide' | 'mapStack' | 'days' | 'today', value: number | null) => void;
   setProvider: (provider: Provider) => void;
   setHovered: (id: string | null) => void;
   setSelected: (id: string | null) => void;
@@ -224,7 +224,7 @@ export const useApp = create<AppState>()(
       quickReplies: [],
       chatMode: 'normal',
       chatWidth: null,
-      sizes: { mapSide: null, mapStack: null, days: null },
+      sizes: { mapSide: null, mapStack: null, days: null, today: null },
       phoneTab: 'chat',
       viewMode: 'auto',
       trayOpen: true,

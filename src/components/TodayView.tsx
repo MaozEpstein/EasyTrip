@@ -1,5 +1,5 @@
-import { ArrowRight, Car, Check, ChevronDown, Clock, ExternalLink, Flame, LocateFixed, Navigation, PartyPopper, Phone, ShieldAlert, Sunset, Footprints, Bus, Plane } from 'lucide-react';
-import { useEffect, useMemo } from 'react';
+import { ArrowRight, Car, ChevronsDown, ChevronsLeft, ChevronsRight, ChevronsUp, RotateCcw, Check, ChevronDown, Clock, ExternalLink, Flame, LocateFixed, Navigation, PartyPopper, Phone, ShieldAlert, Sunset, Footprints, Bus, Plane } from 'lucide-react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { haversineKm } from '../../shared/geo';
 import { hebrewHours } from '../../shared/hours';
 import { clock, dayPlan, exactClock, type DayLeg, type DayPlan } from '../../shared/plan';
@@ -23,6 +23,8 @@ const MODE: Record<DayLeg['mode'], { label: string; icon: typeof Car; maps: stri
 
 const googleTo = (p: { lat: number; lng: number }, mode: string | null) => `https://www.google.com/maps/dir/?api=1&destination=${p.lat.toFixed(6)},${p.lng.toFixed(6)}${mode ? `&travelmode=${mode}` : ''}`;
 const wazeTo = (p: { lat: number; lng: number }) => `https://waze.com/ul?ll=${p.lat.toFixed(6)},${p.lng.toFixed(6)}&navigate=yes`;
+/** Moovit's own link for directions: it opens the app on the traveller's position when no origin is given. */
+const moovitTo = (p: { lat: number; lng: number; name: string }) => `moovit://directions?dest_lat=${p.lat.toFixed(6)}&dest_lon=${p.lng.toFixed(6)}&dest_name=${encodeURIComponent(p.name.slice(0, 80))}`;
 const dateLabel = (iso: string | null) => (iso ? `${iso.slice(8, 10)}.${iso.slice(5, 7)}` : null);
 
 /** "I'm on the trip": one day, what is next, and the way there. Read-only: the plan itself is changed in the planning screens. */
@@ -56,6 +58,35 @@ export function TodayView() {
     <div className="relative h-full w-full">
       <MapView />
       <LiveButton />
+    </div>
+  );
+
+  // The map's share of the screen, along the way the two are stacked. Dragged, or snapped to nothing / everything.
+  const share = useApp((s) => s.sizes.today) ?? (phone ? 0.42 : 0.58);
+  const setSize = useApp((s) => s.setSize);
+  const box = useRef<HTMLDivElement>(null);
+  const drag = (x: number, y: number) => {
+    const r = box.current?.getBoundingClientRect();
+    if (!r) return;
+    const v = phone ? (y - r.top) / r.height : (x - r.left) / r.width;
+    setSize('today', +Math.max(0, Math.min(1, v)).toFixed(3));
+  };
+  const settle = () => {
+    const v = useApp.getState().sizes.today;
+    if (v === null) return;
+    setSize('today', v < 0.1 ? 0 : v > 0.9 ? 1 : Math.max(0.2, Math.min(0.8, v)));
+  };
+  const mapGone = share <= 0.001;
+  const listGone = share >= 0.999;
+  const handle = <PaneHandle vertical={phone} share={share} onDrag={drag} onDrop={settle} onSet={(v) => setSize('today', v)} />;
+  const paneMap = (
+    <div className={`min-h-0 min-w-0 overflow-hidden ${phone ? '' : 'rounded-3xl'} bg-sand-100`} style={{ flex: `${share} 1 0%` }} aria-hidden={mapGone}>
+      {map}
+    </div>
+  );
+  const paneList = (
+    <div className="flex min-h-0 min-w-0 flex-col" style={{ flex: `${1 - share} 1 0%`, overflow: listGone ? 'hidden' : undefined }} aria-hidden={listGone}>
+      {list}
     </div>
   );
 
@@ -94,19 +125,72 @@ export function TodayView() {
           })}
         </div>
       </header>
-      {phone ? (
-        <div className="flex min-h-0 flex-1 flex-col">
-          <div className="h-[38dvh] shrink-0">{map}</div>
-          {list}
-        </div>
-      ) : (
-        <div className="flex min-h-0 flex-1">
-          <div className="flex w-[460px] max-w-[45vw] shrink-0 flex-col border-e border-sand-200">{list}</div>
-          <div className="flex min-w-0 flex-1 flex-col p-3">
-            <div className="relative min-h-0 flex-1 overflow-hidden rounded-3xl bg-sand-100">{map}</div>
-          </div>
-        </div>
+      {/* Phone: the map above the list. Computer: the list on the right, the map beside it. */}
+      <div ref={box} className={`flex min-h-0 flex-1 ${phone ? 'flex-col' : 'flex-row gap-0 p-3'}`}>
+        {phone ? (
+          <>
+            {paneMap}
+            {handle}
+            {paneList}
+          </>
+        ) : (
+          <>
+            {paneList}
+            {handle}
+            {paneMap}
+          </>
+        )}
+      </div>
+    </div>
+  );
+}
+
+/**
+ * The strip between the map and the list: drag it to resize, or use the buttons to hide one of them completely
+ * (the strip stays, so either can be brought back) or to go back to the usual split.
+ */
+function PaneHandle({ vertical, share, onDrag, onDrop, onSet }: { vertical: boolean; share: number; onDrag: (x: number, y: number) => void; onDrop: () => void; onSet: (v: number | null) => void }) {
+  const [dragging, setDragging] = useState(false);
+  const mapGone = share <= 0.001;
+  const listGone = share >= 0.999;
+  const btn = 'grid h-8 w-8 place-items-center rounded-full text-ink-600 transition hover:bg-white hover:text-ink-900 disabled:opacity-35 disabled:hover:bg-transparent';
+  // The map is above (phone) or to the left (computer): hiding it moves the strip to that edge.
+  const HideMap = vertical ? ChevronsUp : ChevronsLeft;
+  const HideList = vertical ? ChevronsDown : ChevronsRight;
+  return (
+    <div className={`flex shrink-0 items-center gap-1 bg-sand-100 ${vertical ? 'h-10 flex-row px-2' : 'w-10 flex-col py-2'} ${vertical ? '' : 'mx-1 rounded-2xl'}`}>
+      <button onClick={() => onSet(0)} disabled={mapGone} aria-label="הסתרת המפה" title="הסתרת המפה" className={btn}>
+        <HideMap className="h-4 w-4" />
+      </button>
+      <div
+        role="separator"
+        aria-orientation={vertical ? 'horizontal' : 'vertical'}
+        aria-label="שינוי גודל המפה והרשימה"
+        title="גררו כדי לשנות את הגודל · לחיצה כפולה מחזירה לרגיל"
+        onPointerDown={(e) => {
+          e.preventDefault();
+          e.currentTarget.setPointerCapture(e.pointerId);
+          setDragging(true);
+        }}
+        onPointerMove={(e) => dragging && onDrag(e.clientX, e.clientY)}
+        onPointerUp={() => {
+          setDragging(false);
+          onDrop();
+        }}
+        onPointerCancel={() => setDragging(false)}
+        onDoubleClick={() => onSet(null)}
+        className={`group flex flex-1 touch-none items-center justify-center self-stretch ${vertical ? 'cursor-row-resize' : 'cursor-col-resize'}`}
+      >
+        <span className={`rounded-full transition ${vertical ? 'h-1.5 w-16' : 'h-16 w-1.5'} ${dragging ? 'bg-brand-500' : 'bg-sand-300 group-hover:bg-brand-400'}`} />
+      </div>
+      {(mapGone || listGone) && (
+        <button onClick={() => onSet(null)} aria-label="חזרה לגודל הרגיל" title="חזרה לגודל הרגיל" className={btn}>
+          <RotateCcw className="h-4 w-4" />
+        </button>
       )}
+      <button onClick={() => onSet(1)} disabled={listGone} aria-label="הסתרת הרשימה" title="הסתרת הרשימה" className={btn}>
+        <HideList className="h-4 w-4" />
+      </button>
     </div>
   );
 }
@@ -206,13 +290,8 @@ function NextStop({ plan, done, day }: { plan: DayPlan; done: string[]; day: num
         {hours && <p className="mt-2 text-[13px] text-ink-700">שעות: {hours}</p>}
         {p.note && <p className="mt-2 rounded-xl bg-amber-50 px-3 py-2 text-[13px] leading-relaxed text-amber-900">{p.note}</p>}
         {p.description && <p className="mt-2 line-clamp-3 text-[13px] leading-relaxed text-ink-500">{p.description}</p>}
-        <div className="mt-4 flex flex-wrap gap-2">
-          <a href={googleTo(p, m?.maps ?? null)} target="_blank" rel="noopener noreferrer" className="flex h-11 items-center gap-1.5 rounded-full bg-brand-500 px-5 text-[14px] font-bold text-white shadow-card hover:bg-brand-600">
-            <Navigation className="h-4 w-4" /> ניווט ב-Google Maps
-          </a>
-          <a href={wazeTo(p)} target="_blank" rel="noopener noreferrer" className="flex h-11 items-center gap-1.5 rounded-full bg-white px-4 text-[14px] font-bold text-ink-800 ring-1 ring-sand-300 hover:ring-ink-400">
-            Waze <ExternalLink className="h-3.5 w-3.5" />
-          </a>
+        <Navigate key={p.id} place={p} planned={leg?.mode ?? null} />
+        <div className="mt-3 flex flex-wrap gap-2">
           <button
             onClick={() => {
               setSelected(p.id);
@@ -364,4 +443,67 @@ function Emergency({ trip }: { trip: Trip }) {
 
 function Card({ children }: { children: React.ReactNode }) {
   return <section className="rounded-3xl bg-white p-4 shadow-card ring-1 ring-sand-200">{children}</section>;
+}
+
+const VIA: { id: 'drive' | 'walk' | 'transit'; label: string; icon: typeof Car }[] = [
+  { id: 'drive', label: 'רכב', icon: Car },
+  { id: 'walk', label: 'הליכה', icon: Footprints },
+  { id: 'transit', label: 'תחבורה ציבורית', icon: Bus },
+];
+
+/** How to get to the next stop, and the navigation app for it: public transport goes through Moovit. */
+function Navigate({ place: p, planned }: { place: Place; planned: DayLeg['mode'] | null }) {
+  const [via, setVia] = useState<'drive' | 'walk' | 'transit'>(planned === 'walk' || planned === 'transit' ? planned : 'drive');
+  const [moovitMissed, setMoovitMissed] = useState(false);
+  const openMoovit = () => {
+    setMoovitMissed(false);
+    // With the app installed the page goes to the background; if it does not, the app is not there.
+    window.setTimeout(() => !document.hidden && setMoovitMissed(true), 1600);
+    window.location.href = moovitTo(p);
+  };
+  const primary = 'flex h-11 items-center gap-1.5 rounded-full bg-brand-500 px-5 text-[14px] font-bold text-white shadow-card hover:bg-brand-600';
+  const second = 'flex h-11 items-center gap-1.5 rounded-full bg-white px-4 text-[14px] font-bold text-ink-800 ring-1 ring-sand-300 hover:ring-ink-400';
+  return (
+    <div className="mt-4">
+      <div className="flex gap-1 rounded-full bg-sand-100 p-1" role="group" aria-label="איך מגיעים">
+        {VIA.map((v) => (
+          <button key={v.id} onClick={() => { setVia(v.id); setMoovitMissed(false); }} aria-pressed={via === v.id} className={`flex h-9 flex-1 items-center justify-center gap-1.5 rounded-full px-2 text-[13px] font-bold transition ${via === v.id ? 'bg-white text-ink-900 shadow-card' : 'text-ink-500 hover:text-ink-800'}`}>
+            <v.icon className="h-3.5 w-3.5" /> <span className="truncate">{v.label}</span>
+          </button>
+        ))}
+      </div>
+      <div className="mt-2.5 flex flex-wrap gap-2">
+        {via === 'transit' ? (
+          <>
+            <button onClick={openMoovit} className={primary}>
+              <Navigation className="h-4 w-4" /> ניווט ב-Moovit
+            </button>
+            <a href={googleTo(p, 'transit')} target="_blank" rel="noopener noreferrer" className={second}>
+              Google Maps <ExternalLink className="h-3.5 w-3.5" />
+            </a>
+          </>
+        ) : (
+          <>
+            <a href={googleTo(p, via === 'walk' ? 'walking' : 'driving')} target="_blank" rel="noopener noreferrer" className={primary}>
+              <Navigation className="h-4 w-4" /> ניווט ב-Google Maps
+            </a>
+            {via === 'drive' && (
+              <a href={wazeTo(p)} target="_blank" rel="noopener noreferrer" className={second}>
+                Waze <ExternalLink className="h-3.5 w-3.5" />
+              </a>
+            )}
+          </>
+        )}
+      </div>
+      {via === 'transit' && moovitMissed && (
+        <p className="mt-2 rounded-xl bg-amber-50 px-3 py-2 text-[13px] leading-relaxed text-amber-900">
+          Moovit לא נפתח. אם האפליקציה לא מותקנת, אפשר להוריד אותה מ-
+          <a href="https://moovit.com/" target="_blank" rel="noopener noreferrer" className="font-bold underline">
+            האתר של Moovit
+          </a>
+          , או לנווט עם Google Maps.
+        </p>
+      )}
+    </div>
+  );
 }

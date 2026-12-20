@@ -952,7 +952,8 @@ export function MapView() {
       {ready && ends.map((e) => <EdgeArrow key={e.id} map={mapRef.current} at={e} label={e.name} road={byRoad(trip)} />)}
 
       {/* Legend */}
-      {(planDays.length > 1 || jewishOn) && pinned.length > spots.length && !drawing && !movingStay && (
+      {onTrip && <TripStopsLegend />}
+      {!onTrip && (planDays.length > 1 || jewishOn) && pinned.length > spots.length && !drawing && !movingStay && (
         <div className="absolute top-3 right-3 z-40 flex max-w-[calc(100%-5rem)] flex-wrap items-center gap-x-3 gap-y-1.5 rounded-3xl bg-white/95 p-1.5 text-[13px] font-medium text-ink-700 shadow-card backdrop-blur">
           {planDays.length > 1 && (
             // The days are the legend and the switch: one day at a time, or all of them.
@@ -1472,5 +1473,49 @@ function MapButton({ label, onClick, children }: { label: string; onClick: () =>
     >
       {children}
     </button>
+  );
+}
+
+/** In "I'm on the trip" the map's row is the stops of the day (the days are chosen above the screen): tap one to see it. */
+function TripStopsLegend() {
+  const trip = useApp((s) => s.trip);
+  const mode = useApp((s) => s.tripMode);
+  const selectedId = useApp((s) => s.selectedId);
+  const dispatch = useApp((s) => s.dispatch);
+  const setSelected = useApp((s) => s.setSelected);
+  if (!mode) return null;
+  const stops = (trip.days.find((d) => d.number === mode.day)?.stops ?? []).map((id) => trip.places[id]).filter(Boolean);
+  if (!stops.length) return null;
+  const color = dayColor(mode.day);
+  const all = () => {
+    setSelected(null);
+    dispatch({ type: 'focus_map', points: stops.map((p) => ({ lat: p.lat, lng: p.lng })) });
+  };
+  return (
+    <div className="scrollbar-none absolute top-3 right-3 z-40 flex max-w-[calc(100%-5rem)] items-center gap-1.5 overflow-x-auto rounded-3xl bg-white/95 p-1.5 shadow-card backdrop-blur" role="group" aria-label="תחנות היום">
+      <button onClick={all} className="h-7 shrink-0 rounded-full bg-ink-900 px-3 text-[13px] font-semibold text-white">
+        כל התחנות
+      </button>
+      {stops.map((p, i) => {
+        const on = selectedId === p.id;
+        const done = mode.done.includes(p.id);
+        return (
+          <button
+            key={p.id}
+            onClick={() => {
+              setSelected(p.id);
+              dispatch({ type: 'focus_map', points: [{ lat: p.lat, lng: p.lng }] });
+            }}
+            aria-pressed={on}
+            aria-label={`${i + 1}. ${p.name}${done ? ' (היינו)' : ''}`}
+            title={p.name}
+            className={`grid h-7 min-w-7 shrink-0 place-items-center rounded-full px-1 text-[13px] font-bold text-white transition ${on ? 'mx-0.5 ring-2 ring-ink-900 ring-offset-2' : done ? 'opacity-45 hover:opacity-100' : 'hover:opacity-100'}`}
+            style={{ background: color }}
+          >
+            {done ? '✓' : i + 1}
+          </button>
+        );
+      })}
+    </div>
   );
 }
