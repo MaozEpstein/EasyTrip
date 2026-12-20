@@ -219,12 +219,12 @@ function Browser(props: { items: Item[]; empty: string; filters?: boolean; rende
   );
   const filtering = Boolean(q || countries.length || styles.length);
   const current = shown.find((e) => e.id === picked) ?? shown[0] ?? null;
-  if (items.length === 0) return <div className="p-6 text-[14px] text-ink-500">{props.empty}</div>;
-
   // The chosen trip stays in view: in the phone's strip it slides to the middle.
+  // (Before the early return below: the list can go from empty to one trip, and hooks must be the same on every render.)
   useEffect(() => {
     chosenCard.current?.scrollIntoView({ block: 'nearest', inline: 'center', behavior: 'smooth' });
   }, [current?.id]);
+  if (items.length === 0) return <div className="p-6 text-[14px] text-ink-500">{props.empty}</div>;
   const imgs = current ? imagesOf(current.outline) : [];
   const totalStops = current ? current.outline.reduce((n, d) => n + d.stops.length, 0) : 0;
 
