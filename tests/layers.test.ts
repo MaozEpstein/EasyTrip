@@ -55,3 +55,30 @@ test('kosher: only the map\'s own kosher mark counts, never a vegan one, and the
   assert.match(items[0].note!, /לא נבדק/);
   assert.ok(OSM_FILTER.kosher.every((f) => f.includes('diet:kosher') && !f.includes('vegan')));
 });
+
+import { openNow } from '../shared/openNow';
+const at = (day: number, h: number, m = 0) => new Date(2026, 11, 20 + day, h, m); // 20 Dec 2026 is a Sunday
+test('open now: plain hours are read, and anything odd is "unknown", never a guess', () => {
+  assert.equal(openNow('Mo-Fr 09:00-18:00', at(1, 10)), true);
+  assert.equal(openNow('Mo-Fr 09:00-18:00', at(1, 19)), false);
+  assert.equal(openNow('Mo-Fr 09:00-18:00', at(0, 10)), false);
+  assert.equal(openNow('Mo-Th 09:00-20:00; Fr 09:00-14:00; Sa,Su off', at(5, 15)), false);
+  assert.equal(openNow('Mo-Su 10:00-12:00,14:00-18:00', at(2, 13)), false);
+  assert.equal(openNow('Mo-Su 10:00-12:00,14:00-18:00', at(2, 15)), true);
+  assert.equal(openNow('24/7', at(3, 3)), true);
+  assert.equal(openNow('Fr-Sa 20:00-02:00', at(6, 1)), true); // Saturday 01:00 is still Friday's night
+  assert.equal(openNow('Mo-Fr 09:00-18:00; PH off', at(1, 10)), true);
+  assert.equal(openNow('Apr-Oct Mo-Fr 09:00-18:00', at(1, 10)), null);
+  assert.equal(openNow('sunrise-sunset', at(1, 10)), null);
+  assert.equal(openNow(null), null);
+});
+
+import { applyCommand, emptyTrip } from '../shared/reducer';
+test('a place from a layer joins the chosen day as a stop', () => {
+  const place = { id: 'n_x', name: 'X', area: '', category: 'food' as const, description: '', durationMinutes: null, lat: 1, lng: 1, imageUrl: null, sourceUrl: null, status: 'suggested' as const, custom: true };
+  let trip = applyCommand(emptyTrip(), { type: 'set_trip', destination: 'פראג', daysCount: 2 } as never);
+  trip = applyCommand(trip, { type: 'show_suggestions', places: [place], replace: false });
+  trip = applyCommand(trip, { type: 'assign', placeId: 'n_x', day: 2 });
+  assert.equal(trip.places.n_x.status, 'in_trip');
+  assert.deepEqual(trip.days.find((d) => d.number === 2)?.stops, ['n_x']);
+});

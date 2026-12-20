@@ -52,6 +52,8 @@ export interface NearbyItem {
   note: string | null;
   /** A photo, where the source has one (the sights). */
   image?: string | null;
+  /** The map's own opening-hours line, kept raw so the browser can tell whether it is open right now. */
+  hours?: string | null;
 }
 
 /** The OpenStreetMap filter of each layer served by the map-data route (synagogues come from their own files). */
@@ -144,7 +146,7 @@ export function itemsOf(layer: Exclude<LayerId, 'jewish' | 'sights'>, elements: 
     const name = (t['name:he'] || t.name || t['name:en'] || t.brand || t.operator || '').trim().slice(0, 80);
     // A place to eat with no name is of no use; the others may stand without one.
     if ((layer === 'vegan' || layer === 'kosher') && !name) continue;
-    out.push({ id: `${layer}:${e.type[0]}${e.id}`, layer, name: name || FALLBACK_NAME[layer], lat, lng, note: noteOf(layer, t) });
+    out.push({ id: `${layer}:${e.type[0]}${e.id}`, layer, name: name || FALLBACK_NAME[layer], lat, lng, note: noteOf(layer, t), hours: t.opening_hours?.slice(0, 200) || null });
   }
   return out;
 }

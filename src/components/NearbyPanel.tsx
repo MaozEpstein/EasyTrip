@@ -1,6 +1,8 @@
-import { ChevronDown, Layers, LocateFixed, Navigation } from 'lucide-react';
+import { ChevronDown, Layers, LocateFixed, Navigation, Plus, Check } from 'lucide-react';
 import { useState } from 'react';
 import { GROUPS, LAYERS, layerOf, type LayerId } from '../../shared/layers';
+import { openNow } from '../../shared/openNow';
+import type { Category, Place } from '../../shared/types';
 import { kmLabel, useShownNearby, walkMinutes, type Shown } from '../lib/around';
 import { startLive } from '../lib/live';
 import { useApp } from '../store';
@@ -15,6 +17,9 @@ const walkTo = (p: { lat: number; lng: number }) => `https://www.google.com/maps
 export function NearbyPanel({ resting }: { resting: boolean }) {
   const [open, setOpen] = useState(false);
   const [more, setMore] = useState(false);
+  const [openOnly, setOpenOnly] = useState(false);
+  const day = useApp((s) => s.tripMode?.day ?? null);
+  const places = useApp((s) => s.trip.places);
   const on = useApp((s) => s.nearbyOn);
   const status = useApp((s) => s.nearbyStatus);
   const radius = useApp((s) => s.nearbyRadius);
@@ -26,7 +31,31 @@ export function NearbyPanel({ resting }: { resting: boolean }) {
   const shown = useShownNearby(at);
   const loading = on.some((l) => status[l] === 'loading');
   const failed = on.filter((l) => status[l] === 'error');
-  const list = more ? shown : shown.slice(0, 12);
+  const closedCount = openOnly ? shown.filter((i) => openNow(i.hours) === false).length : 0;
+  const visible = openOnly ? shown.filter((i) => openNow(i.hours) !== false) : shown;
+  const list = more ? visible : visible.slice(0, 12);
+  const addToDay = (i: Shown) => {
+    if (day === null) return;
+    const l = layerOf(i.layer)!;
+    const place: Place = {
+      id: `n_${i.id.replace(/[^a-z0-9]/gi, '_')}`,
+      name: i.name,
+      area: '',
+      category: CATEGORY[i.layer] ?? 'city',
+      description: `נוסף בטיול מהשכבה "${l.label}"${i.note ? `: ${i.note}` : ''}.`,
+      durationMinutes: null,
+      lat: i.lat,
+      lng: i.lng,
+      imageUrl: i.image ?? null,
+      sourceUrl: null,
+      status: 'suggested',
+      batch: Date.now(),
+      custom: true,
+    };
+    dispatch({ type: 'show_suggestions', places: [place], replace: false });
+    dispatch({ type: 'assign', placeId: place.id, day });
+  };
+  const inPlan = (i: Shown) => Object.values(places).some((p) => p.status === 'in_trip' && p.id === `n_${i.id.replace(/[^a-z0-9]/gi, '_')}`);
 
   return (
     <section className="rounded-3xl bg-white shadow-card ring-1 ring-sand-200" aria-label="מה בסביבה">
@@ -61,6 +90,10 @@ export function NearbyPanel({ resting }: { resting: boolean }) {
           )}
           {resting && <p className="rounded-xl bg-amber-50 px-3 py-2 text-[12.5px] leading-snug text-amber-900">היום שבת או חג: כדאי להישאר בטווח הליכה קצר מהלינה.</p>}
 
+          <label className="flex w-fit cursor-pointer items-center gap-2 text-[13px] font-semibold text-ink-700">
+            <input type="checkbox" checked={openOnly} onChange={(e) => setOpenOnly(e.target.checked)} className="h-4 w-4 accent-emerald-600" /> פתוח עכשיו בלבד
+          </label>
+
           {GROUPS.map((g) => (
             <div key={g.id}>
               <div className="mb-1.5 text-[12px] font-bold text-ink-400">{g.label}</div>
@@ -88,19 +121,20 @@ export function NearbyPanel({ resting }: { resting: boolean }) {
           {failed.length > 0 && <p className="text-[13px] text-coral-600">שירות המפות לא ענה עבור: {failed.map((f) => layerOf(f)?.label).join(', ')}. נסו שוב בעוד רגע.</p>}
           {on.length > 0 && !loading && at && shown.length === 0 && failed.length === 0 && <p className="text-[13px] text-ink-500">לא נמצא כלום בטווח הזה. מה שלא מופה ב-OpenStreetMap לא יופיע כאן, אפשר להגדיל את הרדיוס.</p>}
 
+          {openOnly && closedCount > 0 && <p className="text-[12px] text-ink-500">{closedCount} מקומות סגורים עכשיו הוסתרו. מקומות בלי שעות ידועות נשארים ברשימה.</p>}
           {list.length > 0 && (
             <ul className="divide-y divide-sand-100">
               {list.map((i) => (
-                <Row key={i.id} item={i} selected={sel === i.id} onShow={() => {
+                <Row key={i.id} item={i} selected={sel === i.id} added={inPlan(i)} onAdd={day !== null && ADDABLE.includes(i.layer) ? () => addToDay(i) : null} onShow={() => {
                   setNearbySel(i.id);
                   dispatch({ type: 'focus_map', points: [{ lat: i.lat, lng: i.lng }] });
                 }} />
               ))}
             </ul>
           )}
-          {shown.length > 12 && (
+          {visible.length > 12 && (
             <button onClick={() => setMore((m) => !m)} className="text-[13px] font-semibold text-brand-700 underline-offset-2 hover:underline">
-              {more ? 'הצג פחות' : `הצג עוד ${shown.length - 12}`}
+              {more ? 'הצג פחות' : `הצג עוד ${visible.length - 12}`}
             </button>
           )}
           {on.length > 0 && <p className="text-[11.5px] leading-snug text-ink-400">הנתונים מ-OpenStreetMap ומרשימות בתי הכנסת שלנו, ולא תמיד מעודכנים. שעות ופרטים כדאי לוודא במקום.</p>}
@@ -110,8 +144,13 @@ export function NearbyPanel({ resting }: { resting: boolean }) {
   );
 }
 
-function Row({ item, selected, onShow }: { item: Shown; selected: boolean; onShow: () => void }) {
+/** Layers whose places are worth a stop in the day. Parking, toilets and the like are not. */
+const ADDABLE: LayerId[] = ['vegan', 'kosher', 'sights', 'market', 'jewish', 'supermarket', 'playground'];
+const CATEGORY: Partial<Record<LayerId, Category>> = { vegan: 'food', kosher: 'food', sights: 'culture', jewish: 'culture', market: 'city', playground: 'city' };
+
+function Row({ item, selected, onShow, onAdd, added }: { item: Shown; selected: boolean; onShow: () => void; onAdd: (() => void) | null; added: boolean }) {
   const l = layerOf(item.layer)!;
+  const open = openNow(item.hours);
   return (
     <li className={`flex items-center gap-2.5 py-2 ${selected ? 'rounded-xl bg-sand-50' : ''}`}>
       <button onClick={onShow} className="flex min-w-0 flex-1 items-center gap-2.5 text-start">
@@ -125,10 +164,16 @@ function Row({ item, selected, onShow }: { item: Shown; selected: boolean; onSho
         <span className="min-w-0 flex-1">
           <span className="block truncate text-[14px] font-semibold text-ink-900">{item.name}</span>
           <span className="block truncate text-[12px] text-ink-500">
+            {open !== null && <b className={open ? 'text-emerald-700' : 'text-coral-600'}>{open ? 'פתוח עכשיו' : 'סגור עכשיו'} · </b>}
             {kmLabel(item.km)} · כ-{walkMinutes(item.km)} דק׳ הליכה{item.note ? ` · ${item.note}` : ''}
           </span>
         </span>
       </button>
+      {onAdd && (
+        <button onClick={onAdd} disabled={added} aria-label={added ? `${item.name} כבר בתוכנית היום` : `הוסף את ${item.name} לתוכנית היום`} title={added ? 'כבר בתוכנית היום' : 'הוסף לתוכנית היום'} className="grid h-9 w-9 shrink-0 place-items-center rounded-full text-emerald-700 ring-1 ring-emerald-200 hover:bg-emerald-50 disabled:opacity-60">
+          {added ? <Check className="h-4 w-4" /> : <Plus className="h-4 w-4" />}
+        </button>
+      )}
       <a href={walkTo(item)} target="_blank" rel="noopener noreferrer" aria-label={`ניווט ברגל אל ${item.name}`} title="ניווט ברגל" className="grid h-9 w-9 shrink-0 place-items-center rounded-full text-brand-700 ring-1 ring-brand-200 hover:bg-brand-50">
         <Navigation className="h-4 w-4" />
       </a>
