@@ -355,7 +355,9 @@ export function MapView() {
   // The days picked on purpose: none while everything (or the whole open chapter) shows.
   const poolDays = openChapter ? openChapter.days : planDays;
   const pickedDays = shownDays && shownDays.filter((d) => poolDays.includes(d)).length < poolDays.length ? shownDays.filter((d) => poolDays.includes(d)) : [];
-  const focusDay = shownDays?.length === 1 && trip.days.some((d) => d.number === shownDays[0]) ? shownDays[0] : null;
+  // The days in focus: one, or several picked together. None: the whole trip.
+  const focusSet = shownDays?.length === 1 ? (trip.days.some((d) => d.number === shownDays[0]) ? [shownDays[0]] : []) : pickedDays;
+  const inFocus = (d: number | undefined) => d !== undefined && focusSet.includes(d);
   // Each stage shows what it deals with; the rest would only cover it.
   const planning = trip.stage === 'attractions' || trip.stage === 'summary';
   const suggestionsOn = on('suggestions') && trip.stage === 'attractions';
@@ -366,7 +368,7 @@ export function MapView() {
   const basesOn = on('bases') && (bases.length > 1 || (!planning && !planDays.length));
 
   // --- The chapters seen together: a dashed link between neighbours with the way of travel on it
-  const showShapes = Boolean(chapters && !openChapter && focusDay === null);
+  const showShapes = Boolean(chapters && !openChapter && focusSet.length === 0);
   // A stop on the road, far from every base: alone on the map, its number says little, so it carries its name.
   const wayStops = useMemo(() => {
     const bases = trip.days.flatMap((d) => (d.base && d.base.lat !== null && d.base.lng !== null ? [{ lat: d.base.lat, lng: d.base.lng }] : []));
@@ -448,9 +450,9 @@ export function MapView() {
   useEffect(() => {
     if (!ready) return;
     const source = mapRef.current?.getSource('routes') as maplibregl.GeoJSONSource | undefined;
-    source?.setData({ type: 'FeatureCollection', features: !on('routes') ? [] : routes.filter((r) => planning || r.properties.day === focusDay).map((r) => ({ ...r, properties: { ...r.properties, quiet: focusDay !== null && r.properties.day !== focusDay } })) });
+    source?.setData({ type: 'FeatureCollection', features: !on('routes') ? [] : routes.filter((r) => planning || inFocus(r.properties.day)).map((r) => ({ ...r, properties: { ...r.properties, quiet: focusSet.length > 0 && !inFocus(r.properties.day) } })) });
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [ready, skin, routes, focusDay, planning, hiddenKey]);
+  }, [ready, skin, routes, focusSet.join(','), planning, hiddenKey]);
   useEffect(() => {
     if (!ready) return;
     const set = (id: string, features: unknown[]) =>
@@ -750,9 +752,9 @@ export function MapView() {
   // Raise the pin the user is looking at.
   useEffect(() => {
     for (const [id, entry] of markersRef.current) {
-      entry.el.style.zIndex = id === selectedId || id === hoveredId ? '30' : focusDay !== null && stopInfo.get(id)?.day === focusDay ? '20' : trip.stays[id] ? '15' : id.startsWith('base:') ? '5' : '10';
+      entry.el.style.zIndex = id === selectedId || id === hoveredId ? '30' : inFocus(stopInfo.get(id)?.day) ? '20' : trip.stays[id] ? '15' : id.startsWith('base:') ? '5' : '10';
     }
-  }, [hoveredId, selectedId, stopInfo, pinned, focusDay, trip.stays]);
+  }, [hoveredId, selectedId, stopInfo, pinned, focusSet.join(','), trip.stays]);
 
   // --- Camera ------------------------------------------------------------------
   const fit = (points: { lat: number; lng: number }[], singleZoom = 11.5) => {
@@ -774,11 +776,12 @@ export function MapView() {
     const sides = [plan.start, plan.end].flatMap((p) => (p && p.kind !== 'arrival' && p.kind !== 'departure' ? [{ lat: p.lat, lng: p.lng }] : []));
     return [...plan.stops, ...sides].map(({ lat, lng }) => ({ lat, lng }));
   };
-  const scene = focusDay !== null && ofDay(focusDay).length
-    ? ofDay(focusDay)
+  const focusPoints = focusSet.flatMap(ofDay);
+  const scene = focusPoints.length
+    ? focusPoints
     : [...visible.filter((p) => stopInfo.has(p.id) || suggestionsOn), ...stays.filter(stayOn), ...bases, ...spots, ...(trip.stage === 'skeleton' ? ends : [])].map(({ lat, lng }) => ({ lat, lng }));
   const looked = scene.length ? scene : ends.map(({ lat, lng }) => ({ lat, lng }));
-  const sceneKey = `${focusDay ?? ''}|${looked.map((p) => `${p.lat},${p.lng}`).sort().join('|')}`;
+  const sceneKey = `${focusSet.join(',')}|${looked.map((p) => `${p.lat},${p.lng}`).sort().join('|')}`;
   const look = () => {
     // A destination is a region, not a spot: keep its surroundings in view.
     if (looked.length) fit(looked, spots.length ? 7.5 : undefined);
@@ -846,9 +849,9 @@ export function MapView() {
         createPortal(
           selectedId !== p.id && (stopInfo.has(p.id) ? !on('stops') : !suggestionsOn) ? null : <Pin
             // Only the day in focus is told stop by stop; a dot carries the number of its day.
-            quiet={stopInfo.has(p.id) && stopInfo.get(p.id)!.day !== focusDay && selectedId !== p.id}
-            faded={focusDay !== null && stopInfo.has(p.id) && stopInfo.get(p.id)!.day !== focusDay}
-            named={focusDay === null && wayStops.has(p.id)}
+            quiet={stopInfo.has(p.id) && !inFocus(stopInfo.get(p.id)!.day) && selectedId !== p.id}
+            faded={focusSet.length > 0 && stopInfo.has(p.id) && !inFocus(stopInfo.get(p.id)!.day)}
+            named={focusSet.length === 0 && wayStops.has(p.id)}
             place={p}
             stop={stopInfo.get(p.id) ?? null}
             active={hoveredId === p.id || selectedId === p.id}
@@ -1111,7 +1114,7 @@ export function MapView() {
       )}
 
       {/* What the marks mean, while the whole trip is in view: a number alone does not say it is a day. */}
-      {focusDay === null && !selected && !selectedStay && stopInfo.size > 0 && on('stops') && (
+      {focusSet.length === 0 && !selected && !selectedStay && stopInfo.size > 0 && on('stops') && (
         <div dir="rtl" className="pointer-events-none absolute bottom-11 left-4 z-30 flex items-center gap-3 rounded-full bg-white/92 px-3 py-1.5 text-[12px] font-medium text-ink-700 shadow-card ring-1 ring-sand-200 backdrop-blur short:hidden">
           <span className="flex items-center gap-1.5"><span className="grid h-[18px] min-w-[18px] place-items-center rounded-full text-[11px] font-bold text-white" style={{ background: dayColor(1) }}>1</span>המספר והצבע: היום בטיול</span>
           {on('routes') && <span className="flex items-center gap-1.5"><svg width="26" height="6" aria-hidden><line x1="2" y1="3" x2="24" y2="3" stroke={dayColor(1)} strokeWidth="3" strokeLinecap="round" strokeDasharray="0.5 5.5" /></svg>מסלול היום</span>}
