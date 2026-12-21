@@ -1,0 +1,960 @@
+{
+  "title": "שירה גפן - טיול מלא",
+  "description": "שבוע בגאורגיה, 12 עד 18 באפריל 2027, על בסיס השלד: טביליסי, בורג׳ומי, קוטאיסי ושבת בבתומי. באותו סגנון של שני טיולי גאורגיה הקודמים, עם הרבה פחות נסיעות: ג׳יפים ובריכות גופרית בבורג׳ומי, מערת פרומיתיאוס, הקניונים מרטווילי ואוקצה, הגן הבוטני, שבת מול הים השחור ורכבל מעל בתומי. שומרי שבת וכשרות. נבנה ב-21.12.2026 ונבדק מול מקורות של 2026.",
+  "builtAt": "2026-12-21",
+  "countries": [
+    "גאורגיה"
+  ],
+  "styles": [
+    "family",
+    "nature",
+    "adventure",
+    "culture",
+    "car",
+    "shabbat"
+  ],
+  "trip": {
+    "destination": "גאורגיה",
+    "title": "שירה גפן - טיול מלא",
+    "daysCount": 7,
+    "preferences": {
+      "party": "family",
+      "pace": "balanced",
+      "transport": "car",
+      "carDays": null,
+      "interests": [
+        "nature",
+        "adventure",
+        "culture"
+      ],
+      "diet": "kosher",
+      "budget": null
+    },
+    "days": [
+      {
+        "number": 1,
+        "title": "טביליסי מלמעלה, ג׳וורי בדרך, וערב בבורג׳ומי",
+        "stops": [
+          "sf_cable",
+          "sf_old",
+          "sf_lunch1",
+          "sf_jvari",
+          "sf_bpark_eve"
+        ],
+        "base": {
+          "name": "בורג׳ומי",
+          "searchArea": "Borjomi, Georgia",
+          "lat": 41.8395,
+          "lng": 43.3917
+        },
+        "nightSeparate": false,
+        "nightSkipped": false,
+        "startTime": "09:00"
+      },
+      {
+        "number": 2,
+        "title": "בורג׳ומי: ג׳יפים בהרים ובריכות הגופרית ביער",
+        "stops": [
+          "sf_jeep",
+          "sf_pools",
+          "sf_raft"
+        ],
+        "base": {
+          "name": "בורג׳ומי",
+          "searchArea": "Borjomi, Georgia",
+          "lat": 41.8395,
+          "lng": 43.3917
+        },
+        "nightSeparate": false,
+        "nightSkipped": false,
+        "startTime": "09:00"
+      },
+      {
+        "number": 3,
+        "title": "לקוטאיסי: השוק, מערת פרומיתיאוס ובית הכנסת",
+        "stops": [
+          "sf_bazaar",
+          "sf_prom",
+          "sf_ksyn",
+          "sf_kcenter"
+        ],
+        "base": {
+          "name": "קוטאיסי",
+          "searchArea": "Kutaisi, Georgia",
+          "lat": 42.2679,
+          "lng": 42.6946
+        },
+        "nightSeparate": false,
+        "nightSkipped": false,
+        "startTime": "08:30"
+      },
+      {
+        "number": 4,
+        "title": "יום הקניונים: מרטווילי ואוקצה",
+        "stops": [
+          "sf_mart",
+          "sf_okatse",
+          "sf_kinchkha"
+        ],
+        "base": {
+          "name": "קוטאיסי",
+          "searchArea": "Kutaisi, Georgia",
+          "lat": 42.2679,
+          "lng": 42.6946
+        },
+        "nightSeparate": false,
+        "nightSkipped": false,
+        "startTime": "08:45"
+      },
+      {
+        "number": 5,
+        "title": "הגן הבוטני, ובתומי לפני כניסת שבת",
+        "stops": [
+          "sf_botanic",
+          "sf_shop",
+          "sf_blvd_fri"
+        ],
+        "base": {
+          "name": "בתומי",
+          "searchArea": "Batumi, Georgia",
+          "lat": 41.649,
+          "lng": 41.6385
+        },
+        "nightSeparate": false,
+        "nightSkipped": false,
+        "startTime": "08:30"
+      },
+      {
+        "number": 6,
+        "title": "שבת בבתומי: בית הכנסת, העיר העתיקה והטיילת",
+        "stops": [
+          "sf_bsyn",
+          "sf_oldbat",
+          "sf_blvd",
+          "sf_fountains"
+        ],
+        "base": {
+          "name": "בתומי",
+          "searchArea": "Batumi, Georgia",
+          "lat": 41.649,
+          "lng": 41.6385
+        },
+        "nightSeparate": false,
+        "nightSkipped": false,
+        "startTime": "09:00"
+      },
+      {
+        "number": 7,
+        "title": "בתומי מלמעלה, מבצר גוניו וטיסה הביתה",
+        "stops": [
+          "sf_makh",
+          "sf_argo",
+          "sf_lunch7",
+          "sf_gonio"
+        ],
+        "base": {
+          "name": "בתומי",
+          "searchArea": "Batumi, Georgia",
+          "lat": 41.649,
+          "lng": 41.6385
+        },
+        "nightSeparate": false,
+        "nightSkipped": true,
+        "startTime": "08:30"
+      }
+    ],
+    "places": {
+      "sf_cable": {
+        "id": "sf_cable",
+        "name": "רכבל נריקלה ופסל אמא גאורגיה",
+        "area": "טביליסי",
+        "description": "רכבל שחוצה את הנהר מעל גגות העיר העתיקה, ומלמעלה כל טביליסי פרושה: הנהר, המרחצאות והפסל שמשקיף על העיר.",
+        "durationMinutes": 60,
+        "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/45/Tbilisi_IMG_8846_1920.jpg/960px-Tbilisi_IMG_8846_1920.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+        "sourceUrl": "https://www.inyourpocket.com/georgia/tbilisi/articles/top-attractions-in-tbilisi",
+        "status": "in_trip",
+        "lookup": "Narikala",
+        "category": "city",
+        "lat": 41.69002,
+        "lng": 44.809,
+        "note": "פתיחה טובה אחרי טיסת לילה: כמעט בלי הליכה והרבה נוף. לפי מדריך מ-2026 המבצר עצמו סגור לשיפוצים, והרכבל והפסל פתוחים. כ-6 דקות הליכה מהתחנה העליונה אל הפסל. מחיר הרכבל לא אומת.",
+        "priority": "must"
+      },
+      "sf_old": {
+        "id": "sf_old",
+        "name": "העיר העתיקה ובית הכנסת הגדול",
+        "area": "טביליסי",
+        "description": "סמטאות עם מרפסות עץ מגולפות, כיפות הלבנים של מרחצאות הגופרית, ובית הכנסת הגדול שפועל עד היום בנוסח יהודי גאורגיה.",
+        "durationMinutes": 75,
+        "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/09/%E1%83%97%E1%83%91%E1%83%98%E1%83%9A%E1%83%98%E1%83%A1%E1%83%98%E1%83%A1_%E1%83%93%E1%83%98%E1%83%93%E1%83%98_%E1%83%A1%E1%83%98%E1%83%9C%E1%83%90%E1%83%92%E1%83%9D%E1%83%92%E1%83%90.jpg/960px-%E1%83%97%E1%83%91%E1%83%98%E1%83%9A%E1%83%98%E1%83%A1%E1%83%98%E1%83%A1_%E1%83%93%E1%83%98%E1%83%93%E1%83%98_%E1%83%A1%E1%83%98%E1%83%9C%E1%83%90%E1%83%92%E1%83%9D%E1%83%92%E1%83%90.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+        "sourceUrl": "https://www.totallyjewishtravel.com/Synagogues-TE23003-great_synagogue_tbilisi-shul-tbilisi_georgia-Minyan.html",
+        "status": "in_trip",
+        "lookup": "Great Synagogue (Tbilisi)",
+        "category": "city",
+        "lat": 41.68999,
+        "lng": 44.80727,
+        "note": "יורדים ברגל מהרכבל דרך רובע המרחצאות אל בית הכנסת, הכול בתוך כקילומטר. בית הכנסת פתוח למבקרים מחוץ לשעות התפילה לפי מקור לא רשמי, ומקובל להשאיר צדקה קטנה.",
+        "priority": "must"
+      },
+      "sf_lunch1": {
+        "id": "sf_lunch1",
+        "name": "ארוחת צהריים כשרה ליד בית הכנסת",
+        "area": "טביליסי",
+        "description": "הארוחה הכשרה האחרונה במסעדה עד בתומי: בסמוך לבית הכנסת ולבית חב״ד יש כמה מסעדות כשרות.",
+        "durationMinutes": 60,
+        "imageUrl": null,
+        "sourceUrl": "https://chabadtbilisi.ge/en/faq/",
+        "status": "in_trip",
+        "lookup": null,
+        "category": "food",
+        "lat": 41.69307,
+        "lng": 44.80494,
+        "note": "לפי אתר חב״ד טביליסי ורשימות הכשרות פועלות באזור מסעדת מנדי׳ס של חב״ד ועוד כמה מסעדות כשרות (קינג דיוויד, שלום עליכם). לוודא מראש שעות ותעודה. הנקודה היא בית חב״ד ברחוב קוטה אפחזי, והמיקום של המסעדה עצמה מקורב. כאן גם מצטיידים באוכל לשלושת הימים בבורג׳ומי ובקוטאיסי.",
+        "approximate": true,
+        "eats": {
+          "kosher": true
+        },
+        "anchor": true
+      },
+      "sf_jvari": {
+        "id": "sf_jvari",
+        "name": "תצפית ג׳וורי על מפגש הנהרות",
+        "area": "מצחטה",
+        "description": "מראש הגבעה רואים את שני הנהרות, הארגווי והמטקווארי, מתחברים מתחת לעיר העתיקה מצחטה. מהתצפיות המפורסמות בגאורגיה.",
+        "durationMinutes": 30,
+        "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/47/Georgia_Jvari_monastery_IMG_9345_2070.jpg/960px-Georgia_Jvari_monastery_IMG_9345_2070.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+        "sourceUrl": "https://en.wikipedia.org/wiki/Jvari_(monastery)",
+        "status": "in_trip",
+        "lookup": "Jvari (monastery)",
+        "category": "nature",
+        "lat": 41.83834,
+        "lng": 44.73353,
+        "note": "נמצא ממש על הדרך מטביליסי מערבה, כרבע שעה מהכביש המהיר, ולכן כמעט לא מוסיף נסיעה. עולים ברכב עד החניה. התצפית היא מהרחבה שבחוץ."
+      },
+      "sf_upl": {
+        "id": "sf_upl",
+        "name": "עיר המערות אופליסציחה",
+        "area": "גורי",
+        "description": "עיר שלמה חצובה בסלע מעל הנהר, בת 3,000 שנה: רחובות, אולמות, תיאטרון ומנהרת מילוט, הכול מאבן אחת.",
+        "durationMinutes": 75,
+        "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3f/Middle_ages_Basilica_on_the_top_of_the_cave%2C_Uplistsikhe_20230920_%28II%29.jpg/960px-Middle_ages_Basilica_on_the_top_of_the_cave%2C_Uplistsikhe_20230920_%28II%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+        "sourceUrl": "https://wander-lush.org/uplistsikhe-cave-town-guide/",
+        "status": "suggested",
+        "lookup": "Uplistsikhe",
+        "category": "culture",
+        "lat": 41.96684,
+        "lng": 44.20767,
+        "note": "חלופה למי שמוותר על חצי היום בטביליסי: לפי חישוב המסלול העצירה מוסיפה כשעתיים נסיעה ליום, ולכן היא לא במסלול. עד 15 באפריל פתוח 10:00–17:00 לפי המדריכים. 15 לארי למבוגר, עד גיל 6 חינם. סלע חשוף וחלק עם מדרגות תלולות: נעליים עם אחיזה.",
+        "entry": {
+          "last": null,
+          "closes": "17:00",
+          "season": null,
+          "source": "https://wander-lush.org/uplistsikhe-cave-town-guide/",
+          "confirmed": false
+        },
+        "backupDay": 1
+      },
+      "sf_bpark_eve": {
+        "id": "sf_bpark_eve",
+        "name": "ערב בבורג׳ומי: הפארק ומעיין המים המינרליים",
+        "area": "בורג׳ומי",
+        "description": "הליכת ערב קצרה בערוץ המיוער של הפארק המרכזי, וטעימה מהברז של המעיין שממנו יוצאים המים המפורסמים.",
+        "durationMinutes": 60,
+        "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6a/Panorama_of_Borjomi_from_the_cable_car.jpg/960px-Panorama_of_Borjomi_from_the_cable_car.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+        "sourceUrl": "https://www.lonelyplanet.com/points-of-interest/borjomi-central-park/1135044",
+        "status": "in_trip",
+        "lookup": "Borjomi Central Park",
+        "category": "nature",
+        "lat": 41.83222,
+        "lng": 43.39367,
+        "note": "הטיול הלילי של יום שני. שעות הפארק סותרות בין המקורות (עד 18:00, עד 20:00 או כל הזמן), וכניסה 5 לארי או חינם: לשאול במלון. אם הפארק סגור, מטיילים ברחוב המדרחוב שמוביל אליו. המים חמימים ומלוחים, וזה חלק מהחוויה.",
+        "evening": true
+      },
+      "sf_jeep": {
+        "id": "sf_jeep",
+        "name": "טיול ג׳יפים בהרים שמעל בורג׳ומי",
+        "area": "בורג׳ומי",
+        "description": "שלוש שעות ברכבי שטח אל ההרים שמעל העיירה: יערות, כרי מרעה ונופים מגובה רב.",
+        "durationMinutes": 180,
+        "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6a/Panorama_of_Borjomi_from_the_cable_car.jpg/960px-Panorama_of_Borjomi_from_the_cable_car.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+        "sourceUrl": null,
+        "status": "in_trip",
+        "lookup": "Borjomi",
+        "category": "nature",
+        "lat": 41.842,
+        "lng": 43.392,
+        "note": "יוצאים מבורג׳ומי עצמה, בלי נסיעה מקדימה. באמצע אפריל הגבהים עוד מושלגים: לסכם עם המפעיל עד לאן מגיעים בפועל, ולהתלבש חם. בבוקר הראות בדרך כלל טובה יותר. מיקום נקודת היציאה מקורב.",
+        "approximate": true,
+        "anchor": true,
+        "priority": "must"
+      },
+      "sf_pools": {
+        "id": "sf_pools",
+        "name": "ההליכה בפארק אל בריכות הגופרית החמות",
+        "area": "בורג׳ומי",
+        "description": "שביל לאורך הנחל בתוך היער, ובסופו בריכות של מי גופרית חמימים באמצע קרחת יער. הולכים, טובלים וחוזרים.",
+        "durationMinutes": 180,
+        "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/32/Borjomi_mountains.jpg/960px-Borjomi_mountains.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+        "sourceUrl": "https://georgia.travel/borjomi-sulfur-pools",
+        "status": "in_trip",
+        "lookup": "Borjomi Central Park",
+        "category": "nature",
+        "lat": 41.83222,
+        "lng": 43.39367,
+        "note": "כשעה הליכה לכל כיוון, ובדרך חזרה יש עלייה (ב-2018 סיימנו אותה באוטובוס). המים פושרים-חמימים, 26 עד 34 מעלות לפי הסקירות, ולא רותחים. להביא בגד ים, מגבת וכפכפים. כניסה לבריכות 5 עד 10 לארי לפי המקורות, שעות לפי מדריך אחד 07:00–20:00. כמעט אין אוכל בדרך. הנקודה היא כניסת הפארק.",
+        "approximate": true,
+        "priority": "must"
+      },
+      "sf_raft": {
+        "id": "sf_raft",
+        "name": "רפטינג על נהר המטקווארי",
+        "area": "צ׳יטחווי, ליד בורג׳ומי",
+        "description": "שיט בסירות גומי בקטע של 14 ק״מ בערוץ הנהר, מצ׳יטחווי עד בורג׳ומי, כשעה וחצי, בדרגת קושי בינונית.",
+        "durationMinutes": 100,
+        "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f7/Chitakhevi%2C_Georgia_-_panoramio.jpg/960px-Chitakhevi%2C_Georgia_-_panoramio.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "sourceUrl": "https://georgia.travel/rafting-chitakhevi-borjomi",
+        "status": "in_trip",
+        "lookup": "Chitakhevi",
+        "category": "nature",
+        "lat": 41.79,
+        "lng": 43.3,
+        "note": "אם נספיק ואם המים מאפשרים: אפריל הוא תחילת העונה, והמים גבוהים וקרים מהפשרת השלגים. גיל המינימום סותר בין מקורות. כ-80 לארי לאדם, עד 6 בסירה. לתאם מראש, ולהחליט בבוקר לפי מזג האוויר.",
+        "priority": "spare"
+      },
+      "sf_rabati": {
+        "id": "sf_rabati",
+        "name": "מבצר רבאטי ובית הכנסת העתיק של אחלציחה",
+        "area": "אחלציחה",
+        "description": "מבצר ענק ומשוחזר עם חומות, מגדלים וחצרות, ולידו הרובע היהודי הישן עם בית כנסת מהמאה ה-19.",
+        "durationMinutes": 150,
+        "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d1/Castell_de_Rabati_%28cropped%29.jpg/960px-Castell_de_Rabati_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+        "sourceUrl": "https://wander-lush.org/rabati-castle-akhaltsikhe/",
+        "status": "suggested",
+        "lookup": "Rabati Castle",
+        "category": "culture",
+        "lat": 41.6425,
+        "lng": 42.976,
+        "note": "חלופה ליום גשום או אם הג׳יפים מתבטלים: כ-50 דקות נסיעה לכל כיוון, ולכן רק במקום משהו ולא בנוסף. את פתיחת בית הכנסת צריך לתאם מראש.",
+        "backupDay": 2
+      },
+      "sf_horse": {
+        "id": "sf_horse",
+        "name": "רכיבה על סוסים בשולי הפארק הלאומי",
+        "area": "בורג׳ומי",
+        "description": "רכיבה בשבילי היער שבשולי הפארק הלאומי בורג׳ומי-חרגאולי.",
+        "durationMinutes": 60,
+        "imageUrl": null,
+        "sourceUrl": null,
+        "status": "suggested",
+        "lookup": "Borjomi-Kharagauli National Park",
+        "category": "nature",
+        "lat": 41.835,
+        "lng": 43.375,
+        "note": "חלופה לרפטינג למי שלא יורד לנהר. כ-120 לארי לרוכב לשעה לפי מחירון קיץ 2026, ופעילות באפריל לא אומתה.",
+        "backupDay": 2
+      },
+      "sf_bazaar": {
+        "id": "sf_bazaar",
+        "name": "השוק של קוטאיסי",
+        "area": "קוטאיסי",
+        "description": "השוק המרכזי של העיר: ערימות של תבלינים, גבינות, צ׳ורצ׳חלה, פירות וירקות, ותבליט ענק על הקיר בכניסה.",
+        "durationMinutes": 60,
+        "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/40/Downtown_Kutaisi_%26_White_Bridge_as_seen_from_Mt_Gora_%28August_2011%29-cropped.jpg/960px-Downtown_Kutaisi_%26_White_Bridge_as_seen_from_Mt_Gora_%28August_2011%29-cropped.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+        "sourceUrl": "https://georgia.travel/markets/kutaisi-green-bazaar",
+        "status": "in_trip",
+        "lookup": "Kutaisi",
+        "category": "city",
+        "lat": 42.27211,
+        "lng": 42.70155,
+        "note": "מגיעים אליו ישר מהדרך, לפני הצהריים, כשהוא הכי חי. מקום טוב לקנות פירות, ירקות ואגוזים להמשך. בחלק מהדוכנים תלוי בשר בחוץ.",
+        "priority": "must"
+      },
+      "sf_prom": {
+        "id": "sf_prom",
+        "name": "מערת פרומיתיאוס",
+        "area": "צקלטובו",
+        "description": "מערת נטיפים ענקית: קילומטר וחצי של אולמות עם נטיפים, זקיפים ו״מפלים״ של אבן בתאורה צבעונית, ובסוף אפשרות לשייט קצר בנהר התת-קרקעי.",
+        "durationMinutes": 105,
+        "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/62/2014_Imeretia%2C_Jaskinia_Prometeusza_%2816%29.jpg/960px-2014_Imeretia%2C_Jaskinia_Prometeusza_%2816%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+        "sourceUrl": "https://apa.gov.ge/en/eco-tourism/servisebi-da-tarifebi/Prometheuscave",
+        "status": "in_trip",
+        "lookup": "Prometheus Cave",
+        "category": "nature",
+        "lat": 42.37563,
+        "lng": 42.59793,
+        "note": "כחצי שעה מקוטאיסי. לפי רשות האזורים המוגנים פתוח כל יום 10:00–17:00 (אתרים אחרים: עד 18:00), וכניסה אחרונה כשעה לפני הסגירה. כ-23 עד 25 לארי למבוגר. השייט בתשלום נוסף ולא פועל כשמפלס המים עולה: ב-2018 הוא נסגר לנו בגלל הגשם. בפנים כ-14 מעלות כל השנה: להביא שכבה.",
+        "anchor": true,
+        "priority": "must",
+        "entry": {
+          "last": "16:00",
+          "closes": "17:00",
+          "season": null,
+          "source": "https://apa.gov.ge/en/eco-tourism/servisebi-da-tarifebi/Prometheuscave",
+          "confirmed": false
+        }
+      },
+      "sf_ksyn": {
+        "id": "sf_ksyn",
+        "name": "בית הכנסת של קוטאיסי והרובע היהודי",
+        "area": "קוטאיסי",
+        "description": "בית כנסת מרשים מ-1886 עם חזית אבן סימטרית ופנים מצויר, ברחוב שבו עמדו שלושה בתי כנסת.",
+        "durationMinutes": 45,
+        "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/48/2014_Kutaisi%2C_Wielka_Synagoga_%2801%29.jpg/960px-2014_Kutaisi%2C_Wielka_Synagoga_%2801%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+        "sourceUrl": "https://georgia.travel/kutaisi-synagogue",
+        "status": "in_trip",
+        "lookup": "Kutaisi Synagogue",
+        "category": "culture",
+        "lat": 42.2741,
+        "lng": 42.70915,
+        "note": "לפי המדריכים צריך לתאם מראש: מרכז המידע לתיירים מתקשר לשמש שפותח את הדלת. ב-2018 התפללנו כאן ערבית.",
+        "entry": {
+          "last": null,
+          "closes": null,
+          "season": null,
+          "source": "https://georgia.travel/kutaisi-synagogue",
+          "confirmed": false
+        }
+      },
+      "sf_kcenter": {
+        "id": "sf_kcenter",
+        "name": "ערב במרכז קוטאיסי: הגשר הלבן ומזרקת קולכיס",
+        "area": "קוטאיסי",
+        "description": "הליכה קצרה בין המזרקה עם פסלוני הזהב, הגשר הלבן מעל הריוני והפארק המרכזי.",
+        "durationMinutes": 45,
+        "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ea/2014_Kutaisi%2C_Dzie%C5%84_Niepodleg%C5%82o%C5%9Bci_Gruzji_%2842%29.jpg/960px-2014_Kutaisi%2C_Dzie%C5%84_Niepodleg%C5%82o%C5%9Bci_Gruzji_%2842%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "sourceUrl": null,
+        "status": "in_trip",
+        "lookup": "Colchis Fountain",
+        "category": "city",
+        "lat": 42.271,
+        "lng": 42.704,
+        "note": "אם נשאר כוח: הכול במרחק הליכה מבית הכנסת ומהשוק, בלי נסיעה.",
+        "priority": "spare",
+        "evening": true,
+        "approximate": true
+      },
+      "sf_sataplia": {
+        "id": "sf_sataplia",
+        "name": "שמורת סטפליה: עקבות דינוזאורים ומרפסת זכוכית",
+        "area": "קוטאיסי",
+        "description": "עקבות דינוזאורים אמיתיות בסלע, מערת נטיפים קטנה ומרפסת תצפית מזכוכית מעל העיר.",
+        "durationMinutes": 90,
+        "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bc/Sataplia._Dinosaur%27s_prints_%28Photo_A._Muhranoff%2C_2011%29.jpg/960px-Sataplia._Dinosaur%27s_prints_%28Photo_A._Muhranoff%2C_2011%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+        "sourceUrl": "https://tskaltubo.gov.ge/en/turizmi/",
+        "status": "suggested",
+        "lookup": "Sataplia Nature Reserve",
+        "category": "nature",
+        "lat": 42.31889,
+        "lng": 42.66947,
+        "note": "חלופה קצרה וקרובה למערת פרומיתיאוס, כרבע שעה מקוטאיסי: מתאימה אם מגיעים מאוחר או אם יש ילדים קטנים. לפי עיריית צקלטובו פתוח 10:00–17:30 וסגור בימי שני, 17.25 לארי למבקרים מחו״ל, הדרכה כלולה. על מרפסת הזכוכית לא עולים בגשם.",
+        "backupDay": 3,
+        "entry": {
+          "last": null,
+          "closes": "17:30",
+          "season": null,
+          "source": "https://tskaltubo.gov.ge/en/turizmi/",
+          "confirmed": false
+        }
+      },
+      "sf_mart": {
+        "id": "sf_mart",
+        "name": "קניון מרטווילי: שייט בסירות והליכה בין המפלים",
+        "area": "מרטווילי",
+        "description": "קניון ירוק עם מים בצבע טורקיז: שטים בסירות גומי בין קירות הסלע, ואחר כך הולכים על גשרים ומרפסות מעל המפלים.",
+        "durationMinutes": 120,
+        "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c5/Martvili_29.jpg/960px-Martvili_29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+        "sourceUrl": "https://apa.gov.ge/en/eco-tourism/servisebi-da-tarifebi/martvilis-kanioni",
+        "status": "in_trip",
+        "lookup": "Martvili Canyon",
+        "category": "nature",
+        "lat": 42.45843,
+        "lng": 42.37288,
+        "note": "להגיע לפתיחה ב-10:00, לפני האוטובוסים. לפי רשות האזורים המוגנים פתוח כל יום 10:00–21:00, ואתרים אחרים כותבים עד 17:00–18:00 בחורף: לבדוק. כניסה כ-20 לארי והשייט כ-20 נוספים. מתחת לגיל 5 או מתחת למטר לא עולים לסירה. השייט נסגר כשהמים גבוהים. טלפונים ומצלמות בשקית אטומה: ב-2018 טבע לנו כאן רחפן.",
+        "anchor": true,
+        "priority": "must",
+        "entry": {
+          "last": null,
+          "closes": "18:00",
+          "season": null,
+          "source": "https://apa.gov.ge/en/eco-tourism/servisebi-da-tarifebi/martvilis-kanioni",
+          "confirmed": false
+        }
+      },
+      "sf_okatse": {
+        "id": "sf_okatse",
+        "name": "קניון אוקצה: השביל התלוי מעל התהום",
+        "area": "אוקצה",
+        "description": "שביל מתכת שתלוי על קיר הקניון בגובה של עשרות מטרים, ובסופו מרפסת תצפית שיוצאת אל האוויר.",
+        "durationMinutes": 120,
+        "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/93/Okatse11.jpg/960px-Okatse11.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+        "sourceUrl": "https://eurasia.travel/georgia/kutaisi/okatse-canyon/",
+        "status": "in_trip",
+        "lookup": "Okatse Canyon",
+        "category": "nature",
+        "lat": 42.45187,
+        "lng": 42.54984,
+        "note": "ממרכז המבקרים אל תחילת השביל יש כ-2 ק״מ: אפשר ללכת ברגל או לשלם לג׳יפים מקומיים, כמו שעשינו ב-2018. הכרטיס נקנה במרכז המבקרים בלבד. לפי המדריכים פתוח שלישי עד ראשון 10:00–18:00 וסגור בימי שני, 17.5 עד 20 לארי. ההליכה אפשרית גם בגשם קל, אבל חלקה.",
+        "anchor": true,
+        "priority": "must",
+        "entry": {
+          "last": "17:00",
+          "closes": "18:00",
+          "season": null,
+          "source": "https://eurasia.travel/georgia/kutaisi/okatse-canyon/",
+          "confirmed": false
+        }
+      },
+      "sf_kinchkha": {
+        "id": "sf_kinchkha",
+        "name": "מפל קינצ׳חה",
+        "area": "ליד אוקצה",
+        "description": "אחד המפלים הגבוהים בגאורגיה, נופל בשתי מדרגות מצוק סלע אל בריכה, כ-5 ק״מ מצפון לקניון אוקצה.",
+        "durationMinutes": 45,
+        "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3b/Kinchkha_18.jpg/960px-Kinchkha_18.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+        "sourceUrl": "https://apa.gov.ge/en/eco-tourism/servisebi-da-tarifebi/okaces-chanchqeri",
+        "status": "in_trip",
+        "lookup": "Kinchkha Waterfall Natural Monument",
+        "category": "nature",
+        "lat": 42.4957,
+        "lng": 42.55019,
+        "note": "אם נספיק: עוד כרבע שעה נסיעה מאוקצה, ובאביב הזרימה בשיאה. לפי רשות האזורים המוגנים 10:00–18:00, 20 לארי למבקר מחו״ל. אם מתעייפים, מוותרים וחוזרים לקוטאיסי.",
+        "priority": "spare",
+        "entry": {
+          "last": null,
+          "closes": "18:00",
+          "season": null,
+          "source": "https://apa.gov.ge/en/eco-tourism/servisebi-da-tarifebi/okaces-chanchqeri",
+          "confirmed": false
+        }
+      },
+      "sf_botanic": {
+        "id": "sf_botanic",
+        "name": "הגן הבוטני של בתומי",
+        "area": "הכף הירוק, מצפון לבתומי",
+        "description": "גן ענק על צוק מעל הים השחור: שבילים בין יערות במבוק, מגנוליות ועצים מכל העולם, עם תצפיות אל הים בכל פנייה.",
+        "durationMinutes": 120,
+        "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d5/Batumi%2C_Georgia_%E2%80%94_Botanical_Garden.jpg/960px-Batumi%2C_Georgia_%E2%80%94_Botanical_Garden.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+        "sourceUrl": "https://wander-lush.org/batumi-botanical-garden/",
+        "status": "in_trip",
+        "lookup": "Batumi Botanical Garden",
+        "category": "nature",
+        "lat": 41.70139,
+        "lng": 41.71988,
+        "note": "נמצא על הדרך מקוטאיסי, 9 ק״מ לפני בתומי, ולכן לא מוסיף נסיעה. אפריל הוא שיא הפריחה. כ-20 לארי למבוגר, קופה בכניסה בלבד. הגן תלול: יש רכב חשמלי בתשלום (כ-10 לארי לכיוון) למי שקשה לו. שעות: 09:00 עד 17:30 או 18:00 לפי המקורות. יוצאים עד 13:30 כדי להתארגן לשבת בנחת.",
+        "anchor": true,
+        "priority": "must",
+        "entry": {
+          "last": null,
+          "closes": "17:30",
+          "season": null,
+          "source": "https://wander-lush.org/batumi-botanical-garden/",
+          "confirmed": false
+        }
+      },
+      "sf_shop": {
+        "id": "sf_shop",
+        "name": "התארגנות לשבת: בית חב״ד, אוכל ומלון",
+        "area": "בתומי",
+        "description": "אוספים את האוכל לשבת, מוודאים את סידורי הארוחות, ונכנסים למלון הרבה לפני הדלקת הנרות.",
+        "durationMinutes": 90,
+        "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/34/Batumi_Old_Town_Batumi_senamiestis.jpg/960px-Batumi_Old_Town_Batumi_senamiestis.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "sourceUrl": "https://www.gokosher.com/en/l94771",
+        "status": "in_trip",
+        "lookup": null,
+        "category": "city",
+        "lat": 41.6485,
+        "lng": 41.6392,
+        "note": "לפי המדריכים בית חב״ד בתומי נמצא ברחוב ווחטנג גורגסלי 10, ומציע ארוחות שבת בהרשמה מראש ומסעדה בשרית כשרה. לתאם כמה ימים לפני. מיקום מקורב לפי הכתובת.",
+        "approximate": true,
+        "anchor": true
+      },
+      "sf_blvd_fri": {
+        "id": "sf_blvd_fri",
+        "name": "הצצה ראשונה לטיילת לפני שבת",
+        "area": "בתומי",
+        "description": "הליכה קצרה על הטיילת מול הים, להרגיש את העיר לפני כניסת השבת.",
+        "durationMinutes": 40,
+        "imageUrl": null,
+        "sourceUrl": null,
+        "status": "in_trip",
+        "lookup": "Batumi Boulevard",
+        "category": "city",
+        "lat": 41.65361,
+        "lng": 41.63454,
+        "note": "רק אם נשאר זמן אחרי ההתארגנות. את הטיילת עצמה עושים ברגל בשבת.",
+        "priority": "spare"
+      },
+      "sf_bsyn": {
+        "id": "sf_bsyn",
+        "name": "תפילת שבת בבית הכנסת של בתומי",
+        "area": "העיר העתיקה, בתומי",
+        "description": "בית כנסת לבן משנת 1904 בלב העיר העתיקה, שנבנה בהשראת בתי הכנסת של אמסטרדם והאג.",
+        "durationMinutes": 150,
+        "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a3/Batumi_Synagogue%2C_2016.jpg/960px-Batumi_Synagogue%2C_2016.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+        "sourceUrl": "https://jguideeurope.org/en/region/georgia/on-the-way-to-batoumi/batumi/",
+        "status": "in_trip",
+        "lookup": "Batumi Synagogue",
+        "category": "culture",
+        "lat": 41.64736,
+        "lng": 41.63444,
+        "note": "רחוב ואז׳ה פשאוולה 33. לפי מדריך אחד מתקיימות בו תפילות שבת וחג: לוודא מראש מול בית חב״ד את שעות התפילה ואיפה המניין. לבחור מלון במרחק הליכה.",
+        "anchor": true,
+        "priority": "must"
+      },
+      "sf_oldbat": {
+        "id": "sf_oldbat",
+        "name": "סיבוב רגלי בעיר העתיקה: כיכר אירופה והפיאצה",
+        "area": "העיר העתיקה, בתומי",
+        "description": "כיכר אירופה עם בנייני ה״בל אפוק״ והשעון האסטרונומי, והפיאצה בסגנון איטלקי עם המוזאיקה הענקית על הרצפה.",
+        "durationMinutes": 75,
+        "imageUrl": null,
+        "sourceUrl": "https://georgia.travel/things-to-do-in-batumi",
+        "status": "in_trip",
+        "lookup": "Europe Square, Batumi",
+        "category": "city",
+        "lat": 41.65099,
+        "lng": 41.63607,
+        "note": "הכול בתוך כמה מאות מטרים מבית הכנסת, בלי כסף ובלי נסיעות. לא ידוע על עירוב בבתומי: לא לשאת."
+      },
+      "sf_blvd": {
+        "id": "sf_blvd",
+        "name": "הטיילת של בתומי: עלי ונינו ומגדל האלפבית",
+        "area": "הטיילת, בתומי",
+        "description": "קילומטרים של טיילת מול הים השחור, עם פסלים, דקלים ובמבוק. בקצה הצפוני הפסל הנע ״עלי ונינו״, שתי דמויות מתכת שמתקרבות, עוברות זו דרך זו ונפרדות.",
+        "durationMinutes": 120,
+        "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ce/Nino_and_Ali_Statues_in_Batumi%2C_2016.jpg/960px-Nino_and_Ali_Statues_in_Batumi%2C_2016.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+        "sourceUrl": "https://www.inyourpocket.com/georgia/batumi/venues/ali-and-nino",
+        "status": "in_trip",
+        "lookup": "Ali and Nino (sculpture)",
+        "category": "city",
+        "lat": 41.65558,
+        "lng": 41.64307,
+        "note": "הליכה שטוחה ונוחה. לפי המקורות הדמויות של עלי ונינו נפגשות בערך כל עשר דקות, והכי יפה לקראת השקיעה. מגדל האלפבית והגלגל הענק ממש לידו (מבחוץ בלבד בשבת).",
+        "priority": "must"
+      },
+      "sf_fountains": {
+        "id": "sf_fountains",
+        "name": "מוצאי שבת: המזרקות המרקדות והטיילת המוארת",
+        "area": "בתומי",
+        "description": "אחרי הבדלה: מזרקות עם מוזיקה ואורות ליד אגם ארדגני, והטיילת כולה מוארת.",
+        "durationMinutes": 60,
+        "imageUrl": null,
+        "sourceUrl": "https://www.aaa.com/tripcanvas/attraction/dancing-fountains-VA102302",
+        "status": "in_trip",
+        "lookup": "Batumi Boulevard",
+        "category": "city",
+        "lat": 41.6465,
+        "lng": 41.6265,
+        "note": "לפי המקורות המזרקות פועלות אחרי רדת החשכה והצפייה חינם. לא מצאתי אישור שהן כבר פועלות באמצע אפריל, ולכן זה ״אם נספיק״: גם בלי המזרקות הטיילת המוארת שווה את ההליכה. מיקום מקורב.",
+        "evening": true,
+        "priority": "spare",
+        "approximate": true
+      },
+      "sf_makh": {
+        "id": "sf_makh",
+        "name": "מפל מחונצטי וגשר הקשת של המלכה תמר",
+        "area": "הרי אג׳ריה",
+        "description": "מפל של עשרות מטרים שאפשר לעמוד ממש מתחתיו, ולידו גשר אבן מקושת מימי הביניים מעל נהר ירוק.",
+        "durationMinutes": 75,
+        "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/7/7b/Keda_waterfall_-_panoramio_-_G.N..jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+        "sourceUrl": "https://eurasia.travel/georgia/batumi/queen-tamar-bridge/",
+        "status": "in_trip",
+        "lookup": "Makhuntseti waterfall",
+        "category": "nature",
+        "lat": 41.57494,
+        "lng": 41.85831,
+        "note": "אם נספיק, ורק אם הטיסה בערב: כ-30 ק״מ מבתומי, 40 עד 50 דקות לכל כיוון. הכניסה למפל חינם, ובין המפל לגשר כ-400 מטר. לצאת מוקדם, ב-08:30, ולחזור עד 11:30.",
+        "priority": "spare"
+      },
+      "sf_argo": {
+        "id": "sf_argo",
+        "name": "רכבל ארגו: בתומי והים מלמעלה",
+        "area": "בתומי",
+        "description": "רכבל של 2.5 ק״מ מהנמל אל גבעת אנוריה, עם מרפסת תצפית על כל העיר, הנמל, ההרים והים.",
+        "durationMinutes": 75,
+        "imageUrl": null,
+        "sourceUrl": "https://madloba.info/en/blog/sights-of-georgia/argo-cable-car-in-batumi/",
+        "status": "in_trip",
+        "lookup": "Argo Cable Car",
+        "category": "city",
+        "lat": 41.6485,
+        "lng": 41.6445,
+        "note": "לפי רוב המקורות פועל כל יום מ-11:00 עד 22:00. לפי מדריך שבדק ביוני 2026 מול האתר הרשמי: 39 לארי הלוך ושוב מגיל 12, ו-9 לארי לגילאי 5 עד 11. הנקודה היא התחנה התחתונה ליד הנמל, מקורבת.",
+        "priority": "must",
+        "approximate": true
+      },
+      "sf_lunch7": {
+        "id": "sf_lunch7",
+        "name": "ארוחת צהריים כשרה בבית חב״ד בתומי",
+        "area": "בתומי",
+        "description": "ארוחה אחרונה לפני הטיסה, במסעדה הבשרית של בית חב״ד.",
+        "durationMinutes": 60,
+        "imageUrl": null,
+        "sourceUrl": "https://www.gokosher.com/en/l94771",
+        "status": "in_trip",
+        "lookup": null,
+        "category": "food",
+        "lat": 41.6485,
+        "lng": 41.6392,
+        "note": "לפי מדריך כשרות בית חב״ד מפעיל מסעדה בשרית כשרה בהשגחה. לוודא מראש שהיא פתוחה ביום ראשון בצהריים, ואם לא, לקחת מהם אוכל ארוז. מיקום מקורב לפי הכתובת ווחטנג גורגסלי 10.",
+        "approximate": true,
+        "eats": {
+          "kosher": true
+        }
+      },
+      "sf_gonio": {
+        "id": "sf_gonio",
+        "name": "מבצר גוניו-אפסרוס",
+        "area": "גוניו, ליד שדה התעופה",
+        "description": "מבצר רומי בן אלפיים שנה על חוף הים: חומות שלמות עם 18 מגדלים, שרידי מרחצאות ומוזיאון קטן.",
+        "durationMinutes": 50,
+        "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/84/Castle_of_Gonio2.jpg/960px-Castle_of_Gonio2.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+        "sourceUrl": "https://gobatumi.com/en/catalog/gonio-afsarosis-cikhe-muzeumi",
+        "status": "in_trip",
+        "lookup": "Gonio (fortress)",
+        "category": "culture",
+        "lat": 41.57326,
+        "lng": 41.57382,
+        "note": "חמש דקות נסיעה מעבר לשדה התעופה, ולכן זו תחנה אחרונה טבעית. 10:00–18:00 לפי רוב המקורות (אחד כותב עד 17:00, ואחד שסגור בימי שני), 3 עד 8 לארי. להתאים לשעת הטיסה: להיות בשדה כשלוש שעות לפני.",
+        "entry": {
+          "last": null,
+          "closes": "17:00",
+          "season": null,
+          "source": "https://visitajara.com/en/sights/189",
+          "confirmed": false
+        }
+      }
+    },
+    "destinationSpots": [
+      {
+        "name": "טביליסי",
+        "lat": 41.6938,
+        "lng": 44.8015
+      },
+      {
+        "name": "בורג׳ומי",
+        "lat": 41.8395,
+        "lng": 43.3917
+      },
+      {
+        "name": "קוטאיסי",
+        "lat": 42.2679,
+        "lng": 42.6946
+      },
+      {
+        "name": "בתומי",
+        "lat": 41.649,
+        "lng": 41.6385
+      }
+    ],
+    "origin": null,
+    "startDate": "2027-04-12",
+    "startMonth": null,
+    "datesOpen": false,
+    "travelers": {
+      "adults": 2,
+      "children": 0,
+      "childAges": []
+    },
+    "arrival": {
+      "name": "נמל התעופה טביליסי",
+      "searchArea": "Tbilisi International Airport, Georgia",
+      "lat": 41.6692,
+      "lng": 44.9547
+    },
+    "departure": {
+      "name": "נמל התעופה בתומי",
+      "searchArea": "Batumi International Airport, Georgia",
+      "lat": 41.6103,
+      "lng": 41.5997
+    },
+    "landingTime": null,
+    "takeoffTime": null,
+    "searchArea": null,
+    "stays": {
+      "s_bo": {
+        "id": "s_bo",
+        "name": "לינה בבורג׳ומי",
+        "searchArea": "Borjomi, Georgia",
+        "style": "hotel",
+        "budget": null,
+        "description": "שני לילות בבורג׳ומי: הלילה של יום שני והלילה של יום שלישי. עוד לא נבחר מלון.",
+        "nights": [
+          1,
+          2
+        ],
+        "lat": 41.8395,
+        "lng": 43.3917,
+        "imageUrl": null,
+        "status": "in_trip",
+        "approximate": true
+      },
+      "s_ku": {
+        "id": "s_ku",
+        "name": "לינה בקוטאיסי",
+        "searchArea": "Kutaisi, Georgia",
+        "style": "hotel",
+        "budget": null,
+        "description": "שני לילות בקוטאיסי: רביעי וחמישי. עוד לא נבחר מלון.",
+        "nights": [
+          3,
+          4
+        ],
+        "lat": 42.2679,
+        "lng": 42.6946,
+        "imageUrl": null,
+        "status": "in_trip",
+        "approximate": true
+      },
+      "s_ba": {
+        "id": "s_ba",
+        "name": "לינה בבתומי",
+        "searchArea": "Batumi, Georgia",
+        "style": "hotel",
+        "budget": null,
+        "description": "שישי ושבת בבתומי, שני לילות. לבחור מלון שאפשר ללכת ממנו ברגל לבית הכנסת, עם מפתח רגיל וקומה נמוכה.",
+        "nights": [
+          5,
+          6
+        ],
+        "lat": 41.649,
+        "lng": 41.6385,
+        "imageUrl": null,
+        "status": "in_trip",
+        "approximate": true
+      }
+    },
+    "lodgingBrief": null,
+    "attractionsBrief": {
+      "stopsPerDay": 3,
+      "reach": 60,
+      "walking": "moderate",
+      "food": false,
+      "mustSee": [],
+      "notes": "באותו סגנון של שני טיולי גאורגיה הקודמים (קניונים, מערות, ג׳יפים, מים חמים, בתי כנסת ושווקים), עם מינימום נסיעות: כל אטרקציה נמצאת ליד הלינה או ממש על הדרך."
+    },
+    "slotBriefs": {},
+    "observance": {
+      "shabbat": true,
+      "holidays": true,
+      "arriveHoursBefore": 3,
+      "outMinutes": 30,
+      "walkKm": 3,
+      "manualCandle": null,
+      "manualEnds": null,
+      "startWeekday": null
+    },
+    "flights": {
+      "out": {
+        "date": "2027-04-11",
+        "fromName": "",
+        "fromCode": null,
+        "toName": "טביליסי",
+        "toCode": "TBS",
+        "departTime": null,
+        "arriveTime": null,
+        "arriveDayOffset": 1,
+        "airline": "",
+        "number": "",
+        "booked": false
+      },
+      "back": {
+        "date": "2027-04-18",
+        "fromName": "בתומי",
+        "fromCode": "BUS",
+        "toName": "",
+        "toCode": null,
+        "departTime": null,
+        "arriveTime": null,
+        "arriveDayOffset": 0,
+        "airline": "",
+        "number": "",
+        "booked": false
+      }
+    },
+    "logistics": [
+      {
+        "id": "l_fl",
+        "kind": "flight",
+        "title": "טיסות: נחיתה בטביליסי, חזרה מבתומי",
+        "detail": "יוצאים מישראל בליל ראשון 11.4.2027, ונוחתים בבוקר יום שני 12.4. חוזרים מנמל התעופה של בתומי (כ-8 ק״מ מהעיר) אחר הצהריים של יום ראשון 18.4. לפי אתרי טיסות יש טיסות ישירות בין תל אביב לבתומי (אל על וארקיע), בנסיעה של כשעתיים וחצי. לוחות הזמנים משתנים: לבדוק לפני ההזמנה.",
+        "link": "https://www.flightsfrom.com/TLV-BUS",
+        "day": null
+      },
+      {
+        "id": "l_d1",
+        "kind": "car",
+        "title": "יום 1: מהשדה לבורג׳ומי",
+        "detail": "משדה התעופה לטביליסי כ-25 דקות, ומטביליסי לבורג׳ומי כ-176 ק״מ, בערך שעתיים וחצי. אם נוחתים בבוקר מוקדם: כ-4 עד 5 שעות לחצי יום באזור טביליסי, ויציאה בשעה סבירה כדי להגיע אחר הצהריים.",
+        "link": null,
+        "day": 1
+      },
+      {
+        "id": "l_d3",
+        "kind": "car",
+        "title": "יום 3: בורג׳ומי לקוטאיסי",
+        "detail": "כ-124 ק״מ, בערך שעתיים. נשארים שעות רבות לטיול באזור קוטאיסי באותו יום.",
+        "link": null,
+        "day": 3
+      },
+      {
+        "id": "l_d5",
+        "kind": "car",
+        "title": "יום 5: קוטאיסי לבתומי, לפני שבת",
+        "detail": "כ-155 ק״מ, בערך שעתיים ורבע, וזה יום שישי. לצאת מוקדם כדי להגיע לבתומי הרבה לפני הדלקת נרות, ולהשאיר זמן להתארגנות.",
+        "link": null,
+        "day": 5
+      },
+      {
+        "id": "l_sh",
+        "kind": "booking",
+        "title": "שבת בבתומי: להזמין מראש",
+        "detail": "בבתומי יש בית חב״ד ברחוב ווחטנג גורגסלי 10, עם ארוחות שבת וחג, וכדאי לתאם מראש. בית כנסת פעיל נפרד, לפי מקור אחד ברחוב ואז׳ה פשאוולה 33 בעיר העתיקה (לאמת). שני הפרטים מגיעים ממדריכים ולא מאתר רשמי.",
+        "link": "https://www.gokosher.com/en/l94771",
+        "day": 5
+      },
+      {
+        "id": "l_d7",
+        "kind": "flight",
+        "title": "יום 7: טיסה אחר הצהריים",
+        "detail": "בבוקר סיבוב קצר באזור בתומי, ויציאה לשדה התעופה לפי שעת הטיסה: להגיע כשלוש שעות לפני. הטיסה חוזרת לישראל לפי לוח הזמנים שייבחר.",
+        "link": null,
+        "day": 7
+      },
+      {
+        "id": "l_food",
+        "kind": "other",
+        "title": "אוכל כשר: טביליסי ובתומי בלבד",
+        "detail": "מסעדות כשרות יש רק בטביליסי (יום 1) ובבתומי (ימים 5 עד 7). לבורג׳ומי ולקוטאיסי, שלושה ימים וחצי, מצטיידים בטביליסי: אוכל ארוז מהמסעדה, שימורים ולחם, ופירות וירקות מהשוק של קוטאיסי. כדאי לבקש במלונות מקרר בחדר.",
+        "link": "https://chabadtbilisi.ge/en/faq/",
+        "day": null
+      },
+      {
+        "id": "l_book",
+        "kind": "booking",
+        "title": "מה להזמין מראש",
+        "detail": "ג׳יפים בבורג׳ומי (יום 2), רפטינג אם רוצים (יום 2), פתיחת בית הכנסת בקוטאיסי (יום 3), ארוחות שבת בבית חב״ד בתומי (יום 5 ו-6). לקניונים, למערה ולגן הבוטני קונים כרטיסים במקום.",
+        "link": null,
+        "day": null
+      },
+      {
+        "id": "l_rain",
+        "kind": "other",
+        "title": "אפריל במערב גאורגיה: להיערך לגשם",
+        "detail": "קוטאיסי ובתומי הם האזור הגשום של גאורגיה, וב-2018 הגשם סגר לנו את השייט במערה. לכל יום יש חלופה: רבאטי במקום הג׳יפים, סטפליה במקום פרומיתיאוס, ובבתומי הכול עירוני. מעילי גשם ונעליים עם אחיזה לכולם.",
+        "link": null,
+        "day": null
+      },
+      {
+        "id": "l_cash",
+        "kind": "other",
+        "title": "מזומן בלארי וכרטיסים",
+        "detail": "בקופות של הקניונים והמערה מקבלים בדרך כלל כרטיס, אבל לג׳יפים באוקצה, לשוק ולכניסות הקטנות צריך מזומן. מחירי הכניסה נבדקו ב-21.12.2026 והמקורות סותרים זה את זה: לקחת מרווח.",
+        "link": null,
+        "day": null
+      }
+    ],
+    "diary": {},
+    "stage": "summary"
+  }
+}

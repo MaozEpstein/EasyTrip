@@ -1,5 +1,5 @@
 {
-  "title": "שירה הגפן",
+  "title": "שירה גפן - שלד",
   "description": "שלד של טיול אופציונלי בגאורגיה, 12 עד 18 באפריל 2027: נחיתה בטביליסי, בורג׳ומי, קוטאיסי ושבת בבתומי, וטיסה חזרה מבתומי. עוד אין אטרקציות. נבנה ב-21.12.2026.",
   "builtAt": "2026-12-21",
   "countries": [
@@ -11,7 +11,7 @@
   ],
   "trip": {
     "destination": "גאורגיה",
-    "title": "שירה הגפן",
+    "title": "שירה גפן - שלד",
     "daysCount": 7,
     "preferences": {
       "party": null,
@@ -86,8 +86,8 @@
         "base": {
           "name": "בתומי",
           "searchArea": "Batumi, Georgia",
-          "lat": 41.6168,
-          "lng": 41.6367
+          "lat": 41.649,
+          "lng": 41.6385
         },
         "nightSeparate": false,
         "nightSkipped": false,
@@ -100,8 +100,8 @@
         "base": {
           "name": "בתומי",
           "searchArea": "Batumi, Georgia",
-          "lat": 41.6168,
-          "lng": 41.6367
+          "lat": 41.649,
+          "lng": 41.6385
         },
         "nightSeparate": false,
         "nightSkipped": false,
@@ -114,8 +114,8 @@
         "base": {
           "name": "בתומי",
           "searchArea": "Batumi, Georgia",
-          "lat": 41.6168,
-          "lng": 41.6367
+          "lat": 41.649,
+          "lng": 41.6385
         },
         "nightSeparate": false,
         "nightSkipped": true,
@@ -141,8 +141,8 @@
       },
       {
         "name": "בתומי",
-        "lat": 41.6168,
-        "lng": 41.6367
+        "lat": 41.649,
+        "lng": 41.6385
       }
     ],
     "origin": null,
@@ -215,8 +215,8 @@
           5,
           6
         ],
-        "lat": 41.6168,
-        "lng": 41.6367,
+        "lat": 41.649,
+        "lng": 41.6385,
         "imageUrl": null,
         "status": "in_trip",
         "approximate": true
