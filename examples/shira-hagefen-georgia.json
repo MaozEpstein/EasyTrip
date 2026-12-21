@@ -1,0 +1,327 @@
+{
+  "title": "שירה הגפן",
+  "description": "שלד של טיול אופציונלי בגאורגיה, 12 עד 18 באפריל 2027: נחיתה בטביליסי, בורג׳ומי, קוטאיסי ושבת בבתומי, וטיסה חזרה מבתומי. עוד אין אטרקציות. נבנה ב-21.12.2026.",
+  "builtAt": "2026-12-21",
+  "countries": [
+    "גאורגיה"
+  ],
+  "styles": [
+    "car",
+    "shabbat"
+  ],
+  "trip": {
+    "destination": "גאורגיה",
+    "title": "שירה הגפן",
+    "daysCount": 7,
+    "preferences": {
+      "party": null,
+      "pace": null,
+      "transport": "car",
+      "carDays": null,
+      "interests": [],
+      "diet": "kosher",
+      "budget": null
+    },
+    "days": [
+      {
+        "number": 1,
+        "title": "חצי יום באזור טביליסי, ונסיעה לבורג׳ומי אחר הצהריים",
+        "stops": [],
+        "base": {
+          "name": "בורג׳ומי",
+          "searchArea": "Borjomi, Georgia",
+          "lat": 41.8395,
+          "lng": 43.3917
+        },
+        "nightSeparate": false,
+        "nightSkipped": false,
+        "startTime": null
+      },
+      {
+        "number": 2,
+        "title": "יום שלם בבורג׳ומי והסביבה",
+        "stops": [],
+        "base": {
+          "name": "בורג׳ומי",
+          "searchArea": "Borjomi, Georgia",
+          "lat": 41.8395,
+          "lng": 43.3917
+        },
+        "nightSeparate": false,
+        "nightSkipped": false,
+        "startTime": null
+      },
+      {
+        "number": 3,
+        "title": "מבורג׳ומי לקוטאיסי, ויום באזור",
+        "stops": [],
+        "base": {
+          "name": "קוטאיסי",
+          "searchArea": "Kutaisi, Georgia",
+          "lat": 42.2679,
+          "lng": 42.6946
+        },
+        "nightSeparate": false,
+        "nightSkipped": false,
+        "startTime": null
+      },
+      {
+        "number": 4,
+        "title": "יום שני באזור קוטאיסי",
+        "stops": [],
+        "base": {
+          "name": "קוטאיסי",
+          "searchArea": "Kutaisi, Georgia",
+          "lat": 42.2679,
+          "lng": 42.6946
+        },
+        "nightSeparate": false,
+        "nightSkipped": false,
+        "startTime": null
+      },
+      {
+        "number": 5,
+        "title": "נסיעה לבתומי לפני כניסת שבת",
+        "stops": [],
+        "base": {
+          "name": "בתומי",
+          "searchArea": "Batumi, Georgia",
+          "lat": 41.6168,
+          "lng": 41.6367
+        },
+        "nightSeparate": false,
+        "nightSkipped": false,
+        "startTime": null
+      },
+      {
+        "number": 6,
+        "title": "שבת בבתומי",
+        "stops": [],
+        "base": {
+          "name": "בתומי",
+          "searchArea": "Batumi, Georgia",
+          "lat": 41.6168,
+          "lng": 41.6367
+        },
+        "nightSeparate": false,
+        "nightSkipped": false,
+        "startTime": null
+      },
+      {
+        "number": 7,
+        "title": "בוקר בבתומי וטיסה הביתה אחר הצהריים",
+        "stops": [],
+        "base": {
+          "name": "בתומי",
+          "searchArea": "Batumi, Georgia",
+          "lat": 41.6168,
+          "lng": 41.6367
+        },
+        "nightSeparate": false,
+        "nightSkipped": true,
+        "startTime": null
+      }
+    ],
+    "places": {},
+    "destinationSpots": [
+      {
+        "name": "טביליסי",
+        "lat": 41.6938,
+        "lng": 44.8015
+      },
+      {
+        "name": "בורג׳ומי",
+        "lat": 41.8395,
+        "lng": 43.3917
+      },
+      {
+        "name": "קוטאיסי",
+        "lat": 42.2679,
+        "lng": 42.6946
+      },
+      {
+        "name": "בתומי",
+        "lat": 41.6168,
+        "lng": 41.6367
+      }
+    ],
+    "origin": null,
+    "startDate": "2027-04-12",
+    "startMonth": null,
+    "datesOpen": false,
+    "travelers": {
+      "adults": 2,
+      "children": 0,
+      "childAges": []
+    },
+    "arrival": {
+      "name": "נמל התעופה טביליסי",
+      "searchArea": "Tbilisi International Airport, Georgia",
+      "lat": 41.6692,
+      "lng": 44.9547
+    },
+    "departure": {
+      "name": "נמל התעופה בתומי",
+      "searchArea": "Batumi International Airport, Georgia",
+      "lat": 41.6103,
+      "lng": 41.5997
+    },
+    "landingTime": null,
+    "takeoffTime": null,
+    "searchArea": null,
+    "stays": {
+      "s_bo": {
+        "id": "s_bo",
+        "name": "לינה בבורג׳ומי",
+        "searchArea": "Borjomi, Georgia",
+        "style": "hotel",
+        "budget": null,
+        "description": "שני לילות בבורג׳ומי: הלילה של יום שני והלילה של יום שלישי. עוד לא נבחר מלון.",
+        "nights": [
+          1,
+          2
+        ],
+        "lat": 41.8395,
+        "lng": 43.3917,
+        "imageUrl": null,
+        "status": "in_trip",
+        "approximate": true
+      },
+      "s_ku": {
+        "id": "s_ku",
+        "name": "לינה בקוטאיסי",
+        "searchArea": "Kutaisi, Georgia",
+        "style": "hotel",
+        "budget": null,
+        "description": "שני לילות בקוטאיסי: רביעי וחמישי. עוד לא נבחר מלון.",
+        "nights": [
+          3,
+          4
+        ],
+        "lat": 42.2679,
+        "lng": 42.6946,
+        "imageUrl": null,
+        "status": "in_trip",
+        "approximate": true
+      },
+      "s_ba": {
+        "id": "s_ba",
+        "name": "לינה בבתומי",
+        "searchArea": "Batumi, Georgia",
+        "style": "hotel",
+        "budget": null,
+        "description": "שישי ושבת בבתומי, שני לילות. לבחור מלון שאפשר ללכת ממנו ברגל לבית הכנסת, עם מפתח רגיל וקומה נמוכה.",
+        "nights": [
+          5,
+          6
+        ],
+        "lat": 41.6168,
+        "lng": 41.6367,
+        "imageUrl": null,
+        "status": "in_trip",
+        "approximate": true
+      }
+    },
+    "lodgingBrief": null,
+    "attractionsBrief": null,
+    "slotBriefs": {},
+    "observance": {
+      "shabbat": true,
+      "holidays": true,
+      "arriveHoursBefore": 3,
+      "outMinutes": 30,
+      "walkKm": 3,
+      "manualCandle": null,
+      "manualEnds": null,
+      "startWeekday": null
+    },
+    "flights": {
+      "out": {
+        "date": "2027-04-11",
+        "fromName": "",
+        "fromCode": null,
+        "toName": "טביליסי",
+        "toCode": "TBS",
+        "departTime": null,
+        "arriveTime": null,
+        "arriveDayOffset": 1,
+        "airline": "",
+        "number": "",
+        "booked": false
+      },
+      "back": {
+        "date": "2027-04-18",
+        "fromName": "בתומי",
+        "fromCode": "BUS",
+        "toName": "",
+        "toCode": null,
+        "departTime": null,
+        "arriveTime": null,
+        "arriveDayOffset": 0,
+        "airline": "",
+        "number": "",
+        "booked": false
+      }
+    },
+    "logistics": [
+      {
+        "id": "l_sk",
+        "kind": "other",
+        "title": "זה שלד: עוד אין אטרקציות",
+        "detail": "הימים, הלינות והנסיעות קבועים. האטרקציות והמסעדות יתווספו אחרי שנראה את השלד.",
+        "link": null,
+        "day": null
+      },
+      {
+        "id": "l_fl",
+        "kind": "flight",
+        "title": "טיסות: נחיתה בטביליסי, חזרה מבתומי",
+        "detail": "יוצאים מישראל בליל ראשון 11.4.2027, ונוחתים בבוקר יום שני 12.4. חוזרים מנמל התעופה של בתומי (כ-8 ק״מ מהעיר) אחר הצהריים של יום ראשון 18.4. לפי אתרי טיסות יש טיסות ישירות בין תל אביב לבתומי (אל על וארקיע), בנסיעה של כשעתיים וחצי. לוחות הזמנים משתנים: לבדוק לפני ההזמנה.",
+        "link": "https://www.flightsfrom.com/TLV-BUS",
+        "day": null
+      },
+      {
+        "id": "l_d1",
+        "kind": "car",
+        "title": "יום 1: מהשדה לבורג׳ומי",
+        "detail": "משדה התעופה לטביליסי כ-25 דקות, ומטביליסי לבורג׳ומי כ-176 ק״מ, בערך שעתיים וחצי. אם נוחתים בבוקר מוקדם: כ-4 עד 5 שעות לחצי יום באזור טביליסי, ויציאה בשעה סבירה כדי להגיע אחר הצהריים.",
+        "link": null,
+        "day": 1
+      },
+      {
+        "id": "l_d3",
+        "kind": "car",
+        "title": "יום 3: בורג׳ומי לקוטאיסי",
+        "detail": "כ-124 ק״מ, בערך שעתיים. נשארים שעות רבות לטיול באזור קוטאיסי באותו יום.",
+        "link": null,
+        "day": 3
+      },
+      {
+        "id": "l_d5",
+        "kind": "car",
+        "title": "יום 5: קוטאיסי לבתומי, לפני שבת",
+        "detail": "כ-155 ק״מ, בערך שעתיים ורבע, וזה יום שישי. לצאת מוקדם כדי להגיע לבתומי הרבה לפני הדלקת נרות, ולהשאיר זמן להתארגנות.",
+        "link": null,
+        "day": 5
+      },
+      {
+        "id": "l_sh",
+        "kind": "booking",
+        "title": "שבת בבתומי: להזמין מראש",
+        "detail": "בבתומי יש בית חב״ד ברחוב ווחטנג גורגסלי 10, עם ארוחות שבת וחג, וכדאי לתאם מראש. בית כנסת פעיל נפרד, לפי מקור אחד ברחוב ואז׳ה פשאוולה 33 בעיר העתיקה (לאמת). שני הפרטים מגיעים ממדריכים ולא מאתר רשמי.",
+        "link": "https://www.gokosher.com/en/l94771",
+        "day": 5
+      },
+      {
+        "id": "l_d7",
+        "kind": "flight",
+        "title": "יום 7: טיסה אחר הצהריים",
+        "detail": "בבוקר סיבוב קצר באזור בתומי, ויציאה לשדה התעופה לפי שעת הטיסה: להגיע כשלוש שעות לפני. הטיסה חוזרת לישראל לפי לוח הזמנים שייבחר.",
+        "link": null,
+        "day": 7
+      }
+    ],
+    "diary": {},
+    "stage": "attractions"
+  }
+}
