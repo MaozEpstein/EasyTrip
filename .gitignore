@@ -11,3 +11,4 @@ tsconfig.tsbuildinfo
 .vercel
 dist-pages
 *.docx
+test-results/
