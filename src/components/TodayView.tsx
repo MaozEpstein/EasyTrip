@@ -11,6 +11,7 @@ import { todayOf } from '../lib/today';
 import { dayColor, formatDuration } from '../lib/meta';
 import { usePhone } from '../lib/phone';
 import { RainAlert, WeatherNow } from './Weather';
+import { SearchRow } from './Search';
 import { useApp } from '../store';
 import { MapView } from './LazyMap';
 import { NearbyPanel } from './NearbyPanel';
@@ -62,6 +63,7 @@ export function TodayView() {
 
   const list = (
     <div className="scroll-soft min-h-0 flex-1 space-y-3 overflow-y-auto px-4 pt-3 pb-8">
+      <SearchRow />
       <RainAlert day={day} />
       <NextStop plan={plan} done={mode.done} day={day} />
       <NearbyPanel resting={Boolean(plan.rest?.resting)} />
@@ -369,7 +371,7 @@ function AllStops({ plan, done, color }: { plan: DayPlan; done: string[]; color:
           const was = done.includes(p.id);
           const at = plan.schedule?.at[i];
           return (
-            <li key={p.id} className="flex items-center gap-2.5">
+            <li key={p.id} data-stop={p.id} className="flex items-center gap-2.5 rounded-lg">
               <button onClick={() => toggleDone(p.id)} aria-pressed={was} aria-label={was ? `לבטל סימון: ${p.name}` : `סימון שהיינו: ${p.name}`} className={`grid h-7 w-7 shrink-0 place-items-center rounded-full text-[12px] font-bold ring-2 transition ${was ? 'bg-brand-500 text-white ring-brand-500' : 'bg-white text-white ring-sand-300'}`} style={!was ? { background: color, boxShadow: 'none' } : undefined}>
                 {was ? <Check className="h-4 w-4" /> : i + 1}
               </button>
@@ -400,7 +402,7 @@ function Logistics({ trip, day }: { trip: Trip; day: number }) {
       <h3 className="mb-2 text-[14px] font-extrabold">הזמנות ופרטים</h3>
       <ul className="space-y-2.5">
         {items.map((l) => (
-          <li key={l.id} className="text-[13px] leading-relaxed">
+          <li key={l.id} data-logistics={l.id} className="rounded-lg text-[13px] leading-relaxed">
             <div className="font-bold text-ink-900">
               {l.title}
               {l.day === null && <span className="ms-1.5 text-[11px] font-medium text-ink-400">לכל הטיול</span>}

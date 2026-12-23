@@ -4,6 +4,7 @@ import { formatTravelers, formatWhen } from '../lib/meta';
 import { useInstall } from '../lib/install';
 import { usePhone } from '../lib/phone';
 import { WeatherButton } from './Weather';
+import { SearchButton } from './Search';
 import { useApp } from '../store';
 import { ExamplesWindow, type Tab } from './Examples';
 import { SettingsPanel } from './Settings';
@@ -21,14 +22,16 @@ export function TopBar() {
       <header className="@container px-3 pt-[max(0.5rem,env(safe-area-inset-top))] pb-1">
         <div className="flex items-center gap-1">
           <HomeButton />
-          <div className="min-w-0 flex-1 [&>button]:max-w-full [&>button]:shrink">
-            <TripName />
+          <div className="min-w-0 flex-1">
+            <TripName compact />
           </div>
           <UndoRedo />
           <MainMenu />
         </div>
-        <div className="mt-1 flex">
+        <div className="mt-1 flex items-center gap-1">
           <Stepper />
+          {/* The top row is the name's: the magnifier stands at the end of the steps. */}
+          <SearchButton className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-white text-ink-700 ring-1 ring-sand-200" />
         </div>
       </header>
     );
@@ -112,7 +115,7 @@ function HomeButton() {
 }
 
 /** The trip, when it is and who goes. All of it is edited in one place: the frame stage. */
-export function TripName() {
+export function TripName({ compact = false }: { compact?: boolean }) {
   const trip = useApp((s) => s.trip);
   const goToStage = useApp((s) => s.goToStage);
   const when = formatWhen(trip);
@@ -121,13 +124,19 @@ export function TripName() {
     <button
       onClick={() => goToStage('frame')}
       title={`${[trip.title, trip.destination].filter(Boolean).join(' · ') || 'טיול חדש'} · ${formatTravelers(trip.travelers)}${when ? ` · ${when}` : ''}. לחצו כדי לשנות במסגרת הטיול`}
-      className="-ms-1 flex max-w-[280px] min-w-0 shrink-0 items-center gap-3 rounded-2xl py-1 ps-1 pe-3 text-start transition hover:bg-white @max-[1100px]:max-w-[220px] @max-[1100px]:gap-2 @max-[1100px]:pe-1.5"
+      // The name takes the room it needs, and is the first to give room back when the bar gets tight.
+      className={`flex items-center rounded-2xl py-1 text-start transition hover:bg-white ${
+        compact ? 'max-w-full min-w-0 gap-2 px-1.5' : '-ms-1 max-w-[460px] min-w-[200px] shrink-[99] gap-3 ps-1 pe-3 @max-[1100px]:gap-2 @max-[1100px]:pe-1.5'
+      }`}
     >
-      <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-ink-900 text-white">
-        <Route className="h-5 w-5" strokeWidth={2.2} />
-      </span>
+      {/* On a phone the mark gives its place to the name, which may take a second line. */}
+      {!compact && (
+        <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-ink-900 text-white @max-[1300px]:hidden">
+          <Route className="h-5 w-5" strokeWidth={2.2} />
+        </span>
+      )}
       <span className="min-w-0">
-        <span className="block truncate text-[15px] leading-tight font-extrabold">{trip.title || trip.destination || 'טיול חדש'}</span>
+        <span className={`line-clamp-2 leading-tight font-extrabold ${compact ? 'text-[14.5px]' : 'text-[15px]'}`}>{trip.title || trip.destination || 'טיול חדש'}</span>
         <span className="mt-0.5 flex items-center gap-1.5 text-[13px] leading-tight whitespace-nowrap text-ink-500">
           <CalendarDays className="h-3.5 w-3.5 shrink-0" />
           <span className="truncate">{when ?? 'מתי נוסעים?'}</span>
@@ -188,6 +197,7 @@ export function MainMenu() {
           <Undo2 className="h-3.5 w-3.5" /> <span className="@max-[1100px]:hidden">שחזר את הטיול הקודם</span>
         </button>
       )}
+      {hasTrip && !phone && <SearchButton className={`${pill} text-ink-700 hover:bg-white hover:text-ink-900`} />}
       {hasTrip && <WeatherButton className={`${pill} text-ink-700 hover:bg-white hover:text-ink-900`} />}
       {hasTrip && (
         <button

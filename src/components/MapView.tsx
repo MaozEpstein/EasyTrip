@@ -20,6 +20,7 @@ import { useShownNearby } from '../lib/around';
 import { layerOf } from '../../shared/layers';
 import { fetchOutline } from '../lib/outline';
 import { EndBadge } from './EndBadge';
+import { usePhone } from '../lib/phone';
 import { DEFAULT_MAP_HIDDEN, useApp } from '../store';
 import { DayPicker } from './DayPicker';
 import { FoodFacts, FoodSeals } from './FoodMarks';
@@ -86,6 +87,7 @@ export function MapView() {
     const points = c.legs.flatMap((l) => (l.base?.lat != null && l.base.lng != null ? [{ lat: l.base.lat, lng: l.base.lng }] : []));
     if (points.length) useApp.getState().dispatch({ type: 'focus_map', points });
   };
+  const phone = usePhone();
   const focus = useApp((s) => s.focus);
   const hoveredId = useApp((s) => s.hoveredId);
   const selectedId = useApp((s) => s.selectedId);
@@ -756,6 +758,117 @@ export function MapView() {
     }
   }, [hoveredId, selectedId, stopInfo, pinned, focusSet.join(','), trip.stays]);
 
+  // --- Pins that stand on each other ---------------------------------------------
+  // From afar they are gathered into one mark that says how many they are and of which days; from near, or when
+  // they are only two or three, each is nudged aside a little and keeps its own colour and number.
+  const crowdRef = useRef(new Map<string, maplibregl.Marker>());
+  const [crowded, setCrowded] = useState(false);
+  const stopsShown = on('stops');
+  useEffect(() => {
+    const map = mapRef.current;
+    if (!ready || !map) return;
+    let frame = 0;
+    const lay = () => {
+      frame = 0;
+      const zoom = map.getZoom();
+      const taking: { id: string; x: number; y: number; lat: number; lng: number; day: number | null }[] = [];
+      for (const p of visible) {
+        const entry = markersRef.current.get(p.id);
+        if (!entry?.marker) continue;
+        const day = stopInfo.get(p.id)?.day ?? null;
+        const drawn = selectedId === p.id || (day !== null ? stopsShown : suggestionsOn);
+        // The days that stepped back are small on purpose: they are left as they are.
+        const back = focusSet.length > 0 && day !== null && !focusSet.includes(day);
+        entry.el.classList.remove('pin-gathered');
+        if (!drawn || back) {
+          entry.marker.setOffset([0, 0]);
+          continue;
+        }
+        const at = map.project([p.lng, p.lat]);
+        taking.push({ id: p.id, x: at.x, y: at.y, lat: p.lat, lng: p.lng, day });
+      }
+      const groups: (typeof taking)[] = [];
+      const taken = new Set<string>();
+      for (const a of taking) {
+        if (taken.has(a.id)) continue;
+        const group = taking.filter((b) => !taken.has(b.id) && Math.hypot(a.x - b.x, a.y - b.y) < 21);
+        group.forEach((b) => taken.add(b.id));
+        groups.push(group);
+      }
+      const bubbles = new Map<string, typeof taking>();
+      for (const group of groups) {
+        const n = group.length;
+        const apart = n > 1 && ((n <= 3 && zoom >= 10.5) || (n <= 6 && zoom >= 14) || zoom >= 16);
+        if (n === 1 || apart) {
+          const cx = group.reduce((t, g) => t + g.x, 0) / n;
+          const cy = group.reduce((t, g) => t + g.y, 0) / n;
+          // Neighbours on the ring stand a little more than a dot apart.
+          const r = n === 1 ? 0 : 12.5 / Math.sin(Math.PI / n);
+          // Kept in the order they stand in, so a nudge does not make two pins cross.
+          const order = [...group].sort((a, b) => Math.atan2(a.y - cy, a.x - cx) - Math.atan2(b.y - cy, b.x - cx) || a.id.localeCompare(b.id));
+          order.forEach((g, i) => {
+            const angle = n === 2 ? i * Math.PI : -Math.PI / 2 + (i * 2 * Math.PI) / n;
+            markersRef.current.get(g.id)!.marker!.setOffset(n === 1 ? [0, 0] : [Math.round(cx + r * Math.cos(angle) - g.x), Math.round(cy + r * Math.sin(angle) - g.y)]);
+          });
+          continue;
+        }
+        // The one being looked at stays itself; the rest are gathered.
+        const rest = group.filter((g) => g.id !== selectedId && g.id !== hoveredId);
+        group.forEach((g) => markersRef.current.get(g.id)!.marker!.setOffset([0, 0]));
+        if (rest.length < 2) continue;
+        rest.forEach((g) => markersRef.current.get(g.id)!.el.classList.add('pin-gathered'));
+        bubbles.set(rest.map((g) => g.id).sort().join('|'), rest);
+      }
+      for (const [key, marker] of crowdRef.current) {
+        if (bubbles.has(key)) continue;
+        marker.remove();
+        crowdRef.current.delete(key);
+      }
+      for (const [key, members] of bubbles) {
+        if (crowdRef.current.has(key)) continue;
+        const el = document.createElement('button');
+        el.type = 'button';
+        el.className = 'pin-crowd';
+        // The ring is shared out by the days of the places inside; a place still waiting to be chosen is grey.
+        const shares = new Map<string, number>();
+        for (const m of members) shares.set(m.day === null ? '#8b95a1' : dayColor(m.day), (shares.get(m.day === null ? '#8b95a1' : dayColor(m.day)) ?? 0) + 1);
+        let from = 0;
+        const parts = [...shares].map(([color, count]) => {
+          const to = from + (count / members.length) * 360;
+          const part = `${color} ${from}deg ${to}deg`;
+          from = to;
+          return part;
+        });
+        el.style.background = `conic-gradient(${parts.join(', ')})`;
+        const days = [...new Set(members.map((m) => m.day).filter((d): d is number => d !== null))].sort((a, b) => a - b);
+        el.title = `${members.length} מקומות קרובים${days.length ? ` · ${days.length === 1 ? `יום ${days[0]}` : `ימים ${days.join(', ')}`}` : ''}. לחיצה מקרבת`;
+        el.setAttribute('aria-label', el.title);
+        el.innerHTML = `<span>${members.length}</span>`;
+        el.addEventListener('click', (e) => {
+          e.stopPropagation();
+          held.current = true;
+          const bounds = new maplibregl.LngLatBounds();
+          members.forEach((m) => bounds.extend([m.lng, m.lat]));
+          map.fitBounds(bounds, { padding: 90, maxZoom: 16.5, duration: 700 });
+        });
+        const lat = members.reduce((t, m) => t + m.lat, 0) / members.length;
+        const lng = members.reduce((t, m) => t + m.lng, 0) / members.length;
+        crowdRef.current.set(key, new maplibregl.Marker({ element: el, anchor: 'center' }).setLngLat([lng, lat]).addTo(map));
+      }
+      setCrowded(bubbles.size > 0);
+    };
+    const soon = () => {
+      if (!frame) frame = requestAnimationFrame(lay);
+    };
+    lay();
+    map.on('zoom', soon);
+    return () => {
+      map.off('zoom', soon);
+      if (frame) cancelAnimationFrame(frame);
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [ready, pinned, stopInfo, selectedId, hoveredId, focusSet.join(','), stopsShown, suggestionsOn]);
+
   // --- Camera ------------------------------------------------------------------
   const fit = (points: { lat: number; lng: number }[], singleZoom = 11.5) => {
     const map = mapRef.current;
@@ -1003,10 +1116,10 @@ export function MapView() {
       {/* Legend */}
       {onTrip && <TripStopsLegend />}
       {!onTrip && (planDays.length > 1 || jewishOn) && pinned.length > spots.length && !drawing && !movingStay && (
-        <div className="absolute top-3 right-3 z-40 flex max-w-[calc(100%-5rem)] flex-wrap items-center gap-x-3 gap-y-1.5 rounded-3xl bg-white/95 p-1.5 text-[13px] font-medium text-ink-700 shadow-card backdrop-blur">
+        <div className={`absolute top-3 right-3 z-40 flex max-w-[calc(100%-5rem)] items-center gap-x-3 gap-y-1.5 rounded-3xl bg-white/95 p-1.5 text-[13px] font-medium text-ink-700 shadow-card backdrop-blur ${phone ? 'scrollbar-none overflow-x-auto whitespace-nowrap [&_button]:shrink-0' : 'flex-wrap'}`}>
           {planDays.length > 1 && (
             // The days are the legend and the switch: one day at a time, or all of them.
-            <span className="flex flex-wrap items-center gap-1.5" role="group" aria-label="איזה יום בפוקוס">
+            <span className={`flex items-center gap-1.5 ${phone ? 'py-0.5 ps-0.5' : 'flex-wrap'}`} role="group" aria-label="איזה יום בפוקוס">
               <button
                 onClick={() => useApp.getState().showAllDays()}
                 aria-pressed={pickedDays.length === 0}
@@ -1052,7 +1165,7 @@ export function MapView() {
             </span>
           )}
           {((suggestionsOn && visible.some((p) => !stopInfo.has(p.id))) || jewishOn) && (
-            <span className="flex items-center gap-3 px-2">
+            <span className="flex shrink-0 items-center gap-3 px-2">
               {suggestionsOn && visible.some((p) => !stopInfo.has(p.id)) && (
                 <span className="flex items-center gap-1.5">
                   <span className="h-3 w-3 rounded-full border-2 border-ink-700 bg-white" /> הצעות
@@ -1086,9 +1199,9 @@ export function MapView() {
       )}
 
       {drawing && (
-        <div className="absolute top-4 left-1/2 z-40 flex -translate-x-1/2 flex-col items-center gap-1.5">
-          <div className="flex items-center gap-2 rounded-full bg-ink-900 py-1.5 ps-4 pe-1.5 text-[13px] font-medium whitespace-nowrap text-white shadow-float">
-            <span>
+        <div className="absolute top-4 left-1/2 z-40 flex w-max max-w-[calc(100%-1rem)] -translate-x-1/2 flex-col items-center gap-1.5">
+          <div className={`flex items-center gap-2 bg-ink-900 py-1.5 ps-4 pe-1.5 text-[13px] font-medium text-white shadow-float ${phone ? 'flex-wrap justify-center rounded-2xl' : 'rounded-full whitespace-nowrap'}`}>
+            <span className={phone ? 'basis-full text-center' : ''}>
               {corners.length < 3
                 ? `לחצו על המפה כדי לסמן את פינות האזור${corners.length ? ` · ${corners.length} מתוך 3 לפחות` : ''}`
                 : 'עוד לחיצה מוסיפה פינה · לחיצה כפולה סוגרת את האזור'}
@@ -1115,13 +1228,30 @@ export function MapView() {
 
       {/* What the marks mean, while the whole trip is in view: a number alone does not say it is a day. */}
       {focusSet.length === 0 && !selected && !selectedStay && stopInfo.size > 0 && on('stops') && (
-        <div dir="rtl" className="pointer-events-none absolute bottom-11 left-4 z-30 flex items-center gap-3 rounded-full bg-white/92 px-3 py-1.5 text-[12px] font-medium text-ink-700 shadow-card ring-1 ring-sand-200 backdrop-blur short:hidden">
+        <div dir="rtl" className="pointer-events-none absolute bottom-11 left-4 z-30 flex max-w-[calc(100%-2rem)] flex-wrap items-center gap-x-3 gap-y-1 rounded-2xl bg-white/92 px-3 py-1.5 text-[12px] font-medium text-ink-700 shadow-card ring-1 ring-sand-200 backdrop-blur short:hidden">
           <span className="flex items-center gap-1.5"><span className="grid h-[18px] min-w-[18px] place-items-center rounded-full text-[11px] font-bold text-white" style={{ background: dayColor(1) }}>1</span>המספר והצבע: היום בטיול</span>
-          {on('routes') && <span className="flex items-center gap-1.5"><svg width="26" height="6" aria-hidden><line x1="2" y1="3" x2="24" y2="3" stroke={dayColor(1)} strokeWidth="3" strokeLinecap="round" strokeDasharray="0.5 5.5" /></svg>מסלול היום</span>}
-          {manyBases && <span className="flex items-center gap-1.5"><svg width="26" height="6" aria-hidden><line x1="1" y1="3" x2="25" y2="3" stroke="#1b2430" strokeOpacity="0.7" strokeWidth="2.4" strokeDasharray="6 4" /></svg>מעבר בין בסיסים</span>}
+          {!phone && on('routes') && <span className="flex items-center gap-1.5"><svg width="26" height="6" aria-hidden><line x1="2" y1="3" x2="24" y2="3" stroke={dayColor(1)} strokeWidth="3" strokeLinecap="round" strokeDasharray="0.5 5.5" /></svg>מסלול היום</span>}
+          {!phone && manyBases && <span className="flex items-center gap-1.5"><svg width="26" height="6" aria-hidden><line x1="1" y1="3" x2="25" y2="3" stroke="#1b2430" strokeOpacity="0.7" strokeWidth="2.4" strokeDasharray="6 4" /></svg>מעבר בין בסיסים</span>}
+          {crowded && <span className="flex items-center gap-1.5"><span className="grid h-[18px] w-[18px] place-items-center rounded-full bg-white text-[11px] font-bold text-ink-900 ring-2 ring-ink-400">3</span>כמה מקומות קרובים, לחיצה מקרבת</span>}
         </div>
       )}
-      {!onTrip && !drawing && !selectedStay && !selected && !movingStay && (canFrame || trip.stage === 'attractions') && pinned.length > spots.length && (
+      {/* On a phone the words would cover the map's own lines: a round button with the other map buttons, and the bar that opens says what to do. */}
+      {phone && !onTrip && !drawing && !selectedStay && !selected && !movingStay && (canFrame || trip.stage === 'attractions') && pinned.length > spots.length && (
+        <div className="absolute top-[160px] left-4 z-40 flex flex-col overflow-hidden rounded-2xl bg-white shadow-card ring-1 ring-sand-200" style={{ color: canFrame ? STAY_COLOR : '#0b7167' }}>
+          <MapButton label={canFrame ? 'סמנו אזור וחפשו בו לינה' : zone ? 'סמנו אזור אחר' : 'סמנו אזור וחפשו בו מקומות'} onClick={() => useApp.getState().startDrawing(canFrame ? 'lodging' : 'attractions')}>
+            <PenTool className="h-4 w-4" style={{ color: canFrame ? STAY_COLOR : '#0b7167' }} />
+          </MapButton>
+          {!canFrame && zone && (
+            <>
+              <div className="h-px bg-sand-200" />
+              <MapButton label="הסר את האזור שסומן" onClick={() => useApp.getState().dispatch({ type: 'set_search_area', shape: null })}>
+                <X className="h-4 w-4 text-ink-500" />
+              </MapButton>
+            </>
+          )}
+        </div>
+      )}
+      {!phone && !onTrip && !drawing && !selectedStay && !selected && !movingStay && (canFrame || trip.stage === 'attractions') && pinned.length > spots.length && (
         <div className="absolute bottom-4 left-1/2 z-40 flex -translate-x-1/2 items-center gap-1.5">
           <button
             onClick={() => useApp.getState().startDrawing(canFrame ? 'lodging' : 'attractions')}

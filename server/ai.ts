@@ -278,6 +278,7 @@ export const toolInputs = {
           area: z.string().describe('City or region plus country, in English, e.g. "Lake Como, Italy".'),
           category: Category,
           description: z.string().describe("One line in the user's language: why go there."),
+          why_for_them: z.string().max(140).optional().describe("One short sentence in the user's language, said to them: why this place suits THESE travellers (what they asked for, who travels, their pace, what else is on that day). Not a description of the place and not a repeat of it. Give it for every place you can honestly say it about; never invent a taste they did not state."),
           duration_minutes: z.number().int().min(10).max(1440).describe('How long this place really takes for these travellers, by what is done there. See "Every stop has its own weight" for the scale. Never a default hour.'),
           anchor: z.boolean().optional().describe('true for the main thing of a day: the one place its part of the city or region is visited for. About one per day you are filling, not more.'),
           priority: z.enum(['must', 'spare']).optional().describe("'must': the day is not complete without it. 'spare': an \"if we manage\" place the day can drop. Leave out for an ordinary good place. See the section on must-dos."),
@@ -1778,6 +1779,7 @@ export async function runTool(name: string, rawInput: unknown, ctx: Ctx): Promis
             lookup: p.lookup_name,
             category,
             description: p.description,
+            ...(p.why_for_them?.trim() && { why: p.why_for_them.trim().slice(0, 140) }),
             durationMinutes: p.duration_minutes ?? null,
             // An extra event is never the main thing of a day.
             ...(p.anchor && (!p.event || mine) && { anchor: true }),

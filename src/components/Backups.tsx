@@ -17,7 +17,7 @@ export function Backups({ places, day, className = 'mt-2' }: { places: Place[]; 
       </div>
       <ul className="mt-1.5 flex flex-col gap-1.5">
         {places.map((p) => (
-          <li key={p.id} onMouseEnter={() => setHovered(p.id)} onMouseLeave={() => setHovered(null)} className="flex items-start gap-2">
+          <li key={p.id} data-stop={p.id} onMouseEnter={() => setHovered(p.id)} onMouseLeave={() => setHovered(null)} className="flex items-start gap-2">
             <button
               onClick={() => {
                 setSelected(p.id);

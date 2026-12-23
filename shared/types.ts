@@ -39,6 +39,8 @@ export interface Place {
   note?: string;
   /** How many people read the place's English Wikipedia article in a month: a rough sign of how well known it is. 0: asked, and there is no such figure. */
   readers?: number;
+  /** The assistant's own line on why this place suits these travellers (not what the place is). Shown on its card. */
+  why?: string;
   /** Which request put it on the board (a time): the cards that answer the last one stand first, apart from older ones. */
   batch?: number;
   /** What the user checked about eating here. Their word comes before any source. */

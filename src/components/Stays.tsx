@@ -431,6 +431,7 @@ export function StaySuggestionCard({ stay, nights = stay.nights, base, onward }:
 
   return (
     <article
+      data-stay={stay.id}
       onMouseEnter={() => setHovered(stay.id)}
       onMouseLeave={() => setHovered(null)}
       className={`animate-rise relative flex ${stay.booked ? 'w-[340px]' : 'w-[244px] @max-[1100px]:w-[214px]'} shrink-0 flex-col overflow-hidden rounded-2xl bg-white shadow-card transition duration-200 ${

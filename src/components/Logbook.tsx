@@ -131,7 +131,7 @@ function Item({ item }: { item: LogisticsItem }) {
   const k = kindOf(item.kind);
   const Icon = k.icon;
   return (
-    <div className="group flex items-start gap-2.5 rounded-2xl bg-white p-3 shadow-card ring-1 ring-sand-200">
+    <div data-logistics={item.id} className="group flex items-start gap-2.5 rounded-2xl bg-white p-3 shadow-card ring-1 ring-sand-200">
       <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-brand-50 text-brand-600">
         <Icon className="h-4 w-4" />
       </span>
@@ -172,7 +172,7 @@ export function DiaryPanel() {
       {trip.days.map((d) => {
         const planned = d.stops.map((id) => trip.places[id]?.name).filter(Boolean);
         return (
-          <div key={d.number} className="flex gap-3 rounded-2xl bg-white p-3 shadow-card ring-1 ring-sand-200">
+          <div key={d.number} data-diary={d.number} className="flex gap-3 rounded-2xl bg-white p-3 shadow-card ring-1 ring-sand-200">
             <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full text-[13px] font-bold text-white" style={{ background: dayColor(d.number) }}>
               {d.number}
             </span>

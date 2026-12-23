@@ -457,3 +457,51 @@ button:disabled {
 .scrollbar-none::-webkit-scrollbar {
   display: none;
 }
+
+/* A frame that shows for a moment around what the user was just taken to. */
+@keyframes flash-frame {
+  0%,
+  65% {
+    outline-color: var(--flash, #f59e0b);
+  }
+  100% {
+    outline-color: transparent;
+  }
+}
+.flash {
+  outline: 3px solid transparent;
+  outline-offset: 2px;
+  animation: flash-frame 2s ease-out;
+}
+
+/* Several places too close to tell apart from this far: one mark, with how many they are. The ring wears their days. */
+.pin-gathered {
+  display: none;
+}
+.pin-crowd {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  border: 2px solid #fff;
+  border-radius: 999px;
+  box-shadow: 0 3px 9px rgb(27 36 48 / 0.32);
+  cursor: pointer;
+  transition: transform 0.15s ease;
+}
+.pin-crowd:hover {
+  transform: scale(1.12);
+}
+.pin-crowd > span {
+  display: grid;
+  place-items: center;
+  width: 19px;
+  height: 19px;
+  border-radius: 999px;
+  background: #fff;
+  color: var(--color-ink-900);
+  font-size: 12px;
+  font-weight: 800;
+  line-height: 1;
+}

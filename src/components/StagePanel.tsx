@@ -46,6 +46,7 @@ import { locateBase, locateDestination, useApp } from '../store';
 import { DiscoveryTray } from './DiscoveryTray';
 import { FlightStage } from './FlightStage';
 import { DiaryPanel, LogisticsPanel } from './Logbook';
+import { useSearchUi } from '../lib/search';
 import { baseBox, searchBox } from '../lib/outline';
 import { EndBadge } from './EndBadge';
 import { findLodging } from '../lib/resolve';
@@ -1606,7 +1607,14 @@ function SummaryStage() {
   // Prices in several currencies: one rough total, so the number can be compared with a budget.
   const rates = useRates(cost.totals.length > 1);
   const total = rates && cost.totals.length > 1 ? totalIn(cost.totals, rates) : null;
-  const [tab, setTab] = useState<'open' | 'logistics' | 'diary'>('open');
+  // A search hit in the arrangements or in the diary opens its tab.
+  const wanted = useSearchUi((s) => s.summaryTab);
+  const [tab, setTab] = useState<'open' | 'logistics' | 'diary'>(wanted ?? 'open');
+  useEffect(() => {
+    if (!wanted) return;
+    setTab(wanted);
+    useSearchUi.setState({ summaryTab: null });
+  }, [wanted]);
   const [exporting, setExporting] = useState(false);
   const tabs = [
     { id: 'open' as const, label: 'סקירה' },

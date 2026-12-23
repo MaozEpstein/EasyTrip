@@ -12,6 +12,7 @@ import { searchBox } from '../lib/outline';
 import { DRAG_TYPE } from '../lib/places';
 import { usePhone } from '../lib/phone';
 import { WeatherChip } from './Weather';
+import { flashWhenReady } from '../lib/flash';
 import { useApp } from '../store';
 import { chapterFill, chapterHighlights, chapterOfDays, chaptersOf, type Chapter } from '../../shared/chapters';
 import { chapterColor } from '../lib/meta';
@@ -340,7 +341,26 @@ function DayCard({ day, stay, slot, alsoSearching }: { day: Day; stay: Stay | nu
           {plan.rest && <Flame className="h-4 w-4 shrink-0 text-amber-500" aria-label={plan.rest.resting ? 'שבת או חג' : 'ערב שבת או חג'} />}
           <WeatherChip day={day.number} size="sm" inside />
           {alerts > 0 && (
-            <span className="flex shrink-0 items-center gap-0.5 text-[12px] font-semibold text-amber-700" title={alerts === 1 ? 'הערה אחת על היום' : `${alerts} הערות על היום`}>
+            // The mark leads to what it speaks of: the day opens on its note, framed for a moment.
+            <span
+              role="button"
+              tabIndex={0}
+              onClick={(e) => {
+                e.stopPropagation();
+                useApp.getState().showDays([day.number]);
+                flashWhenReady(`[data-alert="${day.number}"]`);
+              }}
+              onKeyDown={(e) => {
+                if (e.key !== 'Enter' && e.key !== ' ') return;
+                e.preventDefault();
+                e.stopPropagation();
+                useApp.getState().showDays([day.number]);
+                flashWhenReady(`[data-alert="${day.number}"]`);
+              }}
+              className="-my-1 flex shrink-0 items-center gap-0.5 rounded-full px-1.5 py-1 text-[12px] font-semibold text-amber-700 transition hover:bg-amber-100"
+              title={`${alerts === 1 ? 'הערה אחת על היום' : `${alerts} הערות על היום`}. לחיצה מקפיצה אליה`}
+              aria-label={`${alerts === 1 ? 'הערה אחת על היום' : `${alerts} הערות על היום`}. לחיצה מקפיצה אליה`}
+            >
               <TriangleAlert className="h-3.5 w-3.5 text-amber-500" /> {alerts}
             </span>
           )}
@@ -516,7 +536,7 @@ function DayCard({ day, stay, slot, alsoSearching }: { day: Day; stay: Stay | nu
         )}
         {planning && day.number === trip.daysCount && trip.daysCount > 1 && !road && <FlightTime kind="takeoff" value={trip.takeoffTime} />}
         {planning && plan.reorder && (
-          <div className="mt-2 flex items-start gap-2 rounded-xl bg-amber-50 px-3 py-2 text-[12px] leading-snug text-amber-900 ring-1 ring-amber-200/70">
+          <div data-alert={day.number} className="mt-2 flex items-start gap-2 rounded-xl bg-amber-50 px-3 py-2 text-[12px] leading-snug text-amber-900 ring-1 ring-amber-200/70">
             <Route className="mt-px h-3.5 w-3.5 shrink-0 text-amber-500" />
             <div className="min-w-0 flex-1">
               {plan.reorder.why === 'light'
@@ -551,6 +571,7 @@ function DayCard({ day, stay, slot, alsoSearching }: { day: Day; stay: Stay | nu
           plan.notes.map((note) => (
             <div
               key={note}
+              data-alert={plan.facts.includes(note) ? undefined : day.number}
               className={`mt-2 flex items-start gap-2 rounded-xl px-3 py-2 text-[12px] leading-snug ring-1 ${plan.facts.includes(note) ? 'bg-white text-ink-700 ring-sand-200' : 'bg-amber-50 text-amber-900 ring-amber-200/70'}`}
             >
               {plan.facts.includes(note) ? <Flame className="mt-px h-3.5 w-3.5 shrink-0 text-amber-500" /> : <TriangleAlert className="mt-px h-3.5 w-3.5 shrink-0 text-amber-500" />}
@@ -629,6 +650,7 @@ function StopRow(props: { place: Place; day: number; index: number; count: numbe
 
   return (
     <div
+      data-stop={place.id}
       draggable
       onDragStart={(e) => {
         e.dataTransfer.setData(DRAG_TYPE, place.id);

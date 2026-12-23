@@ -25,7 +25,7 @@ export function Stepper() {
   }, [trip.stage]);
 
   return (
-    <nav aria-label="שלבי התכנון" className="scroll-soft flex min-w-0 flex-1 items-center gap-1 overflow-x-auto [justify-content:safe_center] @max-[1100px]:gap-0">
+    <nav aria-label="שלבי התכנון" className="scroll-soft flex min-w-0 flex-auto items-center gap-1 overflow-x-auto [justify-content:safe_center] @max-[1100px]:gap-0">
       {STAGES.map((stage, i) => {
         const state = progress[stage.id];
         const active = trip.stage === stage.id;

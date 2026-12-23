@@ -12,6 +12,7 @@ import { useRest } from './lib/rest';
 import { useRoads } from './lib/roads';
 import { useWeather } from './lib/weather';
 import { WeatherDialog } from './components/Weather';
+import { SearchDialog } from './components/Search';
 import { useEffect, useRef } from 'react';
 import { usePhone, useViewport } from './lib/phone';
 import { PhoneShell } from './components/PhoneShell';
@@ -68,11 +69,12 @@ export default function App() {
   const share = beside ? sizes.mapSide : sizes.mapStack;
 
   if (fresh || home) return <Welcome />;
-  if (onTrip) return <><TodayView /><WeatherDialog /></>;
-  if (phone) return <><PhoneShell beside={beside} /><WeatherDialog /></>;
+  if (onTrip) return <><TodayView /><WeatherDialog /><SearchDialog /></>;
+  if (phone) return <><PhoneShell beside={beside} /><WeatherDialog /><SearchDialog /></>;
   return (
     <div className="flex h-full">
       <WeatherDialog />
+      <SearchDialog />
       {/* RTL: the first child sits on the right — the chat. */}
       <ChatPanel />
       {/* A container, so the top bar can tighten when the chat is wide or the window narrow. */}
