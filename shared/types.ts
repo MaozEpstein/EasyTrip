@@ -466,6 +466,8 @@ export type Command =
   | { type: 'assign'; placeId: string; day: number; position?: number }
   /** Put a day's stops in another order. `placeIds` must be exactly the stops the day has. */
   | { type: 'order_day'; day: number; placeIds: string[] }
+  /** The plans of two days change places: their stops, titles and hours of setting out. Where each night is spent stays. */
+  | { type: 'swap_days'; a: number; b: number }
   | { type: 'unassign'; placeIds: string[] }
   /** `withdraw`: the assistant takes back its own wrong card. It leaves no trace among what the user turned down. */
   | { type: 'dismiss'; placeIds: string[]; withdraw?: boolean }

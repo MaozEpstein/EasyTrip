@@ -176,6 +176,7 @@ const STEP_NAME: Record<string, string> = {
   assign: 'הוספת תחנה ליום',
   unassign: 'הוצאת תחנה מהיום',
   order_day: 'שינוי סדר התחנות',
+  swap_days: 'החלפה בין שני ימים',
   dismiss: 'הסרת מקום',
   restore: 'החזרת מקומות שהוסרו',
   update_place: 'עריכת מקום',

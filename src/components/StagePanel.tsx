@@ -1,3 +1,4 @@
+import { BestMonths } from './Weather';
 import {
   AlertTriangle,
   ArrowLeft,
@@ -421,6 +422,7 @@ function FrameStage() {
                   ? 'היום הראשון של הטיול'
                   : 'מחירי לינה אמיתיים דורשים תאריך מדויק. אפשר להוסיף אחר כך.'}
             </Note>
+            <BestMonths />
             {/* Someone who keeps Shabbat: without the date nobody can tell which day is Friday. */}
             {(trip.observance.shabbat || trip.observance.holidays) && !trip.startDate && (
               <div className="mt-1 flex max-w-[260px] items-start gap-1 text-[12px] leading-tight font-medium text-amber-600">

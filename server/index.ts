@@ -23,6 +23,7 @@ const { locate, areaOutline, wideSpan, placeDetails, placePhoto, placePhotos } =
 const { resolveLodging, resolvePlace } = await import('./resolve');
 const { roadBetween, warmRoads } = await import('./roads');
 const { restSpans, warmRest } = await import('./shabbat');
+const { warmWeather } = await import('./weather');
 const { jewishSites } = await import('./jewish');
 const { nearby: aroundMe } = await import('./aroundme');
 const { explainGeminiError, hasGeminiCredentials, runGeminiChat, withVisitorKey, checkGemini } = await import('./gemini');
@@ -419,6 +420,8 @@ app.post('/api/chat', async (req, res) => {
   await warmRoads(body.trip, 2500);
   // Shabbat and holiday times, when the dates are known: the plan the model reads already has them.
   await warmRest(body.trip);
+  // The weather of the days, so the model can answer "which day for the hike" from figures and not from a guess.
+  await warmWeather(body.trip);
   // All-vegan places near the bases, for who eats vegan: fetched ahead from the lodging stage, waited for a little when days are filled.
   await warmVegan(body.trip, body.trip.stage === 'attractions' ? 7000 : 0);
   // The travel guide of the destination is read in the background from the first message, so a later turn finds it ready.

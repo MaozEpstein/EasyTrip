@@ -10,6 +10,7 @@ import { startLive, stopLive } from '../lib/live';
 import { todayOf } from '../lib/today';
 import { dayColor, formatDuration } from '../lib/meta';
 import { usePhone } from '../lib/phone';
+import { RainAlert, WeatherNow } from './Weather';
 import { useApp } from '../store';
 import { MapView } from './LazyMap';
 import { NearbyPanel } from './NearbyPanel';
@@ -61,6 +62,7 @@ export function TodayView() {
 
   const list = (
     <div className="scroll-soft min-h-0 flex-1 space-y-3 overflow-y-auto px-4 pt-3 pb-8">
+      <RainAlert day={day} />
       <NextStop plan={plan} done={mode.done} day={day} />
       <NearbyPanel resting={Boolean(plan.rest?.resting)} />
       <RestBlock plan={plan} />
@@ -120,6 +122,7 @@ export function TodayView() {
             </div>
             <div className="truncate text-[12px] text-ink-500">{trip.title || trip.destination || 'הטיול'}</div>
           </div>
+          <WeatherNow day={day} />
         </div>
         <div className="scrollbar-none -mx-3 mt-2 flex gap-1.5 overflow-x-auto px-3" role="tablist" aria-label="ימי הטיול">
           {trip.days.map((d) => {

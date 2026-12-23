@@ -10,6 +10,8 @@ import { useDetails } from './lib/details';
 import { usePhotoMove } from './lib/photos';
 import { useRest } from './lib/rest';
 import { useRoads } from './lib/roads';
+import { useWeather } from './lib/weather';
+import { WeatherDialog } from './components/Weather';
 import { useEffect, useRef } from 'react';
 import { usePhone, useViewport } from './lib/phone';
 import { PhoneShell } from './components/PhoneShell';
@@ -21,6 +23,7 @@ export default function App() {
   const phone = usePhone();
   useRoads(trip);
   useRest(trip);
+  useWeather(trip);
   useDetails(trip);
   usePhotoMove(trip);
   const home = useApp((s) => s.home);
@@ -65,10 +68,11 @@ export default function App() {
   const share = beside ? sizes.mapSide : sizes.mapStack;
 
   if (fresh || home) return <Welcome />;
-  if (onTrip) return <TodayView />;
-  if (phone) return <PhoneShell beside={beside} />;
+  if (onTrip) return <><TodayView /><WeatherDialog /></>;
+  if (phone) return <><PhoneShell beside={beside} /><WeatherDialog /></>;
   return (
     <div className="flex h-full">
+      <WeatherDialog />
       {/* RTL: the first child sits on the right — the chat. */}
       <ChatPanel />
       {/* A container, so the top bar can tighten when the chat is wide or the window narrow. */}

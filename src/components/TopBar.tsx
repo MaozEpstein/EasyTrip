@@ -3,6 +3,7 @@ import { useEffect, useRef, useState } from 'react';
 import { formatTravelers, formatWhen } from '../lib/meta';
 import { useInstall } from '../lib/install';
 import { usePhone } from '../lib/phone';
+import { WeatherButton } from './Weather';
 import { useApp } from '../store';
 import { ExamplesWindow, type Tab } from './Examples';
 import { SettingsPanel } from './Settings';
@@ -187,6 +188,7 @@ export function MainMenu() {
           <Undo2 className="h-3.5 w-3.5" /> <span className="@max-[1100px]:hidden">שחזר את הטיול הקודם</span>
         </button>
       )}
+      {hasTrip && <WeatherButton className={`${pill} text-ink-700 hover:bg-white hover:text-ink-900`} />}
       {hasTrip && (
         <button
           onClick={() => openLibrary('mine')}

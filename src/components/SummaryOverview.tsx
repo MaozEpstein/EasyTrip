@@ -11,6 +11,7 @@ import { dayDate, dayRestOf } from '../../shared/shabbat';
 import type { Day, FlightLeg, Place, StageId, Trip } from '../../shared/types';
 import { chapterBases, chapterFill, chapterHighlights, chaptersOf, type Chapter } from '../../shared/chapters';
 import { PRIORITY, chapterColor, dayColor, formatDuration, formatTravelers, formatWhen, mapsMode, mapsUrl, stayByNight } from '../lib/meta';
+import { WeatherChip } from './Weather';
 import { useApp } from '../store';
 import { PlaceImage } from './PlaceImage';
 import { EndBadge } from './EndBadge';
@@ -458,6 +459,7 @@ function DayDetails({ trip, day, night, booked }: { trip: Trip; day: Day; night:
         {plan.travelMinutes > 0 && <span className={fact}><RouteIcon className="h-4 w-4 text-ink-400" /> {hoursText(plan.travelMinutes)} בדרך</span>}
         {withCar !== undefined && <span className={fact}>{withCar ? <Car className="h-4 w-4 text-ink-400" /> : <TrainFront className="h-4 w-4 text-ink-400" />} {withCar ? 'יום עם רכב' : 'בלי רכב'}</span>}
         {plan.light && <span className={fact}><Sunset className="h-4 w-4 text-ink-400" /> שקיעה {exactClock(plan.light.set)}</span>}
+        <WeatherChip day={day.number} />
         {night && <span className={`${fact} ${booked ? '' : 'text-ink-500'}`}><BedDouble className="h-4 w-4 text-ink-400" /> {night}</span>}
       </div>
 

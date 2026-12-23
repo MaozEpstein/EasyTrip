@@ -344,6 +344,14 @@ function reduce(trip: Trip, cmd: Command): Trip {
       return { ...trip, days: trip.days.map((d) => (d === day ? { ...d, stops: [...cmd.placeIds] } : d)) };
     }
 
+    case 'swap_days': {
+      const a = trip.days.find((d) => d.number === cmd.a);
+      const b = trip.days.find((d) => d.number === cmd.b);
+      if (!a || !b || a === b) return trip;
+      const plan = (d: typeof a) => ({ stops: d.stops, title: d.title, startTime: d.startTime ?? null });
+      return { ...trip, days: trip.days.map((d) => (d === a ? { ...d, ...plan(b) } : d === b ? { ...d, ...plan(a) } : d)) };
+    }
+
     case 'unassign': {
       const places = setStatus(trip.places, cmd.placeIds, 'suggested');
       for (const id of cmd.placeIds) {

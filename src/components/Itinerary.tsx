@@ -11,6 +11,7 @@ import { STAY_COLOR, STAY_STYLE, STAY_TINT, dayColor, formatDuration, formatNigh
 import { searchBox } from '../lib/outline';
 import { DRAG_TYPE } from '../lib/places';
 import { usePhone } from '../lib/phone';
+import { WeatherChip } from './Weather';
 import { useApp } from '../store';
 import { chapterFill, chapterHighlights, chapterOfDays, chaptersOf, type Chapter } from '../../shared/chapters';
 import { chapterColor } from '../lib/meta';
@@ -337,6 +338,7 @@ function DayCard({ day, stay, slot, alsoSearching }: { day: Day; stay: Stay | nu
             <span className="block truncate text-[12px] leading-snug text-ink-500">{dropAt !== null ? 'שחררו כאן' : dots(facts)}</span>
           </span>
           {plan.rest && <Flame className="h-4 w-4 shrink-0 text-amber-500" aria-label={plan.rest.resting ? 'שבת או חג' : 'ערב שבת או חג'} />}
+          <WeatherChip day={day.number} size="sm" inside />
           {alerts > 0 && (
             <span className="flex shrink-0 items-center gap-0.5 text-[12px] font-semibold text-amber-700" title={alerts === 1 ? 'הערה אחת על היום' : `${alerts} הערות על היום`}>
               <TriangleAlert className="h-3.5 w-3.5 text-amber-500" /> {alerts}
@@ -396,6 +398,7 @@ function DayCard({ day, stay, slot, alsoSearching }: { day: Day; stay: Stay | nu
                   : `כניסת ${plan.rest.eve?.name ?? 'שבת'} ${exactClock(plan.rest.eve!.candle)}`}
               </span>
             )}
+            <WeatherChip day={day.number} />
             {trip.preferences.transport === 'mixed' && trip.daysCount > 1 && <DayRide day={day.number} />}
             {stops.length === 0 ? (
               <span>עדיין ריק</span>

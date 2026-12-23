@@ -2,6 +2,7 @@ import { byRoad } from './flights';
 import { lightOf, seasonOf } from './light';
 import { dayRestOf } from './shabbat';
 import type { Trip } from './types';
+import { tripWeather } from './weather';
 
 export interface PackingGroup {
   title: string;
@@ -22,6 +23,17 @@ export function packingList(trip: Trip): PackingGroup[] {
   const at = stops[0] ?? trip.days.find((d) => d.base?.lat != null)?.base;
   const season = at?.lat != null ? seasonOf(trip, at.lat) : null;
 
+  // Once the weather of the days is known it says more than the season does.
+  const sky = tripWeather(trip);
+  const byWeather = sky
+    ? [
+        ...(sky.coldest <= 3 ? ['מעיל חם', 'שכבות, כובע וכפפות'] : sky.coldest <= 12 ? ['שכבות לבוקר ולערב', 'מעיל קל'] : ['בגדים קלים', 'שכבה דקה לערב']),
+        ...(sky.warmest >= 28 || sky.strongSun ? ['כובע ומשקפי שמש'] : []),
+        ...(sky.rainy ? ['מטרייה או מעיל גשם'] : []),
+        ...(sky.snowy ? ['נעליים חמות שלא מחליקות'] : []),
+      ]
+    : null;
+
   const groups: PackingGroup[] = [
     {
       title: 'מסמכים וכסף',
@@ -41,7 +53,7 @@ export function packingList(trip: Trip): PackingGroup[] {
       title: 'בגדים',
       items: [
         'נעליים נוחות להליכה',
-        ...(season === 'winter' ? ['מעיל חם', 'שכבות, כובע וכפפות', 'מטרייה או מעיל גשם'] : season === 'summer' ? ['בגדים קלים', 'כובע ומשקפי שמש', 'שכבה דקה לערב'] : ['שכבות לפי התחזית', 'מעיל גשם דק']),
+        ...(byWeather ?? (season === 'winter' ? ['מעיל חם', 'שכבות, כובע וכפפות', 'מטרייה או מעיל גשם'] : season === 'summer' ? ['בגדים קלים', 'כובע ומשקפי שמש', 'שכבה דקה לערב'] : ['שכבות לפי התחזית', 'מעיל גשם דק'])),
         ...(water ? ['בגד ים ומגבת', 'כפכפים'] : []),
         ...(night ? ['בגד ליציאה בערב'] : []),
       ],

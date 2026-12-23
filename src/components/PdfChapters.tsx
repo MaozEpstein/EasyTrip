@@ -7,6 +7,7 @@ import { carDaysOf } from '../../shared/frame';
 import { chapterBases, chapterHighlights, chaptersOf, type Chapter as TripChapter } from '../../shared/chapters';
 import { dots, ltr, stayDates } from '../../shared/lodging';
 import { packingList } from '../../shared/packing';
+import { dayLook, dayWeather, deg } from '../../shared/weather';
 import { backupsOf, baseLegs, clock, dayPlan, exactClock, hoursText, lodgingSlots } from '../../shared/plan';
 import { dayDate, dayRestOf } from '../../shared/shabbat';
 import type { Day, FlightLeg, Hospital, Place, Stay, Trip } from '../../shared/types';
@@ -81,6 +82,11 @@ export interface Pictures {
 }
 
 const weekday = new Intl.DateTimeFormat('he-IL', { weekday: 'long', timeZone: 'UTC' });
+/** The weather of a day in a few words for print. What is only the usual of the season says so. */
+const weatherLine = (trip: Trip, day: number) => {
+  const w = dayWeather(trip, day);
+  return w ? `${dayLook(w).emoji} ${ltr(`${deg(w.tmin)}–${deg(w.tmax)}`)}${w.kind === 'typical' ? ' (רגיל לעונה)' : ''}` : null;
+};
 const soft = (color: string, part: number) => `color-mix(in srgb, ${color} ${part}%, white)`;
 const pairs = <T,>(list: T[], n = 2): T[][] => Array.from({ length: Math.ceil(list.length / n) }, (_, i) => list.slice(i * n, i * n + n));
 export const tripName = (trip: Trip) => trip.title || trip.destination || 'הטיול';
@@ -448,6 +454,7 @@ function dayBlocks(trip: Trip, day: Day): Block[] {
     plan.travelMinutes ? `${hoursText(plan.travelMinutes)} בדרך` : null,
     withCar === undefined ? null : withCar ? 'עם רכב' : 'בלי רכב',
     plan.light && plan.stops.length ? `שקיעה ${ltr(exactClock(plan.light.set))}` : null,
+    weatherLine(trip, day.number),
     rest?.eve ? `הדלקת נרות ${ltr(exactClock(rest.eve.candle))}` : null,
     rest?.ends != null ? `צאת ${rest.resting?.name ?? 'שבת'} ${ltr(exactClock(rest.ends))}` : rest?.resting ? (rest.resting.name ?? 'שבת') : null,
   ].filter(Boolean);

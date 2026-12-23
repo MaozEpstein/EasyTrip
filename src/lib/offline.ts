@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { dayPlan, exportRoads, importRoads, travelPairs, type Road } from '../../shared/plan';
 import type { Trip } from '../../shared/types';
+import { downloadWeather } from './weather';
 import { useApp } from '../store';
 import { wantRoads } from './roads';
 
@@ -211,7 +212,7 @@ export async function downloadTrip(trip: Trip, days: number[], onProgress: (p: P
     if (raster && z <= 6) jobs.push(raster.replace('{z}', String(z)).replace('{x}', String(x)).replace('{y}', String(y)));
   }
   const photos = photosOf(trip, days);
-  const total = jobs.length + photos.length + 2;
+  const total = jobs.length + photos.length + 3;
   const step = (phase: string) => () => {
     onProgress({ phase, done: tilesDone + photosDone, total });
   };
@@ -243,6 +244,10 @@ export async function downloadTrip(trip: Trip, days: number[], onProgress: (p: P
   onProgress({ phase: 'מסלולים', done: tilesDone + photosDone + 1, total });
   await wantRoads(travelPairs(trip)).catch(() => undefined);
   await cache.put(ROADS_URL, new Response(JSON.stringify(exportRoads()), { headers: { 'content-type': 'application/json' } }));
+
+  // 6. The weather: every day of the trip, and hour by hour for the chosen days. Kept with the hour it was read at.
+  onProgress({ phase: 'מזג אוויר', done: tilesDone + photosDone + 2, total });
+  await downloadWeather(trip, days).catch(() => undefined);
 
   const meta: OfflineMeta = { at: Date.now(), bytes, tiles: tilesDone, photos: photosDone, title: trip.title || trip.destination || 'הטיול', days };
   writeMeta(meta);

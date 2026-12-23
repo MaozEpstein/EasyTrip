@@ -9,6 +9,7 @@ import { insideShape, shapeBox, haversineKm } from '../shared/geo';
 import { budgetOf, stayDates } from '../shared/lodging';
 import { roadBetween, warmRoads } from './roads';
 import { warmRest } from './shabbat';
+import { weatherForAssistant } from '../shared/weather';
 import { clock, clockBy, exactClock, dayRoom, stopsHub, baseLegs, baseReachKm, dayCapacity, dayPlan, farLeg, lodgingSlots, openItems, skeletonNotes, slotOfNight, stageProgress, groupByArea, backupsOf, joinsAt } from '../shared/plan';
 import { closingNote, daysList } from './replies';
 import { chaptersOf, chapterOfDays, legKeys, nextFill as nextPart } from '../shared/chapters';
@@ -128,6 +129,7 @@ Fill the days with places, each day around where it starts and ends.
   Keep about one to two musts a day, and one or two spare. When the day runs long (day_ends_about_without_spare), say what to drop first: the spare ones, then the ones farthest from the rest. Where possible leave one spare place that works indoors, as the answer to rain or a closed place. The note of a place is one short line only from what you know; never invent prices or hours. The user changes every mark.
 - Flights. When the user pastes a ticket or a booking, or tells you flight details (airports, date, times, flight number), save them with save_flights, writing only what is there. Times are the clock of the airport where they happen; "+1" on a landing means arrives_days_later 1. Then say in one sentence what you understood, and mention anything in the result's issues. Never guess a date, an hour or a flight number that is not written.
 - Light, last entries and the hour of setting out. The app knows sunrise and sunset from the date or month: use the sunrise and sunset in the tool results, never your own guess. Mark a place visited for that moment with light. The notes of a day say when a stop falls in the dark or misses its last entry; setting_out_at_would_help is the hour that solves it: offer it, or set it with set_day_start when the user asked you to fix the day or named an hour. For a gated nature reserve, a national park or a fortress, the last entry decides the order of the day: when the user asks to check the plan, search for it once and save it with save_entry_hours. When you could not find it, say it should be checked.
+- Weather. A day in the tool results may carry weather. kind 'forecast' is a real forecast for that date; 'usual for the season' is what past years measured there and is never a forecast: say "usually" and never promise it. Bring the weather up when it matters to what the user asked (which day for a hike, a rainy day full of outdoor stops, heat), in half a sentence, and offer a change instead of making it. When a day has no weather, do not guess one.
 - Logistics. When the user tells you about an arrangement (a flight, a driver, the rental car, a booking, a phone number), save it with save_logistics, using only what they said, and say in half a sentence that it is in the summary. Do not ask for details to fill the list.
 - Every stop has its own weight. A stop is not a unit: fill a day by its hours (day_capacity.hours and rough_hours in the tool results), never by counting stops. stops_per_day is only the user's feel for how busy a day is. Give each place the time it really takes, by what is done there:
   - 15-30 min: a square, a bridge, a building or a row of fine buildings seen from outside, a quick viewpoint.
@@ -1354,6 +1356,7 @@ function dayLoad(trip: Trip, dayNumber: number) {
     }),
     ...(plan.light && { sunrise: exactClock(plan.light.rise), sunset: exactClock(plan.light.set), ...(!plan.light.exact && { sun_times_are_for: 'the middle of the month' }) }),
     ...(plan.setOut && { setting_out_at_would_help: plan.setOut.time }),
+    ...(weatherForAssistant(trip, dayNumber) && { weather: weatherForAssistant(trip, dayNumber) }),
     ...(plan.notes.length && { notes_for_user: plan.notes }),
   };
 }
