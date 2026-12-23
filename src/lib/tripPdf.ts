@@ -288,7 +288,7 @@ export { fileName };
 
 /** Saves the pages as a file. 'no-browser': this computer has nothing to make a PDF with. */
 export async function savePdf(pages: string, title: string): Promise<'ok' | 'no-browser' | 'failed'> {
-  const res = await fetch('/api/pdf', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ html: pages, css: styles(), title }) }).catch(() => null);
+  const res = await fetch('/api/pdf', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ html: pages, css: styles(), title }), signal: AbortSignal.timeout(90_000) }).catch(() => null);
   if (!res) return 'failed';
   if (res.status === 501) return 'no-browser';
   if (!res.ok) return 'failed';

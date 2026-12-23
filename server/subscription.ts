@@ -106,6 +106,7 @@ export async function runSubscriptionChat(req: ChatRequest, emit: Emit, signal: 
   // The model sometimes thinks aloud in English between tool calls ("Let me check the distance..."). In a Hebrew
   // answer a whole line of plain English is that, not an answer: it is held back until the line is complete, then dropped.
   let pending = '';
+  // eslint-disable-next-line no-control-regex -- the control range is the point: it means "plain characters only"
   const spoken = (line: string) => !(line.replace(/\s/g, '').length >= 25 && /^[\x00-\x7f]+$/.test(line) && /[a-z]{3}/i.test(line) && !/[`{}<>|]|^\s*[-*#\d]/.test(line));
   const say = (delta: string) => {
     pending += delta;

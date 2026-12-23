@@ -39,6 +39,8 @@ export interface Place {
   note?: string;
   /** How many people read the place's English Wikipedia article in a month: a rough sign of how well known it is. 0: asked, and there is no such figure. */
   readers?: number;
+  /** What going in costs. Typed by the traveller, or filled once by the assistant with where it is from. 0: free. */
+  price?: PlacePrice;
   /** The assistant's own line on why this place suits these travellers (not what the place is). Shown on its card. */
   why?: string;
   /** Which request put it on the board (a time): the cards that answer the last one stand first, apart from older ones. */
@@ -190,6 +192,58 @@ export interface Insurance {
 }
 
 export type Currency = 'EUR' | 'USD' | 'ILS' | 'GBP';
+/** The parts a trip's money goes to. */
+export type CostKind = 'flights' | 'lodging' | 'sights' | 'food' | 'around' | 'other';
+
+/** Who wrote a figure. What the traveller typed stays as it is: no estimate replaces it. */
+export interface CostOrigin {
+  by: 'user' | 'assistant';
+  /** Where the assistant took it from: a page, a guide, or its own rough estimate (said as such). */
+  source?: string;
+  /** The day it was written, "2026-12-23". */
+  checked?: string;
+}
+
+export interface PlacePrice extends CostOrigin {
+  amount: number;
+  currency: Currency;
+  /** For one adult, or for everybody together. */
+  per: 'person' | 'all';
+}
+
+export interface BudgetFigure extends CostOrigin {
+  amount: number;
+  currency: Currency;
+}
+
+/** An expense the traveller wrote down: planned ahead, or paid on the road. */
+export interface Expense {
+  id: string;
+  title: string;
+  amount: number;
+  currency: Currency;
+  kind: CostKind;
+  /** The day it belongs to. null: the whole trip. */
+  day: number | null;
+  /** true: money that was really spent. false: a planned expense, part of the estimate. */
+  paid: boolean;
+}
+
+export interface Budget {
+  /** The currency the totals are shown in. */
+  currency: Currency;
+  /** "My budget": the most the trip should cost, in that currency. A mark to compare with, never a limit. */
+  ceiling: number | null;
+  /** The money the ceiling is in: it keeps its own currency when the totals are shown in another. */
+  ceilingCurrency?: Currency;
+  /**
+   * Whole parts of the cost. flights: all the tickets together. food: one person, one day. around: getting around for
+   * the whole trip (car, fuel, tickets). lodging: one room for one night, for the nights that have no priced place yet.
+   */
+  figures: Partial<Record<'flights' | 'food' | 'around' | 'lodging', BudgetFigure>>;
+  expenses: Expense[];
+}
+
 export interface StayPrice {
   amount: number;
   currency: Currency;
@@ -398,6 +452,8 @@ export interface Trip {
   /** Arrangements around the trip: flights, transfers, the rental car, bookings, contacts. */
   logistics: LogisticsItem[];
   insurance: Insurance | null;
+  /** What the trip costs: the figures typed or estimated, and the expenses written down. */
+  budget: Budget;
   /** What really happened, per day (key = day number). Written by the traveller, during or after the trip. */
   diary: Record<string, string>;
   /** The stage open on the board right now. */
@@ -502,6 +558,14 @@ export type Command =
   | { type: 'set_insurance'; patch: Partial<Insurance> }
   /** What happened on a day. Empty text clears it. */
   | { type: 'set_diary'; day: number; text: string }
+  | { type: 'set_budget'; currency?: Currency; ceiling?: number | null; ceilingCurrency?: Currency }
+  /** A figure the traveller typed. null: back to the estimate. */
+  | { type: 'set_budget_figure'; key: 'flights' | 'food' | 'around' | 'lodging'; figure: { amount: number; currency: Currency } | null }
+  | { type: 'set_place_price'; placeId: string; price: { amount: number; currency: Currency; per: 'person' | 'all' } | null }
+  /** The assistant's one pass over the trip. It never replaces what the traveller typed. */
+  | { type: 'fill_prices'; places: { placeId: string; amount: number; currency: Currency; per: 'person' | 'all'; source: string; checked?: string | null }[]; figures?: Partial<Record<'food' | 'around' | 'lodging' | 'flights', { amount: number; currency: Currency; source: string; checked?: string | null }>>; checked: string }
+  | { type: 'set_expense'; expense: { id: string; title: string; amount: number; currency: Currency; kind: CostKind; day: number | null; paid: boolean } }
+  | { type: 'remove_expense'; id: string }
   /** Fills in or corrects one flight. Its times, date and airports also set the matching facts of the trip. */
   | { type: 'set_flight'; leg: 'out' | 'back'; patch: Partial<FlightLeg> }
   | { type: 'set_flight_times'; landing?: string | null; takeoff?: string | null }

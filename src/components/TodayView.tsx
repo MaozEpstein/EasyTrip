@@ -12,6 +12,7 @@ import { dayColor, formatDuration } from '../lib/meta';
 import { usePhone } from '../lib/phone';
 import { RainAlert, WeatherNow } from './Weather';
 import { SearchRow } from './Search';
+import { ExpensesCard } from './Budget';
 import { useApp } from '../store';
 import { MapView } from './LazyMap';
 import { NearbyPanel } from './NearbyPanel';
@@ -69,6 +70,7 @@ export function TodayView() {
       <NearbyPanel resting={Boolean(plan.rest?.resting)} />
       <RestBlock plan={plan} />
       <AllStops plan={plan} done={mode.done} color={color} />
+      <ExpensesCard day={day} />
       <Logistics trip={trip} day={day} />
       <Emergency trip={trip} />
     </div>

@@ -5,7 +5,7 @@ import { BAGGAGE_ENGLISH, type FareHint, type FareRoute, type FareScoutResult, t
 import { hasSubscriptionLogin, subprocessEnv } from './subscription';
 
 const sessionsDir = path.resolve('.autoroute-sessions');
-const PLACE = /^[\p{L}\p{N} .,'’\-]{2,60}$/u;
+const PLACE = /^[\p{L}\p{N} .,'’-]{2,60}$/u;
 const DAY = /^\d{4}-\d{2}-\d{2}$/;
 
 export function parseFareRequest(b: unknown): { route: FareRoute; settings: FareSettings } | null {

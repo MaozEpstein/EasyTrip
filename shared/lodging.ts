@@ -66,8 +66,13 @@ export const CURRENCIES: { id: Currency; sign: string }[] = [
   { id: 'GBP', sign: '£' },
 ];
 
-export const formatPrice = (amount: number, currency: Currency) =>
-  ltr(`${Math.round(amount).toLocaleString('en-US')}${CURRENCIES.find((c) => c.id === currency)!.sign}`);
+/** A sum with its sign. Whole units, but a small one keeps its decimal so that it never reads as nothing. */
+export const formatPrice = (amount: number, currency: Currency) => {
+  const sign = CURRENCIES.find((c) => c.id === currency)?.sign ?? String(currency ?? '');
+  const n = Number.isFinite(amount) ? amount : 0;
+  const text = Math.abs(n) >= 10 || Number.isInteger(n) ? Math.round(n).toLocaleString('en-US') : n > 0 && n < 0.1 ? '0.1' : (Math.round(n * 10) / 10).toLocaleString('en-US');
+  return ltr(`${text}${sign}`);
+};
 
 /** What the closed places cost, per currency, and how many of them have no price written down. */
 export function lodgingCost(trip: Trip): { totals: { currency: Currency; amount: number }[]; booked: number; unpriced: number } {

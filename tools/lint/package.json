@@ -1,0 +1,14 @@
+{
+  "name": "easytrip-lint",
+  "private": true,
+  "type": "module",
+  "description": "ESLint lives here with its own TypeScript 5: the project's TypeScript 7 has no JavaScript interface for it to read.",
+  "devDependencies": {
+    "@eslint/js": "^9.0.0",
+    "eslint": "^9.0.0",
+    "eslint-plugin-react-hooks": "^5.0.0",
+    "globals": "^15.0.0",
+    "typescript": "~5.9.0",
+    "typescript-eslint": "^8.0.0"
+  }
+}

@@ -47,6 +47,7 @@ import { DiscoveryTray } from './DiscoveryTray';
 import { FlightStage } from './FlightStage';
 import { DiaryPanel, LogisticsPanel } from './Logbook';
 import { useSearchUi } from '../lib/search';
+import { BudgetButton } from './Budget';
 import { baseBox, searchBox } from '../lib/outline';
 import { EndBadge } from './EndBadge';
 import { findLodging } from '../lib/resolve';
@@ -552,6 +553,7 @@ function SkeletonStage() {
   const trip = useApp((s) => s.trip);
   const options = useApp((s) => s.skeletonOptions);
   const { send, goToStage, dispatch } = useApp.getState();
+  useApp((s) => s.roadsTick);
 
   if (!trip.days.length) {
     return (
@@ -566,7 +568,6 @@ function SkeletonStage() {
     );
   }
 
-  useApp((s) => s.roadsTick);
   const legs = baseLegs(trip);
   const chapters = chaptersOf(trip);
   const notes = skeletonNotes(trip);
@@ -1655,6 +1656,7 @@ function SummaryStage() {
       </div>
       {tab === 'logistics' && <LogisticsPanel />}
       {tab === 'diary' && <DiaryPanel />}
+      {tab === 'open' && <BudgetButton />}
       {tab === 'open' && <SummaryOverview items={items} />}
       {tab === 'open' && cost.totals.length > 0 && (
         <button

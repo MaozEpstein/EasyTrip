@@ -11,7 +11,10 @@
     "start": "tsx --use-system-ca server/index.ts",
     "typecheck": "tsc --noEmit",
     "test": "node --import tsx --test tests/*.test.ts",
-    "jewish:world": "node --use-system-ca scripts/jewish-world.mjs"
+    "jewish:world": "node --use-system-ca scripts/jewish-world.mjs",
+    "lint": "node tools/lint/node_modules/eslint/bin/eslint.js -c tools/lint/eslint.config.js src shared server tests",
+    "lint:install": "npm install --prefix tools/lint",
+    "e2e": "playwright test -c tests/e2e/playwright.config.ts"
   },
   "dependencies": {
     "@anthropic-ai/claude-agent-sdk": "^0.3.346",
@@ -28,6 +31,7 @@
     "zustand": "^5.1.0"
   },
   "devDependencies": {
+    "@playwright/test": "^1.66.1",
     "@tailwindcss/vite": "^4.3.5",
     "@types/express": "^5.0.6",
     "@types/node": "^26.6.12",

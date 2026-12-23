@@ -3,7 +3,7 @@ import { DEFAULT_OBSERVANCE, cleanObservance } from './shabbat';
 import { airportByCode, airportLabel, airportOfBase, findAirports } from './airports';
 import { addDaysISO, blankFlights, cleanFlight, flightKnown } from './flights';
 import { BUDGET_LEVELS, INTERESTS, PACES, PARTIES, TRANSPORTS } from './frame';
-import type { AttractionsBrief, Command, Day, DayBase, Insurance, LogisticsKind, Place, Preferences, Stay, Travelers, Trip } from './types';
+import type { AttractionsBrief, Budget, BudgetFigure, Command, CostKind, Currency, Day, DayBase, Expense, Insurance, LogisticsKind, Place, PlacePrice, Preferences, Stay, Travelers, Trip } from './types';
 
 export const MAX_DAYS = 30;
 
@@ -44,6 +44,7 @@ export function emptyTrip(): Trip {
     logistics: [],
     insurance: null,
     diary: {},
+    budget: { currency: 'ILS', ceiling: null, figures: {}, expenses: [] },
     stage: 'frame',
   };
 }
@@ -77,11 +78,13 @@ function cleanCarDays(v: unknown): number[] | null {
 const clamp = (n: number, min: number, max: number) => Math.max(min, Math.min(max, Math.floor(n)));
 
 /** Keeps one age per child: extra ages are dropped, missing ones stay unknown. */
+const count = (v: unknown, fallback: number) => (typeof v === 'number' && Number.isFinite(v) ? v : fallback);
+
 function cleanTravelers(t: Partial<Travelers>): Travelers {
-  const children = clamp(t.children ?? 0, 0, 20);
-  const ages = (t.childAges ?? []).map((a) => (typeof a === 'number' && Number.isFinite(a) ? clamp(a, 0, 17) : null));
+  const children = clamp(count(t.children, 0), 0, 20);
+  const ages = (Array.isArray(t.childAges) ? t.childAges : []).map((a) => (typeof a === 'number' && Number.isFinite(a) ? clamp(a, 0, 17) : null));
   return {
-    adults: clamp(t.adults ?? 2, 1, 20),
+    adults: clamp(count(t.adults, 2), 1, 20),
     children,
     childAges: Array.from({ length: children }, (_, i) => ages[i] ?? null),
   };
@@ -127,8 +130,43 @@ function cleanInsurance(i: Partial<Insurance> | null | undefined): Insurance | n
 const CATEGORIES = ['nature', 'city', 'culture', 'food', 'lodging'];
 
 /** A place of a kind the board does not know would leave it without a pin to draw: it becomes a general stop. */
+const DATE = /^\d{4}-\d{2}-\d{2}$/;
+
+/** A price as the form can write it: a sum, one of the four coins, and who wrote it. Anything else is no price. */
+function cleanPlacePrice(v: unknown): PlacePrice | undefined {
+  const x = v as Partial<PlacePrice> | null;
+  const amount = sum(x?.amount);
+  const currency = coin(x?.currency);
+  if (!x || typeof x !== 'object' || amount === null || !currency) return undefined;
+  return { amount, currency, per: x.per === 'all' ? 'all' : 'person', by: x.by === 'assistant' ? 'assistant' : 'user', ...(typeof x.source === 'string' && x.source.trim() && { source: x.source.trim().slice(0, 120) }), ...(typeof x.checked === 'string' && DATE.test(x.checked) && { checked: x.checked }) };
+}
+
 const knownPlaces = (places: Trip['places'] | undefined): Trip['places'] =>
-  Object.fromEntries(Object.entries(places ?? {}).map(([id, p]) => [id, CATEGORIES.includes(p.category) ? p : { ...p, category: 'city' as const }]));
+  Object.fromEntries(
+    Object.entries(places && typeof places === 'object' ? places : {})
+      .filter(([, p]) => p && typeof p === 'object' && typeof p.id === 'string' && typeof p.name === 'string')
+      .map(([id, p]) => {
+        const { price: raw, ...rest } = p;
+        const card = CATEGORIES.includes(rest.category) ? rest : { ...rest, category: 'city' as const };
+        const price = cleanPlacePrice(raw);
+        return [id, price ? { ...card, price } : card];
+      }),
+  );
+
+/** Stays keep a whole number of nights and a price that can be shown, or none. */
+function cleanStays(stays: unknown): Trip['stays'] {
+  if (!stays || typeof stays !== 'object' || Array.isArray(stays)) return {};
+  const out: Trip['stays'] = {};
+  for (const [id, s] of Object.entries(stays as Trip['stays'])) {
+    if (!s || typeof s !== 'object' || typeof s.id !== 'string') continue;
+    const { price: raw, ...rest } = s;
+    const amount = sum(raw?.amount);
+    const currency = coin(raw?.currency);
+    const nights = Array.isArray(s.nights) ? [...new Set(s.nights.filter((n) => Number.isInteger(n) && n >= 1))].sort((a, b) => a - b) : [];
+    out[id] = { ...rest, nights, ...(amount !== null && currency ? { price: { amount, currency } } : { price: null }) };
+  }
+  return out;
+}
 
 /** Trips saved before lodging existed lack the newer fields. */
 export function normalizeTrip(trip: Trip): Trip {
@@ -142,7 +180,7 @@ export function normalizeTrip(trip: Trip): Trip {
     preferences: cleanPreferences({ ...trip.preferences, diet: trip.preferences?.diet ?? (trip.attractionsBrief as { diet?: unknown } | null)?.diet }),
     destinationSpots: trip.destinationSpots ?? [],
     travelers: cleanTravelers(trip.travelers ?? {}),
-    stays: trip.stays ?? {},
+    stays: cleanStays(trip.stays),
     places: knownPlaces(trip.places),
     startDate: trip.startDate ?? null,
     lodgingBrief: trip.lodgingBrief ? { ...trip.lodgingBrief, customNeeds: trip.lodgingBrief.customNeeds ?? [] } : null,
@@ -153,8 +191,63 @@ export function normalizeTrip(trip: Trip): Trip {
     logistics: Array.isArray(trip.logistics) ? trip.logistics.filter((l) => l && typeof l.id === 'string') : [],
     insurance: cleanInsurance(trip.insurance),
     diary: trip.diary && typeof trip.diary === 'object' ? trip.diary : {},
-    days: (trip.days ?? []).map((d) => ({ ...blankDay(d.number), ...d })),
+    budget: cleanBudget(trip.budget, typeof trip.daysCount === 'number' ? trip.daysCount : 0),
+    days: onceEach((trip.days ?? []).map((d) => ({ ...blankDay(d.number), ...d }))),
     stage: trip.stage ?? (Object.keys(trip.places ?? {}).length ? 'attractions' : 'frame'),
+  };
+}
+
+const MONEY: Currency[] = ['EUR', 'USD', 'ILS', 'GBP'];
+const KINDS: CostKind[] = ['flights', 'lodging', 'sights', 'food', 'around', 'other'];
+const FIGURES = ['flights', 'food', 'around', 'lodging'] as const;
+const sum = (v: unknown): number | null => (typeof v === 'number' && Number.isFinite(v) && v >= 0 && v <= 10_000_000 ? Math.round(v * 100) / 100 || 0 : null);
+
+/** A stop stands on one day only: a second mention is dropped. */
+function onceEach(days: Day[]): Day[] {
+  const seen = new Set<string>();
+  return days.map((d) => ({ ...d, stops: (Array.isArray(d.stops) ? d.stops : []).filter((id) => typeof id === 'string' && !seen.has(id) && (seen.add(id), true)) }));
+}
+
+/** A name without the invisible and direction-switching characters, cut to its length by whole characters. */
+const cleanTitle = (v: unknown, max: number) => (typeof v === 'string' ? Array.from(v.replace(/[\u200b-\u200f\u202a-\u202e\u2060-\u2069\ufeff]/g, '').trim()).slice(0, max).join('').trim() : '');
+const coin = (v: unknown): Currency | null => (MONEY.includes(v as Currency) ? (v as Currency) : null);
+
+function cleanFigure(f: unknown): BudgetFigure | null {
+  const v = f as Partial<BudgetFigure> | null;
+  const amount = sum(v?.amount);
+  const currency = coin(v?.currency);
+  if (!v || amount === null || !currency) return null;
+  return { amount, currency, by: v.by === 'assistant' ? 'assistant' : 'user', ...(typeof v.source === 'string' && v.source.trim() && { source: v.source.trim().slice(0, 120) }), ...(typeof v.checked === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(v.checked) && { checked: v.checked }) };
+}
+
+function cleanExpense(e: unknown, days: number): Expense | null {
+  const v = e as Partial<Expense> | null;
+  const amount = sum(v?.amount);
+  const currency = coin(v?.currency);
+  const title = cleanTitle(v?.title, 80);
+  if (!v || typeof v.id !== 'string' || !v.id || amount === null || !currency || !title) return null;
+  const day = Number.isInteger(v.day) && v.day! >= 1 && v.day! <= days ? v.day! : null;
+  return { id: v.id.slice(0, 60), title, amount, currency, kind: KINDS.includes(v.kind as CostKind) ? (v.kind as CostKind) : 'other', day, paid: v.paid === true };
+}
+
+function cleanBudget(b: unknown, days: number): Budget {
+  const v = (b ?? {}) as Partial<Budget>;
+  const figures: Budget['figures'] = {};
+  for (const key of FIGURES) {
+    const f = cleanFigure(v.figures?.[key]);
+    if (f) figures[key] = f;
+  }
+  const currency = coin(v.currency);
+  const c = sum(v.ceiling);
+  const ceiling = currency && c !== null && c >= 1 ? c : null;
+  const seen = new Set<string>();
+  return {
+    currency: currency ?? 'ILS',
+    ceiling,
+    ...(ceiling !== null && { ceilingCurrency: coin(v.ceilingCurrency) ?? currency! }),
+    figures,
+    // An id is kept once: the first of two with the same id stays.
+    expenses: (Array.isArray(v.expenses) ? v.expenses : []).map((e) => cleanExpense(e, days)).filter((e): e is Expense => e !== null && !seen.has(e.id) && (seen.add(e.id), true)).slice(0, 500),
   };
 }
 
@@ -210,6 +303,8 @@ function resizeDays(trip: Trip, count: number): Trip {
     ),
     // The last day ends with the way home: the nights are 1 to n-1.
     stays: pruneStays(trip.stays, Math.max(0, n - 1)),
+    // Money tied to a day the trip no longer has belongs to the whole trip now.
+    budget: { ...trip.budget, expenses: trip.budget.expenses.map((e) => (e.day !== null && e.day > n ? { ...e, day: null } : e)) },
   };
 }
 
@@ -314,7 +409,8 @@ function reduce(trip: Trip, cmd: Command): Trip {
         if (cmd.replace && p.status === 'suggested' && !p.backupDay) continue;
         places[p.id] = p;
       }
-      for (const p of cmd.places) places[p.id] = { ...p, status: 'suggested' };
+      // A card for a place that is already here keeps the price someone wrote on it.
+      for (const p of cmd.places) places[p.id] = { ...p, status: 'suggested', ...(!p.price && trip.places[p.id]?.price && { price: trip.places[p.id].price }) };
       return { ...trip, places };
     }
 
@@ -507,7 +603,7 @@ function reduce(trip: Trip, cmd: Command): Trip {
       if (p.address === null) next.address = null;
       else if (typeof p.address === 'string') next.address = p.address.trim().slice(0, 240) || null;
       if (p.price === null) next.price = null;
-      else if (p.price && Number.isFinite(p.price.amount) && p.price.amount > 0 && ['EUR', 'USD', 'ILS', 'GBP'].includes(p.price.currency)) {
+      else if (p.price && Number.isFinite(p.price.amount) && p.price.amount >= 0 && p.price.amount <= 10_000_000 && ['EUR', 'USD', 'ILS', 'GBP'].includes(p.price.currency)) {
         next.price = { amount: Math.round(p.price.amount), currency: p.price.currency };
       }
       return { ...trip, stays: { ...trip.stays, [stay.id]: next } };
@@ -658,6 +754,97 @@ function reduce(trip: Trip, cmd: Command): Trip {
 
     case 'set_insurance':
       return { ...trip, insurance: cleanInsurance({ ...trip.insurance, ...cmd.patch }) };
+
+    case 'set_budget': {
+      const budget = { ...trip.budget };
+      if (coin(cmd.currency)) budget.currency = cmd.currency!;
+      if (cmd.ceiling === null) {
+        budget.ceiling = null;
+        delete budget.ceilingCurrency;
+      } else {
+        const c = sum(cmd.ceiling);
+        if (c !== null && c >= 1) {
+          budget.ceiling = c;
+          budget.ceilingCurrency = coin(cmd.ceilingCurrency) ?? budget.currency;
+        }
+      }
+      // Nothing changed: no new trip, so nothing is added to the history.
+      return JSON.stringify(budget) === JSON.stringify(trip.budget) ? trip : { ...trip, budget };
+    }
+
+    case 'set_budget_figure': {
+      if (!FIGURES.includes(cmd.key)) return trip;
+      const figures = { ...trip.budget.figures };
+      if (cmd.figure === null) {
+        if (!figures[cmd.key]) return trip;
+        delete figures[cmd.key];
+      } else {
+        // A figure that cannot be kept (too large, no such coin) changes nothing: what was there stays.
+        const figure = cleanFigure({ amount: cmd.figure?.amount, currency: cmd.figure?.currency, by: 'user' });
+        if (!figure) return trip;
+        figures[cmd.key] = figure;
+      }
+      return { ...trip, budget: { ...trip.budget, figures } };
+    }
+
+    case 'set_place_price': {
+      if (!Object.hasOwn(trip.places, cmd.placeId)) return trip;
+      const place = trip.places[cmd.placeId];
+      const next: Place = { ...place };
+      if (cmd.price === null) {
+        if (!place.price) return trip;
+        delete next.price;
+      } else {
+        const amount = sum(cmd.price?.amount);
+        const currency = coin(cmd.price?.currency);
+        if (amount === null || !currency) return trip;
+        next.price = { amount, currency, per: cmd.price.per === 'all' ? 'all' : 'person', by: 'user' };
+      }
+      return { ...trip, places: { ...trip.places, [cmd.placeId]: next } };
+    }
+
+    case 'fill_prices': {
+      const checked = DATE.test(cmd.checked) ? cmd.checked : undefined;
+      // A date of its own for one price; null: no date (a price from memory was checked nowhere).
+      const when = (c: unknown) => (c === null ? undefined : typeof c === 'string' && DATE.test(c) ? c : checked);
+      const places = { ...trip.places };
+      let changed = false;
+      for (const p of Array.isArray(cmd.places) ? cmd.places : []) {
+        if (!p || typeof p !== 'object' || !Object.hasOwn(places, p.placeId)) continue;
+        const place = places[p.placeId];
+        const amount = sum(p.amount);
+        const currency = coin(p.currency);
+        // What the traveller typed is theirs.
+        if (amount === null || !currency || place.price?.by === 'user') continue;
+        const day = when(p.checked);
+        places[p.placeId] = { ...place, price: { amount, currency, per: p.per === 'all' ? 'all' : 'person', by: 'assistant', ...(typeof p.source === 'string' && p.source.trim() && { source: p.source.trim().slice(0, 120) }), ...(day && { checked: day }) } };
+        changed = true;
+      }
+      const figures = { ...trip.budget.figures };
+      for (const key of FIGURES) {
+        const f = cmd.figures?.[key];
+        if (!f || figures[key]?.by === 'user') continue;
+        const figure = cleanFigure({ ...f, by: 'assistant', checked: when(f.checked) });
+        if (figure) {
+          figures[key] = figure;
+          changed = true;
+        }
+      }
+      return changed ? { ...trip, places, budget: { ...trip.budget, figures } } : trip;
+    }
+
+    case 'set_expense': {
+      const expense = cleanExpense(cmd.expense, trip.daysCount);
+      if (!expense) return trip;
+      const there = trip.budget.expenses.find((e) => e.id === expense.id);
+      if (!there && trip.budget.expenses.length >= 500) return trip;
+      if (there && JSON.stringify(there) === JSON.stringify(expense)) return trip;
+      return { ...trip, budget: { ...trip.budget, expenses: there ? trip.budget.expenses.map((e) => (e.id === expense.id ? expense : e)) : [...trip.budget.expenses, expense] } };
+    }
+
+    case 'remove_expense':
+      if (!trip.budget.expenses.some((e) => e.id === cmd.id)) return trip;
+      return { ...trip, budget: { ...trip.budget, expenses: trip.budget.expenses.filter((e) => e.id !== cmd.id) } };
 
     case 'set_diary': {
       if (!Number.isInteger(cmd.day) || cmd.day < 1 || cmd.day > trip.daysCount) return trip;

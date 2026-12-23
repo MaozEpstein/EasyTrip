@@ -58,7 +58,7 @@ export async function localTripsRoute(method: string, id: string | null, body: u
 export function installLocalTrips() {
   const real = window.fetch.bind(window);
   let local: Promise<boolean> | null = null;
-  const useLocal = () =>
+  const isLocal = () =>
     (local ??= real('/api/health')
       .then((r) => r.json())
       .then((h: { saving?: boolean; demo?: boolean }) => h.saving === false || Boolean(h.demo))
@@ -67,7 +67,7 @@ export function installLocalTrips() {
     const href = typeof input === 'string' ? input : input instanceof URL ? input.href : input.url;
     const url = new URL(href, location.href);
     const m = url.origin === location.origin && /^\/api\/my-trips(?:\/([\w-]+))?$/.exec(url.pathname);
-    if (!m || !(await useLocal())) return real(input, init);
+    if (!m || !(await isLocal())) return real(input, init);
     let body: unknown = null;
     try {
       body = init?.body ? JSON.parse(String(init.body)) : null;

@@ -60,7 +60,7 @@ export function ShareDialog({ onClose }: { onClose: () => void }) {
             <h3 className="flex items-center gap-2 text-[14px] font-bold text-ink-900">
               <Link2 className="h-4 w-4 text-brand-600" /> קישור לטיול
             </h3>
-            <p className="mt-1 text-[13px] leading-relaxed text-ink-600">מי שיפתח את הקישור יראה את הטיול כמו שהוא עכשיו, ויוכל לשמור עותק ולערוך אותו. הקישור לא מכיל את הביטוח והיומן האישי.</p>
+            <p className="mt-1 text-[13px] leading-relaxed text-ink-600">מי שיפתח את הקישור יראה את הטיול כמו שהוא עכשיו, ויוכל לשמור עותק ולערוך אותו. הקישור לא מכיל את הביטוח, היומן, ההוצאות והתקציב האישי שלכם.</p>
             <div className="mt-3 flex items-center gap-2">
               <input id="share-link" readOnly dir="ltr" value={link ?? 'מכין קישור…'} onFocus={(e) => e.currentTarget.select()} className="h-10 min-w-0 flex-1 rounded-xl border border-sand-200 bg-white px-3 text-[12px] text-ink-700 outline-none" />
               <button onClick={() => void copy()} disabled={!link} className="flex h-10 shrink-0 items-center gap-1.5 rounded-full bg-brand-500 px-4 text-[13px] font-bold text-white transition hover:bg-brand-600 disabled:opacity-50">

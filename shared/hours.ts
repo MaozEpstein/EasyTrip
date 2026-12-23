@@ -10,7 +10,7 @@ export function hebrewHours(raw: string): string | null {
   const text = raw.trim();
   if (text === '24/7') return 'פתוח תמיד';
   // Comments, week numbers, fallbacks and other rare forms are left to the original.
-  if (/["\[\]|]|week|easter|SH|dawn|dusk/i.test(text)) return null;
+  if (/["[\]|]|week|easter|SH|dawn|dusk/i.test(text)) return null;
   const rules = text.split(';').map((r) => r.trim()).filter(Boolean);
   const out: string[] = [];
   for (const rule of rules) {
@@ -64,7 +64,7 @@ const minutesOfClock = (t: string) => {
 export function weekHours(raw: string): { open: number; close: number }[][] | null {
   const text = raw.trim();
   if (text === '24/7') return Array.from({ length: 7 }, () => [{ open: 0, close: 1440 }]);
-  if (/["\[\]|]|week|easter|SH|PH|dawn|dusk|sunrise|sunset/i.test(text) || /[A-Z][a-z]{2}\s*[-:]/.test(text.replace(/\b(Mo|Tu|We|Th|Fr|Sa|Su)\b/g, ''))) return null;
+  if (/["[\]|]|week|easter|SH|PH|dawn|dusk|sunrise|sunset/i.test(text) || /[A-Z][a-z]{2}\s*[-:]/.test(text.replace(/\b(Mo|Tu|We|Th|Fr|Sa|Su)\b/g, ''))) return null;
   const week: { open: number; close: number }[][] = Array.from({ length: 7 }, () => []);
   let any = false;
   for (const rule of text.split(';').map((r) => r.trim()).filter(Boolean)) {

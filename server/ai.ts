@@ -10,6 +10,7 @@ import { budgetOf, stayDates } from '../shared/lodging';
 import { roadBetween, warmRoads } from './roads';
 import { warmRest } from './shabbat';
 import { weatherForAssistant } from '../shared/weather';
+import { budgetForAssistant, unpriced } from '../shared/budget';
 import { clock, clockBy, exactClock, dayRoom, stopsHub, baseLegs, baseReachKm, dayCapacity, dayPlan, farLeg, lodgingSlots, openItems, skeletonNotes, slotOfNight, stageProgress, groupByArea, backupsOf, joinsAt } from '../shared/plan';
 import { closingNote, daysList } from './replies';
 import { chaptersOf, chapterOfDays, legKeys, nextFill as nextPart } from '../shared/chapters';
@@ -129,6 +130,7 @@ Fill the days with places, each day around where it starts and ends.
   Keep about one to two musts a day, and one or two spare. When the day runs long (day_ends_about_without_spare), say what to drop first: the spare ones, then the ones farthest from the rest. Where possible leave one spare place that works indoors, as the answer to rain or a closed place. The note of a place is one short line only from what you know; never invent prices or hours. The user changes every mark.
 - Flights. When the user pastes a ticket or a booking, or tells you flight details (airports, date, times, flight number), save them with save_flights, writing only what is there. Times are the clock of the airport where they happen; "+1" on a landing means arrives_days_later 1. Then say in one sentence what you understood, and mention anything in the result's issues. Never guess a date, an hour or a flight number that is not written.
 - Light, last entries and the hour of setting out. The app knows sunrise and sunset from the date or month: use the sunrise and sunset in the tool results, never your own guess. Mark a place visited for that moment with light. The notes of a day say when a stop falls in the dark or misses its last entry; setting_out_at_would_help is the hour that solves it: offer it, or set it with set_day_start when the user asked you to fix the day or named an hour. For a gated nature reserve, a national park or a fortress, the last entry decides the order of the day: when the user asks to check the plan, search for it once and save it with save_entry_hours. When you could not find it, say it should be checked.
+- Costs. trip_state.budget says what is known about the cost of the trip and which stops have no entry price. When the user asks to estimate the costs or to fill prices, call set_prices for every stop in stops_without_price, in one or two calls, with food_per_person_per_day and getting_around_whole_trip when those are missing: the full adult price, 0 for a free place, and basis honest for each (a price a tool result gave in this conversation, or 'memory' for what you know; the app then shows it as an unchecked estimate). Do not run a search per place: search only for the one or two most expensive tickets when search is at hand. Never touch a figure whose set_by is user. Flights and lodging are not yours to estimate. The budget is a mark to compare with: when the total passes the user's ceiling, say so in half a sentence and name what costs most; never remove a place for it unless asked.
 - Weather. A day in the tool results may carry weather. kind 'forecast' is a real forecast for that date; 'usual for the season' is what past years measured there and is never a forecast: say "usually" and never promise it. Bring the weather up when it matters to what the user asked (which day for a hike, a rainy day full of outdoor stops, heat), in half a sentence, and offer a change instead of making it. When a day has no weather, do not guess one.
 - Logistics. When the user tells you about an arrangement (a flight, a driver, the rental car, a booking, a phone number), save it with save_logistics, using only what they said, and say in half a sentence that it is in the summary. Do not ask for details to fill the list.
 - Every stop has its own weight. A stop is not a unit: fill a day by its hours (day_capacity.hours and rough_hours in the tool results), never by counting stops. stops_per_day is only the user's feel for how busy a day is. Give each place the time it really takes, by what is done there:
@@ -397,6 +399,23 @@ export const toolInputs = {
       .enum(['back_to_suggestions', 'dismiss'])
       .describe('back_to_suggestions frees its nights but keeps the card; dismiss hides it entirely.'),
   }),
+  set_prices: z.object({
+    places: z
+      .array(
+        z.object({
+          place_id: z.string(),
+          amount: z.number().min(0).max(100000).describe('The full adult price of going in, in the currency given. 0 when entry is free.'),
+          currency: z.enum(['EUR', 'USD', 'ILS', 'GBP']).describe('One of these four. Turn a local price (forint, lari) into euros yourself, rounded.'),
+          per: z.enum(['person', 'all']).describe("'person': for one adult. 'all': one price for the whole party (a private tour, a car entry)."),
+          basis: z.enum(['web_search', 'place_details', 'guide', 'memory']).describe("Where the price is from. 'memory' is your own knowledge and is shown to the user as an unchecked estimate."),
+          read_on: z.string().max(100).optional().describe('With web_search, place_details or guide: the site or guide it was read on.'),
+        }),
+      )
+      .max(120)
+      .optional(),
+    food_per_person_per_day: z.object({ amount: z.number().min(0).max(2000), currency: z.enum(['EUR', 'USD', 'ILS', 'GBP']), basis: z.enum(['web_search', 'guide', 'memory']), read_on: z.string().max(100).optional() }).optional().describe('What one person spends on food in a day at this destination, at the spending level and the diet of these travellers.'),
+    getting_around_whole_trip: z.object({ amount: z.number().min(0).max(100000), currency: z.enum(['EUR', 'USD', 'ILS', 'GBP']), basis: z.enum(['web_search', 'guide', 'memory']), read_on: z.string().max(100).optional() }).optional().describe('Getting around for the whole party and the whole trip: car rental, fuel for the distances of the plan, tolls and parking; or tickets and passes on public transport.'),
+  }),
   mark_places: z.object({
     marks: z
       .array(
@@ -529,6 +548,7 @@ export const toolDescriptions: Record<ToolName, string> = {
   set_day_start: 'Set the hour one day of the trip sets out. All the hours of its stops follow. Not for a first day that begins with a landing: there the flight decides.',
   save_logistics: 'Save arrangements the user tells you about (flight, driver, rental car, booking, phone number) in the logistics list of the summary. Only what they said.',
   save_flights: 'Save the flights of the trip as they are written on a ticket or a booking the user pasted or described: airports, date, times, airline, flight number. Only what is written; they appear on the flight stage marked as read from the ticket, for the user to check.',
+  set_prices: 'Write entry prices of stops and the two daily-cost estimates into the trip budget. Only when the user asks to estimate costs or fill prices. A price the user typed is kept: the app refuses to replace it.',
   mark_places: 'Mark places as must-do or "if we manage", or write the short note of a place (price, who it suits). Changes nothing else.',
   set_day_bases:
     'Set the skeleton of the trip: the town the trip is based in on each day, and optionally where it lands and takes off. The app locates each one on the map. Returns the legs of the skeleton with travel estimates between them, notes for the user, and the lodging slots that follow.',
@@ -680,6 +700,7 @@ export function snapshot(trip: Trip, said = ''): string {
       focus: 'The user is working on attractions. Answer about attractions only. Do not end this answer by offering lodging or any other stage; the user moves on when they choose to.',
     }),
     day_capacity: { stops: dayCapacity(trip).stops, hours: dayCapacity(trip).minutes / 60 },
+    ...(trip.days.some((d) => d.stops.length) && { budget: budgetForAssistant(trip) }),
     ...(trip.logistics.length && { logistics: trip.logistics.map((l) => ({ kind: l.kind, title: l.title, detail: l.detail, ...(l.day && { day: l.day }) })) }),
     attractions_brief: trip.attractionsBrief && {
       stops_per_day: trip.attractionsBrief.stopsPerDay,
@@ -1571,6 +1592,7 @@ export function wikiName(p: Pick<Place, 'sourceUrl'>): string | null {
 const marksFor = (p: Place, need: ReturnType<typeof foodNeed>) => foodMarks(p, need).map((m) => (m.unsure ? `${m.kind}_unconfirmed` : m.kind));
 /** A display name that slipped into a third script (a model glitch) is replaced by the lookup name. */
 const readable = (name: string, fallback: string) =>
+  // eslint-disable-next-line no-control-regex -- the control range is the point: it means "plain characters only"
   /[^\u0000-\u024f\u0590-\u05ff\u2000-\u206f]/.test(name) ? fallback : name;
 
 /**
@@ -2555,6 +2577,49 @@ export async function runTool(name: string, rawInput: unknown, ctx: Ctx): Promis
       if (!saved.length) return { content: 'Nothing to save: send out and/or back.', isError: true };
       await warmRest(ctx.trip, 2500);
       return { content: JSON.stringify({ saved, ...(booked && { marked_as_booked: true }), ...(invented.length && { not_saved: invented, why: 'The user did not write these. Do not mention them as facts; if an hour is missing, say it can be added from the ticket.' }), note: 'Marked on the board as read from the ticket. Tell the user in one sentence what you understood (route, date, times) so they can correct it.', issues: flightIssues(ctx.trip).map((x) => x.text) }) };
+    }
+
+    case 'set_prices': {
+      const i = parsed.data as z.infer<typeof toolInputs.set_prices>;
+      const today = (() => {
+        const d = new Date();
+        return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+      })();
+      // A source is believed only when this turn's search returned it; otherwise it is the assistant's own estimate, with no date.
+      const seen = (b: { basis: string; read_on?: string }) => {
+        if (b.basis === 'memory' || !b.read_on?.trim()) return b.basis === 'memory' ? false : !ctx.search && b.basis !== 'web_search';
+        if (!ctx.search) return true;
+        const site = b.read_on.replace(/^https?:\/\//, '').replace(/^www\./, '').split('/')[0].toLowerCase();
+        return Boolean(site) && (ctx.foundOn ?? []).some((x) => x.toLowerCase().includes(site));
+      };
+      const from = (b: { basis: string; read_on?: string }) => (!seen(b) ? 'הערכת העוזר, לא נבדק' : b.read_on?.trim() || (b.basis === 'place_details' ? 'OpenStreetMap' : b.basis === 'guide' ? 'מדריך טיולים' : 'חיפוש באינטרנט'));
+      const when = (b: { basis: string; read_on?: string }) => (seen(b) ? today : null);
+      const inPlan = new Set(ctx.trip.days.flatMap((d) => d.stops));
+      const all = i.places ?? [];
+      const known = all.filter((p) => Object.hasOwn(ctx.trip.places, p.place_id) && inPlan.has(p.place_id) && ctx.trip.places[p.place_id].category !== 'food');
+      const skipped = all.filter((p) => !known.includes(p)).map((p) => p.place_id);
+      const kept = known.filter((p) => ctx.trip.places[p.place_id].price?.by === 'user').map((p) => ctx.trip.places[p.place_id].name);
+      const figures = {
+        ...(i.food_per_person_per_day && { food: { amount: i.food_per_person_per_day.amount, currency: i.food_per_person_per_day.currency, source: from(i.food_per_person_per_day), checked: when(i.food_per_person_per_day) } }),
+        ...(i.getting_around_whole_trip && { around: { amount: i.getting_around_whole_trip.amount, currency: i.getting_around_whole_trip.currency, source: from(i.getting_around_whole_trip), checked: when(i.getting_around_whole_trip) } }),
+      };
+      if (!known.length && !Object.keys(figures).length) return { content: 'Nothing to write: none of these ids is a stop of the plan (food places and suggestions get no entry price) and no estimate was given.', isError: true };
+      const before = JSON.stringify(ctx.trip.budget) + JSON.stringify(known.map((p) => ctx.trip.places[p.place_id].price));
+      apply(ctx, { type: 'fill_prices', checked: today, places: known.map((p) => ({ placeId: p.place_id, amount: p.amount, currency: p.currency, per: p.per, source: from(p), checked: when(p) })), figures });
+      const changed = before !== JSON.stringify(ctx.trip.budget) + JSON.stringify(known.map((p) => ctx.trip.places[p.place_id].price));
+      const left = unpriced(ctx.trip);
+      return {
+        content: JSON.stringify({
+          written: new Set(known.map((p) => p.place_id)).size - kept.length,
+          ...(!changed && { nothing_changed: true }),
+          ...(skipped.length && { not_stops_of_the_plan: skipped }),
+          ...(kept.length && { kept_as_the_user_typed: kept }),
+          ...(ctx.trip.budget.figures.food?.by === 'user' && i.food_per_person_per_day && { food_kept_as_the_user_typed: true }),
+          ...(ctx.trip.budget.figures.around?.by === 'user' && i.getting_around_whole_trip && { getting_around_kept_as_the_user_typed: true }),
+          stops_still_without_price: left.map((p) => ({ id: p.id, name: p.name })),
+          note: left.length ? 'Call set_prices once more for the stops still without a price, then answer.' : 'All stops have a price. Answer in two or three short sentences: how many came from a source and how many are your own estimate, and that the budget window shows each with where it is from.',
+        }),
+      };
     }
 
     case 'mark_places': {

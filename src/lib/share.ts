@@ -36,7 +36,9 @@ export const titleOf = (trip: Trip) => trip.title?.trim() || trip.destination?.t
 export function forLink(trip: Trip): Trip {
   const places = Object.fromEntries(Object.entries(trip.places).map(([id, p]) => [id, { ...p, imageUrl: null }]));
   const stays = Object.fromEntries(Object.entries(trip.stays).map(([id, s]) => [id, { ...s, imageUrl: null }]));
-  return { ...trip, places, stays, insurance: null, diary: {} };
+  // Personal spending stays at home: the estimate travels, the expenses and the traveller's own ceiling do not.
+  const { ceiling: _c, ceilingCurrency: _cc, ...budget } = trip.budget;
+  return { ...trip, places, stays, insurance: null, diary: {}, budget: { ...budget, ceiling: null, expenses: [] } };
 }
 
 export async function makeLink(trip: Trip): Promise<string> {

@@ -193,6 +193,12 @@ const STEP_NAME: Record<string, string> = {
   remove_logistics: 'הסרה מרשימת ההכנות',
   set_flight: 'שינוי בטיסה',
   set_chapters: 'שינוי פרקים',
+  set_budget: 'שינוי בתקציב',
+  set_budget_figure: 'שינוי מחיר בתקציב',
+  set_place_price: 'שינוי מחיר כניסה',
+  fill_prices: 'מילוי מחירים',
+  set_expense: 'רישום הוצאה',
+  remove_expense: 'הסרת הוצאה',
 };
 const stepNames = new WeakMap<object, string>();
 const nameStep = (state: object, name: string) => void stepNames.set(state, name);

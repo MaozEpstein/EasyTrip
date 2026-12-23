@@ -505,6 +505,7 @@ export async function placePhoto(name: string, area: string, at: LatLng, nature 
   }
   const seen: WikiPage[] = [];
   // The area helps the search only in the letters the articles are written in.
+  // eslint-disable-next-line no-control-regex -- the control range is the point: it means "plain characters only"
   for (const query of /^[\x00-\u024f]*$/.test(area) && area.trim() ? [name, `${name} ${area}`] : [name]) {
     const pages = await wikiPages(query);
     if (!pages) return { answered: false, imageUrl: null };
