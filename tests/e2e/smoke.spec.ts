@@ -88,6 +88,12 @@ test('the budget: open, write an expense, see it, remove it', async ({ page }) =
   await page.getByRole('button', { name: /כמה זה יעלה בערך/ }).click();
   const win = page.locator('[role=dialog][aria-label="תקציב הטיול"]');
   await expect(win).toBeVisible();
+  const info = win.getByRole('button', { name: /איך חושב/ }).first();
+  await info.click();
+  await expect(info).toHaveAttribute('aria-expanded', 'true');
+  await expect(win.locator('ul.bg-sand-100').first()).toBeVisible();
+  await info.click();
+  await expect(win.locator('ul.bg-sand-100')).toHaveCount(0);
   await win.getByRole('tab', { name: /שולם בפועל/ }).click();
   await win.getByLabel('שם ההוצאה').fill('מונית מהשדה');
   await win.getByLabel('סכום').fill('28');

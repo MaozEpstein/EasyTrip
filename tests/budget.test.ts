@@ -74,13 +74,13 @@ test("the assistant's pass fills what is empty and leaves what the traveller typ
 test('open nights are estimated from the nightly range, booked ones by their price', () => {
   const trip = load('vienna-hungary-family');
   const view = budgetOf(trip, RATES);
-  const open = view.lines.find((l) => l.id === 'lodging-open');
+  const open = view.lines.find((l) => l.id.startsWith('lodging-open'));
   const booked = view.lines.filter((l) => l.id.startsWith('stay:'));
   assert.ok(open || booked.length, 'lodging is listed');
   if (open?.cost) assert.equal(open.origin, 'app');
   for (const l of booked) assert.ok(l.origin === 'booked' || l.origin === 'none');
   // A typed nightly price replaces the estimate.
-  const typed = budgetOf(applyCommand(trip, { type: 'set_budget_figure', key: 'lodging', figure: { amount: 90, currency: 'EUR' } }), RATES).lines.find((l) => l.id === 'lodging-open');
+  const typed = budgetOf(applyCommand(trip, { type: 'set_budget_figure', key: 'lodging', figure: { amount: 90, currency: 'EUR' } }), RATES).lines.find((l) => l.id.startsWith('lodging-open'));
   if (open) assert.equal(typed!.origin, 'user');
 });
 
@@ -136,4 +136,21 @@ test('what is paid on food or getting around comes out of that estimate, never o
   const big = budgetOf(trip, RATES);
   assert.equal(big.byKind.food.planned, 0);
   assert.equal(Math.round(big.total), Math.round(before.total - before.byKind.food.planned + 1e6 + 30));
+});
+
+test('open nights get a nightly price per stretch, and a stretch keeps its own', () => {
+  let trip = load('vienna-hungary-family');
+  const lines = (t: typeof trip) => budgetOf(t, RATES).lines.filter((l) => l.id.startsWith('lodging-open'));
+  const before = lines(trip);
+  if (before.length < 2) return; // this trip has a single stretch: nothing to split
+  const slot = before[0].edit && 'figure' in before[0].edit ? before[0].edit.slot! : 0;
+  trip = applyCommand(trip, { type: 'set_budget_figure', key: 'lodging', slot, figure: { amount: 200, currency: 'EUR' } });
+  const after = lines(trip);
+  assert.equal(after[0].origin, 'user');
+  assert.equal(after[0].unit!.amount, 200);
+  assert.notEqual(after[1].unit?.amount, 200, 'the other stretch is untouched');
+  // A slot that is not a night of the trip is refused; null removes it.
+  assert.equal(applyCommand(trip, { type: 'set_budget_figure', key: 'lodging', slot: 999, figure: { amount: 5, currency: 'EUR' } }), trip);
+  trip = applyCommand(trip, { type: 'set_budget_figure', key: 'lodging', slot, figure: null });
+  assert.equal(lines(trip)[0].origin, before[0].origin);
 });

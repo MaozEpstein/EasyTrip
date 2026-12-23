@@ -34,7 +34,7 @@ export interface CostLine {
   checked?: string;
   day?: number | null;
   /** What a click on the line edits. */
-  edit?: { figure: 'flights' | 'food' | 'around' | 'lodging' } | { place: string } | { expense: string } | { stay: string };
+  edit?: { figure: 'flights' | 'food' | 'around' | 'lodging'; slot?: number } | { place: string } | { expense: string } | { stay: string };
   /** The figure as it is kept (per person, per night), for the edit field. */
   unit?: { amount: number; currency: Currency; label: string };
 }
@@ -122,27 +122,25 @@ export function budgetOf(trip: Trip, rates: RateTable): BudgetView {
     add({ id: `stay:${s.id}`, kind: 'lodging', title: s.name, sub: s.price ? n : `${n} · המחיר לא נכתב`, cost: s.price ? { amount: s.price.amount, currency: s.price.currency } : null, origin: s.price ? 'booked' : 'none', day: nights.length ? Math.min(...nights) : null, edit: { stay: s.id }, ...(s.price && { unit: { amount: s.price.amount, currency: s.price.currency, label: 'לכל השהות' } }) });
   }
   const slots = lodgingSlots(trip).filter((slot) => slot.status !== 'skipped');
-  const open = slots.flatMap((slot) => slot.nights).filter((n) => !paidNights.has(n));
-  if (open.length) {
-    const f = budget.figures.lodging;
-    // Each night takes the range of its own slot (set on the slot's first night), else the trip's.
-    const rangeOf = (n: number) => bandOf(briefFor(trip, slots.find((s) => s.nights.includes(n))?.nights[0] ?? n)?.budget);
-    const bands = open.map(rangeOf);
-    const known = bands.filter((b): b is number => b !== null);
-    const unknown = bands.length - known.length;
-    const perNight = f ? f.amount : known.length ? known.reduce((t, b) => t + b, 0) / known.length : null;
+  // Each stretch of open nights is its own line: its own nightly price when written, else the trip's, else its range.
+  const groups = slots.map((slot) => ({ slot, open: slot.nights.filter((n) => !paidNights.has(n)) })).filter((g) => g.open.length);
+  for (const { slot, open } of groups) {
+    const f = budget.nightly?.[String(slot.nights[0])] ?? budget.figures.lodging;
+    const band = bandOf(briefFor(trip, slot.nights[0])?.budget);
+    const perNight = f ? f.amount : band;
     const currency = f ? f.currency : 'EUR';
-    const nights = f ? open.length : known.length;
+    const where = slot.base?.name && groups.length > 1 ? ` ב${slot.base.name}` : '';
+    const own = budget.nightly?.[String(slot.nights[0])];
     add({
-      id: 'lodging-open',
+      id: groups.length === 1 ? 'lodging-open' : `lodging-open:${slot.nights[0]}`,
       kind: 'lodging',
-      title: many(open.length, 'לילה אחד שעוד לא נסגר', 'לילות שעוד לא נסגרו'),
-      sub: perNight === null ? 'אין הערכה: לא נבחר טווח מחיר ללילה' : `בערך ${rooms === 1 ? 'חדר אחד' : `${rooms} חדרים`} · ${f ? 'לפי מחיר ללילה' : 'לפי טווח המחיר שבחרתם'}${!f && unknown ? ` · ${many(unknown, 'לילה אחד', 'לילות')} בלי טווח, לא נכללו` : ''}`,
-      cost: perNight === null ? null : { amount: perNight * nights * rooms, currency },
+      title: `${many(open.length, 'לילה אחד', 'לילות')}${where} שעוד ${open.length === 1 ? 'לא נסגר' : 'לא נסגרו'}`,
+      sub: perNight === null ? 'אין הערכה: לא נבחר טווח מחיר ללילה' : `בערך ${rooms === 1 ? 'חדר אחד' : `${rooms} חדרים`} · ${f ? 'לפי מחיר ללילה' : 'לפי טווח המחיר שבחרתם'}`,
+      cost: perNight === null ? null : { amount: perNight * open.length * rooms, currency },
       origin: f ? originOf(f) : perNight === null ? 'none' : 'app',
       source: f?.source,
       checked: f?.checked,
-      edit: { figure: 'lodging' },
+      edit: { figure: 'lodging', ...(groups.length > 1 || own ? { slot: slot.nights[0] } : {}) },
       ...(perNight !== null && { unit: { amount: Math.round(perNight * 100) / 100, currency, label: 'לחדר ללילה' } }),
     });
   }

@@ -237,6 +237,12 @@ function cleanBudget(b: unknown, days: number): Budget {
     const f = cleanFigure(v.figures?.[key]);
     if (f) figures[key] = f;
   }
+  const nightly: Record<string, BudgetFigure> = {};
+  for (const [k, raw] of Object.entries(v.nightly && typeof v.nightly === 'object' ? v.nightly : {})) {
+    const n = Number(k);
+    const f = cleanFigure(raw);
+    if (f && Number.isInteger(n) && n >= 1 && n <= Math.max(days, 1) && Object.keys(nightly).length < 60) nightly[String(n)] = f;
+  }
   const currency = coin(v.currency);
   const c = sum(v.ceiling);
   const ceiling = currency && c !== null && c >= 1 ? c : null;
@@ -246,6 +252,7 @@ function cleanBudget(b: unknown, days: number): Budget {
     ceiling,
     ...(ceiling !== null && { ceilingCurrency: coin(v.ceilingCurrency) ?? currency! }),
     figures,
+    ...(Object.keys(nightly).length && { nightly }),
     // An id is kept once: the first of two with the same id stays.
     expenses: (Array.isArray(v.expenses) ? v.expenses : []).map((e) => cleanExpense(e, days)).filter((e): e is Expense => e !== null && !seen.has(e.id) && (seen.add(e.id), true)).slice(0, 500),
   };
@@ -774,6 +781,20 @@ function reduce(trip: Trip, cmd: Command): Trip {
 
     case 'set_budget_figure': {
       if (!FIGURES.includes(cmd.key)) return trip;
+      if (cmd.key === 'lodging' && cmd.slot !== undefined) {
+        const key = String(cmd.slot);
+        const nightly = { ...(trip.budget.nightly ?? {}) };
+        if (cmd.figure === null) {
+          if (!nightly[key]) return trip;
+          delete nightly[key];
+        } else {
+          const figure = cleanFigure({ amount: cmd.figure?.amount, currency: cmd.figure?.currency, by: 'user' });
+          if (!figure || !Number.isInteger(cmd.slot) || cmd.slot < 1 || cmd.slot > trip.daysCount) return trip;
+          nightly[key] = figure;
+        }
+        const { nightly: _old, ...rest } = trip.budget;
+        return { ...trip, budget: { ...rest, ...(Object.keys(nightly).length && { nightly }) } };
+      }
       const figures = { ...trip.budget.figures };
       if (cmd.figure === null) {
         if (!figures[cmd.key]) return trip;

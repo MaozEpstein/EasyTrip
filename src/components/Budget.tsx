@@ -1,4 +1,4 @@
-import { Check, ChevronDown, FileDown, LoaderCircle, Pencil, Plus, RotateCcw, Sparkles, Trash2, Wallet, X } from 'lucide-react';
+import { Check, ChevronDown, FileDown, Info, LoaderCircle, Pencil, Plus, RotateCcw, Sparkles, Trash2, Wallet, X } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { KIND_COLOR, KIND_LABEL, KIND_ORDER, rowsText, type BudgetView, type CostLine } from '../../shared/budget';
 import { CURRENCIES, formatPrice } from '../../shared/lodging';
@@ -302,10 +302,36 @@ function Part({ kind, view }: { kind: CostKind; view: BudgetView }) {
   );
 }
 
+
+/** The working of one line, in plain steps: shown only when the traveller taps the info mark. */
+function howSteps(line: CostLine, view: BudgetView & { ratesDate?: string | null }, days: number): string[] {
+  const out: string[] = [];
+  const u = line.unit;
+  const money = (n: number, c: Currency) => formatPrice(n, c);
+  const people = view.people;
+  if (!line.cost) {
+    out.push(line.edit ? 'עוד אין כאן מחיר, ולכן השורה לא נכנסת לסכום. אפשר לכתוב מחיר בעצמכם.' : 'עוד אין כאן מחיר, ולכן השורה לא נכנסת לסכום.');
+    return out;
+  }
+  if (line.id === 'food' && u) out.push(`${money(u.amount, u.currency)} לאדם ליום × ${people} ${people === 1 ? 'אדם' : 'אנשים'} × ${days} ${days === 1 ? 'יום' : 'ימים'} = ${money(line.cost.amount, line.cost.currency)}`);
+  else if (line.id === 'around' && u) out.push(`${money(u.amount, u.currency)} לכל הטיול, לכל הנוסעים יחד: הערכה אחת, לא לפי יום.`);
+  else if (line.id.startsWith('lodging-open')) out.push(`${line.sub}.`, `בערך ${money(line.cost.amount, line.cost.currency)} לכל הלילות האלה יחד. הלילות נסגרים באמת בשלב הלינה, ואז כאן יופיע המחיר של המקום עצמו.`);
+  else if (line.edit && 'place' in line.edit && u) out.push(u.label === 'לכולם יחד' ? `${money(u.amount, u.currency)} מחיר אחד לכל החבורה.` : `${money(u.amount, u.currency)} לאדם × ${people} ${people === 1 ? 'אדם' : 'אנשים'} = ${money(line.cost.amount, line.cost.currency)}. ילדים מחושבים באותו מחיר, כי המחיר הוא של מבוגר.`);
+  else out.push(line.sub);
+  const why: Record<CostLine['origin'], string> = { booked: 'המחיר בא מההזמנה שסגרתם.', user: 'את המחיר כתבתם בעצמכם, והוא נשאר קבוע: שום הערכה לא תחליף אותו.', assistant: 'את המחיר הערכנו בעזרת העוזר.', app: 'האפליקציה חישבה את זה לפי הטווח שבחרתם, בלי מחיר אמיתי.', none: '' };
+  if (why[line.origin]) out.push(why[line.origin]);
+  if (line.source) out.push(`מקור: ${line.source.replace(/^הערכת העוזר,?\s*/, '').trim() || 'הערכת העוזר'}${line.checked ? `, נכון ל-${dateText(line.checked)}` : '. לא נבדק מול אתר, לכן כדאי לוודא לפני שמזמינים'}.`);
+  if (line.inMain !== null && line.cost.currency !== view.currency && line.cost.amount !== 0) out.push(`הומר מ-${line.cost.currency} ל-${view.currency}: ${money(line.cost.amount, line.cost.currency)} = ${money(line.inMain, view.currency)}${view.ratesDate ? ` (שערי ${dateText(view.ratesDate)})` : ''}.`);
+  if (line.inMain === null) out.push('אין כרגע שער מטבע להמרה, ולכן השורה לא נכנסת לסכום.');
+  return out;
+}
+
 function Line({ line, view }: { line: CostLine; view: BudgetView }) {
   const dispatch = useApp((s) => s.dispatch);
   const expenses = useApp((s) => s.trip.budget.expenses);
   const [editing, setEditing] = useState(false);
+  const [how, setHow] = useState(false);
+  const days = useApp((s) => s.trip.daysCount);
   const mine = line.origin === 'user';
   const tone = line.origin === 'none' ? 'bg-amber-50 text-amber-800 ring-amber-200/70' : mine || line.origin === 'booked' ? 'bg-brand-50 text-brand-800 ring-brand-200' : 'bg-sand-100 text-ink-600 ring-sand-200';
   const source = line.source?.replace(/^הערכת העוזר,?\s*/, '').trim();
@@ -313,7 +339,7 @@ function Line({ line, view }: { line: CostLine; view: BudgetView }) {
   const expense = line.edit && 'expense' in line.edit ? expenses.find((e) => e.id === (line.edit as { expense: string }).expense) : undefined;
   const clear = () => {
     if (!line.edit) return;
-    if ('figure' in line.edit) dispatch({ type: 'set_budget_figure', key: line.edit.figure, figure: null });
+    if ('figure' in line.edit) dispatch({ type: 'set_budget_figure', key: line.edit.figure, slot: line.edit.slot, figure: null });
     else if ('place' in line.edit) dispatch({ type: 'set_place_price', placeId: line.edit.place, price: null });
     else if ('stay' in line.edit) dispatch({ type: 'update_stay', stayId: line.edit.stay, patch: { price: null } });
     setEditing(false);
@@ -345,6 +371,9 @@ function Line({ line, view }: { line: CostLine; view: BudgetView }) {
               {line.inMain !== null && line.cost.currency !== view.currency && line.cost.amount !== 0 && <span className="block text-[11.5px] leading-none text-ink-400">{formatPrice(line.cost.amount, line.cost.currency)}</span>}
             </span>
           )}
+          <button onClick={() => setHow(!how)} aria-expanded={how} title="איך חושב המספר" aria-label={`איך חושב: ${line.title}`} className={`grid h-8 w-8 shrink-0 place-items-center rounded-full transition ${how ? 'bg-sand-200 text-ink-900' : 'text-ink-300 hover:bg-sand-100 hover:text-ink-900'}`}>
+            <Info className="h-3.5 w-3.5" />
+          </button>
           {line.edit && (
             <button
               onClick={() => setEditing(!editing)}
@@ -357,6 +386,13 @@ function Line({ line, view }: { line: CostLine; view: BudgetView }) {
           )}
         </div>
       </div>
+      {how && (
+        <ul className="mt-2 space-y-1 rounded-xl bg-sand-100 px-3 py-2 text-[12.5px] leading-snug text-ink-700">
+          {howSteps(line, view, days).map((t, i) => (
+            <li key={i}>{t}</li>
+          ))}
+        </ul>
+      )}
       {editing && expense && <ExpenseForm initial={expense} paid={false} onDone={() => setEditing(false)} />}
       {editing && line.edit && !('expense' in line.edit) && <PriceForm line={line} fallback={view.currency} onClear={line.cost && (mine || line.origin === 'assistant' || line.origin === 'booked') ? clear : undefined} clearLabel={'stay' in line.edit ? 'מחק את המחיר' : mine && 'figure' in line.edit && line.edit.figure === 'lodging' ? 'חזרה להערכה' : 'מחק את המחיר'} onDone={() => setEditing(false)} />}
     </li>
@@ -370,27 +406,36 @@ function PriceForm({ line, fallback, onDone, onClear, clearLabel }: { line: Cost
   const [amount, setAmount] = useState(line.unit ? String(Math.round(line.unit.amount * 100) / 100) : '');
   const [currency, setCurrency] = useState<Currency>(line.unit?.currency ?? fallback);
   const [per, setPer] = useState<'person' | 'all'>(line.unit?.label === 'לכולם יחד' ? 'all' : 'person');
+  // A stay of several nights can be priced by the night or for the whole stay; what is kept is the whole.
+  const stayNights = useApp((s) => (line.edit && 'stay' in line.edit ? new Set(s.trip.stays[line.edit.stay]?.nights ?? []).size : 0));
+  const [nightly, setNightly] = useState(false);
   const label = !line.edit ? '' : 'stay' in line.edit ? 'לכל השהות' : 'figure' in line.edit ? { flights: 'לכל הנוסעים יחד', food: 'לאדם אחד ליום', around: 'לכל הטיול', lodging: 'לחדר ללילה' }[line.edit.figure] : '';
   const n = Number(amount);
   const ok = amount.trim() !== '' && n >= 0 && n <= MAX_SUM;
   const save = () => {
     if (!line.edit || !ok) return;
-    if ('figure' in line.edit) dispatch({ type: 'set_budget_figure', key: line.edit.figure, figure: { amount: n, currency } });
+    if ('figure' in line.edit) dispatch({ type: 'set_budget_figure', key: line.edit.figure, slot: line.edit.slot, figure: { amount: n, currency } });
     else if ('place' in line.edit) dispatch({ type: 'set_place_price', placeId: line.edit.place, price: { amount: n, currency, per } });
-    else if ('stay' in line.edit) dispatch({ type: 'update_stay', stayId: line.edit.stay, patch: { price: { amount: n, currency } } });
+    else if ('stay' in line.edit) dispatch({ type: 'update_stay', stayId: line.edit.stay, patch: { price: { amount: nightly && stayNights > 1 ? Math.round(n * stayNights * 100) / 100 : n, currency } } });
     onDone();
   };
   return (
     <div className="mt-2 flex flex-wrap items-center gap-1.5 rounded-xl bg-sand-100 p-2">
       <input autoFocus value={amount} onChange={(e) => setAmount(typed(e.target.value))} onKeyDown={(e) => e.key === 'Enter' && save()} inputMode="decimal" placeholder="מחיר" aria-label="מחיר" className="w-[92px] rounded-lg bg-white px-2.5 py-1.5 text-[14px] font-bold outline-none focus:ring-2 focus:ring-brand-400" />
       <Coin value={currency} onChange={setCurrency} />
+      {stayNights > 1 && (
+        <select value={nightly ? 'night' : 'all'} onChange={(e) => setNightly(e.target.value === 'night')} aria-label="המחיר הוא" className="rounded-lg bg-white px-2 py-1.5 text-[13px] font-medium outline-none">
+          <option value="all">לכל השהות ({stayNights} לילות)</option>
+          <option value="night">ללילה (× {stayNights})</option>
+        </select>
+      )}
       {place ? (
         <select value={per} onChange={(e) => setPer(e.target.value as 'person' | 'all')} aria-label="המחיר הוא" className="rounded-lg bg-white px-2 py-1.5 text-[13px] font-medium outline-none">
           <option value="person">לאדם</option>
           <option value="all">לכולם יחד</option>
         </select>
       ) : (
-        label && <span className="text-[12px] text-ink-500">{label}</span>
+        label && !(stayNights > 1) && <span className="text-[12px] text-ink-500">{label}</span>
       )}
       {place && (
         <button

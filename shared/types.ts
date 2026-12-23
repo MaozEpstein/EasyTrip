@@ -241,6 +241,8 @@ export interface Budget {
    * the whole trip (car, fuel, tickets). lodging: one room for one night, for the nights that have no priced place yet.
    */
   figures: Partial<Record<'flights' | 'food' | 'around' | 'lodging', BudgetFigure>>;
+  /** A nightly room price for one stretch of open nights, keyed by its first night. It comes before figures.lodging. */
+  nightly?: Record<string, BudgetFigure>;
   expenses: Expense[];
 }
 
@@ -560,7 +562,7 @@ export type Command =
   | { type: 'set_diary'; day: number; text: string }
   | { type: 'set_budget'; currency?: Currency; ceiling?: number | null; ceilingCurrency?: Currency }
   /** A figure the traveller typed. null: back to the estimate. */
-  | { type: 'set_budget_figure'; key: 'flights' | 'food' | 'around' | 'lodging'; figure: { amount: number; currency: Currency } | null }
+  | { type: 'set_budget_figure'; key: 'flights' | 'food' | 'around' | 'lodging'; /** lodging only: the stretch of open nights that starts on this night. */ slot?: number; figure: { amount: number; currency: Currency } | null }
   | { type: 'set_place_price'; placeId: string; price: { amount: number; currency: Currency; per: 'person' | 'all' } | null }
   /** The assistant's one pass over the trip. It never replaces what the traveller typed. */
   | { type: 'fill_prices'; places: { placeId: string; amount: number; currency: Currency; per: 'person' | 'all'; source: string; checked?: string | null }[]; figures?: Partial<Record<'food' | 'around' | 'lodging' | 'flights', { amount: number; currency: Currency; source: string; checked?: string | null }>>; checked: string }
