@@ -107,3 +107,18 @@ test('the comparison says how many travel, counts remarks, handles rest days, an
   const same = compareVersions([{ label: 'a', trip: load('shira-gefen-full') }, { label: 'b', trip: load('shira-gefen-full') }], null);
   assert.ok(same.highlights.every((h) => !h.startsWith('הכי פחות')));
 });
+
+test('the comparison knows where each version goes, and which stops all of them share', () => {
+  const ids = ['georgia-eliyahu-2018', 'georgia-family-bakuriani', 'shira-gefen-full', 'shira-gefen-skeleton'];
+  const c = compareVersions(ids.map((id) => ({ label: id, trip: load(id) })), null);
+  assert.equal(c.paths.length, 4);
+  for (const p of c.paths) {
+    for (const x of [...p.stops, ...p.bases]) assert.ok(Number.isFinite(x.lat) && Number.isFinite(x.lng) && Math.abs(x.lat) <= 90 && Math.abs(x.lng) <= 180);
+  }
+  assert.equal(c.paths[3].stops.length, 0, 'a skeleton has no stops, only places to sleep');
+  assert.ok(c.paths[3].bases.length > 0);
+  // A stop is "shared" only when every version has it: with a skeleton in the set, none is.
+  assert.ok(c.paths.every((p) => p.stops.every((s) => !s.shared)));
+  const two = compareVersions([{ label: 'a', trip: load('shira-gefen-full') }, { label: 'b', trip: load('shira-gefen-full') }], null);
+  assert.ok(two.paths[0].stops.length > 0 && two.paths[0].stops.every((s) => s.shared));
+});

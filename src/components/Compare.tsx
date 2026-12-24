@@ -1,11 +1,13 @@
 import { Check, FileDown, LoaderCircle, X } from 'lucide-react';
-import { useEffect, useState } from 'react';
+import { Suspense, lazy, useEffect, useState } from 'react';
 import type { Comparison } from '../../shared/compare';
 import { ROUGH_NOTE, VERSION_COLORS, chartsOf, saveComparison, useCompareUi } from '../lib/compare';
 import { dayColor } from '../lib/meta';
 import { usePhone } from '../lib/phone';
 
 // A column is as wide as its text needs, never stretched across the window: two versions stay close together.
+// The map library is heavy: it loads only when a comparison is opened.
+const CompareMap = lazy(() => import('./CompareMap').then((m) => ({ default: m.CompareMap })));
 const COL = 'minmax(130px,210px)';
 
 /** Mounted once: the comparison of versions, in a window. The file is one button away. */
@@ -98,6 +100,13 @@ function Window({ data: c, title }: { data: Comparison; title: string }) {
               </ul>
             </section>
           )}
+
+          <section>
+            <H title="המסלולים על המפה" />
+            <Suspense fallback={<div className="grid h-[300px] place-items-center rounded-2xl bg-sand-100 text-[13px] text-ink-400">טוען את המפה…</div>}>
+              <CompareMap c={c} />
+            </Suspense>
+          </section>
 
           <section>
             <H title="במספרים" hint="מה שנמוך יותר מסומן ירוק, כשאפשר להשוות." />

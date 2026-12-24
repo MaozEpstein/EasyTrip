@@ -22,6 +22,8 @@ export interface Comparison {
   stopMix: { must: number; normal: number; spare: number }[];
   /** What the estimate is made of, per version; null while it has no figure. */
   costParts: ({ kind: CostKind; amount: number }[] | null)[];
+  /** Where each version goes: its stops in the order of the days, and where it sleeps. `shared`: the stop is in every version. */
+  paths: { stops: { name: string; lat: number; lng: number; day: number; shared: boolean }[]; bases: { name: string; lat: number; lng: number; day: number }[] }[];
   /** The few sentences that say what stands out, from the numbers: the lowest of each thing worth comparing. */
   highlights: string[];
   /** True for a version whose cost is a rough estimate of the app (typical prices of the country), not figures somebody wrote. */
@@ -131,5 +133,12 @@ export function compareVersions(inputs: VersionInput[], rates: RateTable, curren
     const i = busy.indexOf(top);
     highlights.push(`היום הכי עמוס בנסיעה: ${labels[i]} (יום ${each[i].busiest!.n}, ${hours(top)})`);
   }
-  return { labels, currency, highlights, rough: each.map((e) => e.rough), metrics, driveByDay, stopMix, costParts, bases, stops, stopsInAll, days };
+  const finite = (v: unknown): v is number => typeof v === 'number' && Number.isFinite(v);
+  const paths = each.map((e) => {
+    const stops = e.trip.days.flatMap((d) => d.stops.map((id) => ({ d: d.number, p: e.trip.places[id] }))).filter((x) => x.p && finite(x.p.lat) && finite(x.p.lng)).map((x) => ({ name: x.p.name, lat: x.p.lat, lng: x.p.lng, day: x.d, shared: sets.every((set) => set.has(key(x.p.name))) }));
+    let last = '';
+    const bases = e.trip.days.flatMap((d) => (d.base && finite(d.base.lat) && finite(d.base.lng) && d.base.name !== last ? ((last = d.base.name), [{ name: d.base.name, lat: d.base.lat as number, lng: d.base.lng as number, day: d.number }]) : []));
+    return { stops, bases };
+  });
+  return { labels, currency, paths, highlights, rough: each.map((e) => e.rough), metrics, driveByDay, stopMix, costParts, bases, stops, stopsInAll, days };
 }

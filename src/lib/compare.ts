@@ -99,6 +99,37 @@ export function chartsOf(c: Comparison, h: string): Chart[] {
   return out;
 }
 
+/** The routes of the versions as a drawing without a map underneath: for the file, which cannot hold live tiles. */
+export function routeDrawing(c: Comparison): { html: string; mm: number } | null {
+  const pts = c.paths.flatMap((p) => [...p.stops, ...p.bases]);
+  if (!pts.length) return null;
+  const lat0 = pts.reduce((t, x) => t + x.lat, 0) / pts.length;
+  const k = Math.cos((lat0 * Math.PI) / 180);
+  const xs = pts.map((x) => x.lng * k);
+  const ys = pts.map((x) => -x.lat);
+  const [x0, x1, y0, y1] = [Math.min(...xs), Math.max(...xs), Math.min(...ys), Math.max(...ys)];
+  const span = Math.max(x1 - x0, y1 - y0, 0.02);
+  const W = 1000;
+  const pad = 70;
+  const scale = (W - 2 * pad) / span;
+  const H = Math.min(700, Math.max(320, (y1 - y0) * scale + 2 * pad));
+  const px = (lng: number) => pad + (lng * k - x0) * scale + (W - 2 * pad - (x1 - x0) * scale) / 2;
+  const py = (lat: number) => pad + (-lat - y0) * scale + (H - 2 * pad - (y1 - y0) * scale) / 2;
+  const color = (i: number) => VERSION_COLORS[i % VERSION_COLORS.length];
+  const parts = c.paths.map((p, i) => {
+    const line = (p.stops.length ? p.stops : p.bases).map((x) => `${px(x.lng).toFixed(1)},${py(x.lat).toFixed(1)}`).join(' ');
+    const dots = p.stops.map((x) => `<circle cx="${px(x.lng).toFixed(1)}" cy="${py(x.lat).toFixed(1)}" r="5" fill="${color(i)}" stroke="#fff" stroke-width="1.5"/>${x.shared ? `<circle cx="${px(x.lng).toFixed(1)}" cy="${py(x.lat).toFixed(1)}" r="9" fill="none" stroke="#1b2430" stroke-width="2"/>` : ''}`).join('');
+    const bases = p.bases.map((x) => `<circle cx="${px(x.lng).toFixed(1)}" cy="${py(x.lat).toFixed(1)}" r="8" fill="#fff" stroke="${color(i)}" stroke-width="3.5"/>`).join('');
+    return `<polyline points="${line}" fill="none" stroke="${color(i)}" stroke-opacity="0.75" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"${p.stops.length ? '' : ' stroke-dasharray="9 7"'}/>${dots}${bases}`;
+  });
+  // The names of the places where each version sleeps, once for a place.
+  const seen = new Set<string>();
+  const names = c.paths.flatMap((p) => p.bases).filter((x) => !seen.has(x.name) && seen.add(x.name)).map((x) => `<text x="${(px(x.lng) + 12).toFixed(1)}" y="${(py(x.lat) - 10).toFixed(1)}" font-size="21" font-weight="700" fill="#1b2430" stroke="#fff" stroke-width="5" paint-order="stroke" font-family="Heebo,sans-serif">${esc(cut(x.name, 22))}</text>`).join('');
+  const legend = `<div style="display:flex;flex-wrap:wrap;gap:0.4em 1.1em;margin-bottom:0.5em;font-size:0.85em">${c.labels.map((l, i) => `<span dir="auto" style="display:inline-flex;align-items:center;gap:0.4em;color:#3d4a59"><span style="width:0.8em;height:0.8em;border-radius:50%;background:${color(i)}"></span>${esc(cut(l, 32))}</span>`).join('')}</div>`;
+  const svg = `<svg viewBox="0 0 ${W} ${H.toFixed(0)}" style="width:100%;height:auto;display:block;border-radius:3mm;background:#f4f1e8" xmlns="http://www.w3.org/2000/svg">${parts.join('')}${names}</svg>`;
+  return { html: `${legend}${svg}<div style="font-size:8pt;color:#5c6b7a;margin-top:1mm">נקודה: תחנה. עיגול לבן: לינה. טבעת כהה: תחנה שיש בכל הגרסאות. קו מקווקו: גרסה בלי תחנות, בין מקומות הלינה. בלי רקע של מפה.</div>`, mm: (180 * H) / W + 22 };
+}
+
 type Row = { html: string; weight: number; days?: boolean };
 
 /** The pages of the comparison. Columns are fixed, so a row's height follows from its text. */
@@ -132,6 +163,11 @@ export function comparisonPages(c: Comparison, title: string, today: string): st
   });
 
   if (c.rough.some(Boolean)) rows.push({ weight: 14, html: `<tr><td colspan="${n + 1}" style="padding-top:2mm;${grey}">${esc(ROUGH_NOTE)}</td></tr>` });
+  const drawing = routeDrawing(c);
+  if (drawing) {
+    heading('המסלולים');
+    rows.push({ weight: drawing.mm, html: `<tr><td colspan="${n + 1}" style="padding:1mm 0 2mm;font-size:9.5pt">${drawing.html}</td></tr>` });
+  }
   for (const ch of chartsOf(c, '38mm')) {
     heading(ch.title, ch.hint);
     rows.push({ weight: ch.mm, html: `<tr><td colspan="${n + 1}" style="padding:1mm 0 2mm;font-size:9.5pt">${ch.html}</td></tr>` });

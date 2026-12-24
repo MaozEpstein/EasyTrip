@@ -162,6 +162,7 @@ test('versions: the comparison opens on the screen, with the file one button awa
   await page.getByRole('button', { name: /הצג את ההשוואה/ }).click();
   const win = page.locator('[role=dialog][aria-label="השוואה בין גרסאות"]');
   await expect(win).toBeVisible();
+  await expect(win).toContainText('המסלולים על המפה');
   await expect(win).toContainText('במספרים');
   await expect(win).toContainText('יום אחרי יום');
   await expect(win.locator('button:has-text("PDF")')).toBeVisible();
