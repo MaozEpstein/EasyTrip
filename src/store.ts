@@ -37,6 +37,8 @@ interface AppState {
   /** Phone only: which of the screens is open, and whether the person asked for the computer view instead. */
   phoneTab: 'chat' | 'stage' | 'map' | 'days';
   viewMode: 'auto' | 'desktop';
+  /** How an open day is shown: the list of stops, or the day laid on a clock. Kept on this device. */
+  dayView: 'list' | 'timeline';
   trayOpen: boolean;
   /** Which map drawing is shown: a matter of taste, kept between visits. */
   mapStyle: string;
@@ -155,6 +157,7 @@ interface AppState {
   setChatWidth: (width: number | null) => void;
   setPhoneTab: (tab: AppState['phoneTab']) => void;
   setViewMode: (mode: AppState['viewMode']) => void;
+  setDayView: (view: AppState['dayView']) => void;
   setSize: (key: 'mapSide' | 'mapStack' | 'days' | 'today', value: number | null) => void;
   setProvider: (provider: Provider) => void;
   setHovered: (id: string | null) => void;
@@ -283,6 +286,7 @@ export const useApp = create<AppState>()(
       sizes: { mapSide: null, mapStack: null, days: null, today: null },
       phoneTab: 'chat',
       viewMode: 'auto',
+      dayView: 'list',
       trayOpen: true,
       mapStyle: 'liberty',
       observanceDefault: { ...DEFAULT_OBSERVANCE },
@@ -625,6 +629,7 @@ export const useApp = create<AppState>()(
       setChatWidth: (chatWidth) => set({ chatWidth }),
       setPhoneTab: (phoneTab) => set({ phoneTab }),
       setViewMode: (viewMode) => set({ viewMode }),
+      setDayView: (dayView) => set({ dayView }),
       setSize: (key, value) => set((s) => ({ sizes: { ...s.sizes, [key]: value } })),
       setProvider: (provider) => set({ provider }),
       setHovered: (hoveredId) => set({ hoveredId }),
@@ -640,9 +645,10 @@ export const useApp = create<AppState>()(
         const s = (saved ?? {}) as Partial<AppState>;
         return { ...current, ...s, trip: normalizeTrip(s.trip ?? current.trip) };
       },
-      partialize: ({ tripMode, trip, saved, skeletonOptions, chat, provider, apiHistory, historyProvider, quickReplies, chatMode, chatWidth, sizes, viewMode, trayOpen, mapStyle, mapHidden, observanceDefault }) => ({
+      partialize: ({ tripMode, trip, saved, skeletonOptions, chat, provider, apiHistory, historyProvider, quickReplies, chatMode, chatWidth, sizes, viewMode, dayView, trayOpen, mapStyle, mapHidden, observanceDefault }) => ({
         sizes,
         viewMode,
+        dayView,
         observanceDefault,
         mapStyle,
         mapHidden,

@@ -14,6 +14,7 @@ import { RainAlert, WeatherNow } from './Weather';
 import { SearchRow } from './Search';
 import { ExpensesCard } from './Budget';
 import { LateCard } from './Late';
+import { DayTimeline, DayViewSwitch } from './DayTimeline';
 import { useApp } from '../store';
 import { MapView } from './LazyMap';
 import { NearbyPanel } from './NearbyPanel';
@@ -43,6 +44,7 @@ export function TodayView() {
   const phone = usePhone();
   const day = Math.min(Math.max(mode.day, 1), Math.max(trip.daysCount, 1));
   const today = useMemo(() => todayOf(trip), [trip]);
+  const dayView = useApp((s) => s.dayView);
 
   // After a reload the map's day comes back with the screen.
   useEffect(() => {
@@ -71,7 +73,27 @@ export function TodayView() {
       <LateCard day={day} done={mode.done} />
       <NearbyPanel resting={Boolean(plan.rest?.resting)} />
       <RestBlock plan={plan} />
-      <AllStops plan={plan} done={mode.done} color={color} />
+      {dayView === 'timeline' && plan.schedule ? (
+        <Card>
+          <div className="mb-3 flex items-center gap-2">
+            <h3 className="text-[14px] font-extrabold">כל היום</h3>
+            <DayViewSwitch className="ms-auto" />
+          </div>
+          <DayTimeline
+            trip={trip}
+            day={day}
+            color={color}
+            live={today === day}
+            done={mode.done}
+            onOpen={(p) => {
+              useApp.getState().setSelected(p.id);
+              useApp.getState().dispatch({ type: 'focus_map', points: [{ lat: p.lat, lng: p.lng }] });
+            }}
+          />
+        </Card>
+      ) : (
+        <AllStops plan={plan} done={mode.done} color={color} />
+      )}
       <ExpensesCard day={day} />
       <Logistics trip={trip} day={day} />
       <Emergency trip={trip} />
@@ -369,7 +391,10 @@ function AllStops({ plan, done, color }: { plan: DayPlan; done: string[]; color:
   if (plan.stops.length < 2) return null;
   return (
     <Card>
-      <h3 className="mb-2 text-[14px] font-extrabold">כל היום</h3>
+      <div className="mb-2 flex items-center gap-2">
+        <h3 className="text-[14px] font-extrabold">כל היום</h3>
+        {plan.schedule && <DayViewSwitch className="ms-auto" />}
+      </div>
       <ul className="space-y-1">
         {plan.stops.map((p, i) => {
           const was = done.includes(p.id);

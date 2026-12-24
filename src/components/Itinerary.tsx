@@ -20,6 +20,7 @@ import { carDaysOf } from '../../shared/frame';
 import { EndRow } from './EndBadge';
 import { FoodMarks } from './FoodMarks';
 import { PlaceImage } from './PlaceImage';
+import { DayTimeline, DayViewSwitch } from './DayTimeline';
 import { Backups } from './Backups';
 import { PriorityTag } from './PriorityTag';
 import { EventTag } from './EventTag';
@@ -269,7 +270,9 @@ function DayCard({ day, stay, slot, alsoSearching }: { day: Day; stay: Stay | nu
   const color = dayColor(day.number);
   const plan = dayPlan(trip, day.number);
   const stops = plan.stops;
-  const total = plan.visitMinutes + plan.travelMinutes;
+  const dayView = useApp((s) => s.dayView);
+  const timelineOn = dayView === 'timeline' && planning && Boolean(plan.schedule);
+  const total =plan.visitMinutes + plan.travelMinutes;
   // Where a dragged place would land: before this index, or at the end.
   const [dropAt, setDropAt] = useState<number | null>(null);
   const isPlace = (e: React.DragEvent) => e.dataTransfer.types.includes(DRAG_TYPE);
@@ -478,6 +481,7 @@ function DayCard({ day, stay, slot, alsoSearching }: { day: Day; stay: Stay | nu
       <div className="px-2.5 pb-2.5 empty:pb-1">
         {planning && day.number === 1 && !road && <FlightTime kind="landing" value={trip.landingTime} />}
         {planning && stops.length > 0 && !plan.rest?.resting && (day.number !== 1 || !trip.landingTime) && <DayStart day={day.number} value={day.startTime ?? null} />}
+        {planning && stops.length > 0 && plan.schedule && <DayViewSwitch className="mb-2" />}
         {stops.length === 0 ? (
           planning && (
             <div
@@ -487,6 +491,16 @@ function DayCard({ day, stay, slot, alsoSearching }: { day: Day; stay: Stay | nu
               {dropAt !== null ? 'שחררו כאן' : 'גררו לכאן מקום, או לחצו "הוסף לטיול" בכרטיס'}
             </div>
           )
+        ) : timelineOn ? (
+          <DayTimeline
+            trip={trip}
+            day={day.number}
+            color={color}
+            onOpen={(p) => {
+              useApp.getState().setSelected(p.id);
+              dispatch({ type: 'focus_map', points: [{ lat: p.lat, lng: p.lng }] });
+            }}
+          />
         ) : (
           <div className="relative">
             {/* The line of the day: everything on it is read from top to bottom. */}

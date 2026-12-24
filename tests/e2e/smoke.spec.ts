@@ -240,3 +240,16 @@ test('importing booking confirmations: paste two, read them, tick, add, and the 
   expect(saved.some((s: string) => s.startsWith('Hertz'))).toBe(false);
   expect(errors).toEqual([]);
 });
+
+test('the day can be shown as a timeline and back to a list (trip mode)', async ({ page }) => {
+  test.skip(!test.info().project.use.isMobile, 'trip mode is the phone screen');
+  const errors = watchErrors(page);
+  await openExample(page, 'budapest-friends-packed', { tripMode: { day: 1, done: [] } });
+  const group = page.getByRole('group', { name: 'תצוגת היום' }).first();
+  await group.scrollIntoViewIfNeeded();
+  await group.getByRole('button', { name: 'ציר זמן' }).click();
+  await expect(page.getByTestId('day-timeline')).toBeVisible();
+  await group.getByRole('button', { name: 'רשימה' }).click();
+  await expect(page.getByTestId('day-timeline')).toHaveCount(0);
+  expect(errors).toEqual([]);
+});

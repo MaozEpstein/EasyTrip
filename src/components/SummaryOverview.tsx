@@ -14,6 +14,7 @@ import { PRIORITY, chapterColor, dayColor, formatDuration, formatTravelers, form
 import { WeatherChip } from './Weather';
 import { useApp } from '../store';
 import { PlaceImage } from './PlaceImage';
+import { DayTimeline, DayViewSwitch } from './DayTimeline';
 import { EndBadge } from './EndBadge';
 import { FoodMarks } from './FoodMarks';
 import { StayRow, nightRuns } from './StayRow';
@@ -435,6 +436,7 @@ const PARTS = [
 
 function DayDetails({ trip, day, night, booked }: { trip: Trip; day: Day; night: string | null; booked: boolean }) {
   const { goToStage } = useApp.getState();
+  const dayView = useApp((st) => st.dayView);
   const plan = dayPlan(trip, day.number);
   const s = plan.schedule;
   const color = dayColor(day.number);
@@ -463,7 +465,21 @@ function DayDetails({ trip, day, night, booked }: { trip: Trip; day: Day; night:
         {night && <span className={`${fact} ${booked ? '' : 'text-ink-500'}`}><BedDouble className="h-4 w-4 text-ink-400" /> {night}</span>}
       </div>
 
-      {shown.length > 0 && (
+      {s && plan.stops.length > 0 && <DayViewSwitch className="mt-4" />}
+      {s && dayView === 'timeline' && plan.stops.length > 0 && (
+        <div className="mt-3 rounded-2xl bg-sand-50 p-3">
+          <DayTimeline
+            trip={trip}
+            day={day.number}
+            color={color}
+            onOpen={(p) => {
+              useApp.getState().setSelected(p.id);
+              useApp.getState().dispatch({ type: 'focus_map', points: [{ lat: p.lat, lng: p.lng }] });
+            }}
+          />
+        </div>
+      )}
+      {shown.length > 0 && !(s && dayView === 'timeline') && (
         <div className={`mt-4 grid gap-x-5 gap-y-4 ${shown.length === 3 ? '@3xl:grid-cols-3' : shown.length === 2 ? '@xl:grid-cols-2' : ''}`}>
           {shown.map((g) => (
             <div key={g.id} className="min-w-0">
