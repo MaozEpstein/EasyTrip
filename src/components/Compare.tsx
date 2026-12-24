@@ -86,6 +86,19 @@ function Window({ data: c, title }: { data: Comparison; title: string }) {
           </div>
           </div>
           <div className="mx-auto w-full max-w-[860px] space-y-6 px-5 pt-2 pb-6 max-md:px-3">
+          {c.highlights.length > 0 && (
+            <section className="rounded-2xl bg-[#f1faf7] px-4 py-3 ring-1 ring-[#cfe9e3]">
+              <h3 className="mb-1 text-center text-[14px] font-extrabold text-[#0e7a6d]">במבט אחד</h3>
+              <ul className="space-y-0.5 text-center text-[13.5px] leading-snug text-ink-800">
+                {c.highlights.map((h) => (
+                  <li key={h} dir="auto">
+                    {h}
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )}
+
           <section>
             <H title="במספרים" hint="מה שנמוך יותר מסומן ירוק, כשאפשר להשוות." />
             <div className="scroll-soft overflow-x-auto rounded-2xl bg-white p-2 shadow-card ring-1 ring-sand-200">

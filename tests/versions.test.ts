@@ -93,3 +93,17 @@ test('a trip with no prices gets a rough estimate from its country, on a copy, a
   assert.ok(c.rough.every(Boolean));
   assert.match(c.metrics.find((m) => m.id === 'cost')!.values[0], /^≈ /);
 });
+
+test('the comparison says how many travel, counts remarks, handles rest days, and picks out the lowest', () => {
+  const ids = ['georgia-eliyahu-2018', 'georgia-family-bakuriani', 'shira-gefen-full', 'shira-gefen-skeleton'];
+  const c = compareVersions(ids.map((id) => ({ label: id, trip: load(id) })), { EUR: 1, USD: 1.1, ILS: 4, GBP: 0.8 }, 'ILS');
+  const row = (id: string) => c.metrics.find((m) => m.id === id)!;
+  assert.match(row('people').values[1], /\d+ \(\d+ \+ \d+ ילדים\)/);
+  assert.equal(row('notes').values.length, 4);
+  assert.equal(row('rest').values.length, 4);
+  assert.ok(c.highlights.length >= 1);
+  assert.ok(c.highlights.every((h) => h.includes(':') && !/NaN|undefined/.test(h)));
+  // Equal figures are not "the lowest".
+  const same = compareVersions([{ label: 'a', trip: load('shira-gefen-full') }, { label: 'b', trip: load('shira-gefen-full') }], null);
+  assert.ok(same.highlights.every((h) => !h.startsWith('הכי פחות')));
+});

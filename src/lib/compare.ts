@@ -126,9 +126,9 @@ export function comparisonPages(c: Comparison, title: string, today: string): st
   c.metrics.forEach((m, k) => {
     const cells = m.values.map((v, i) => {
       const best = m.best?.includes(i);
-      return `<td dir="auto" style="${cell}${zebra(k)}${best ? 'font-weight:800;color:#0e7a6d' : ''}">${esc(cut(v, 40))}${best ? ' <span style="font-size:7.5pt;font-weight:700;background:#dff3ee;color:#0e7a6d;border-radius:3mm;padding:0.3mm 1.5mm">הנמוך</span>' : ''}</td>`;
+      return `<td dir="auto" style="${cell}${zebra(k)}${best ? 'font-weight:800;color:#0e7a6d' : ''}">${esc(cut(v, m.id === 'rest' ? 110 : 40))}${best ? ' <span style="font-size:7.5pt;font-weight:700;background:#dff3ee;color:#0e7a6d;border-radius:3mm;padding:0.3mm 1.5mm">הנמוך</span>' : ''}</td>`;
     });
-    rows.push({ weight: 4 + Math.max(...m.values.map((v) => lines(cut(v, 40)) * 4.8), firstLines(m.title) * 4.8), html: `<tr><td style="${cell}${zebra(k)}${grey}font-weight:600">${esc(m.title)}</td>${cells.join('')}</tr>` });
+    rows.push({ weight: 4 + Math.max(...m.values.map((v) => lines(cut(v, m.id === 'rest' ? 110 : 40)) * 4.8), firstLines(m.title) * 4.8), html: `<tr><td style="${cell}${zebra(k)}${grey}font-weight:600">${esc(m.title)}</td>${cells.join('')}</tr>` });
   });
 
   if (c.rough.some(Boolean)) rows.push({ weight: 14, html: `<tr><td colspan="${n + 1}" style="padding-top:2mm;${grey}">${esc(ROUGH_NOTE)}</td></tr>` });
@@ -163,8 +163,10 @@ export function comparisonPages(c: Comparison, title: string, today: string): st
   const kpi = (id: string) => c.metrics.find((m) => m.id === id)!.values;
   const cards = `<div style="display:flex;gap:3mm;margin-top:4mm">${c.labels.map((l, i) => `<div style="flex:1;min-width:0;border:0.3mm solid #e6dfd2;border-top:1.4mm solid ${color(i)};border-radius:2.5mm;padding:2.5mm 3mm;background:#fff"><div dir="auto" style="font-size:10pt;font-weight:800;color:${color(i)};overflow-wrap:anywhere;line-height:1.2">${esc(cut(l, 36))}</div><div style="${grey}margin-top:1.5mm">${esc(kpi('days')[i])} ימים · ${esc(kpi('stops')[i])} תחנות</div><div style="${grey}">נסיעה: ${esc(kpi('drive')[i])}</div><div style="font-size:11pt;font-weight:800;margin-top:1mm;color:#1b2430">${esc(cut(kpi('cost')[i], 24))}</div></div>`).join('')}</div>`;
 
+  const picks = c.highlights.length ? `<div style="margin-top:4mm;border:0.3mm solid #cfe9e3;background:#f1faf7;border-radius:2.5mm;padding:2.5mm 3.5mm"><div style="font-size:9pt;font-weight:800;color:#0e7a6d;margin-bottom:1mm">במבט אחד</div>${c.highlights.map((h) => `<div dir="auto" style="font-size:9.5pt;line-height:1.5">• ${esc(cut(h, 130))}</div>`).join('')}</div>` : '';
+
   // A page holds about 248 mm of rows, the first less for its heading and cards; a heading never stays alone at a foot.
-  const top = 26 + 33;
+  const top = 26 + 33 + (c.highlights.length ? 6 + c.highlights.length * 5.5 : 0);
   const pages: Row[][] = [[]];
   let used = 0;
   for (const row of rows) {
@@ -191,7 +193,7 @@ export function comparisonPages(c: Comparison, title: string, today: string): st
   return pages
     .map(
       (page, i) => `<section class="pdf-page"><div class="pdf-body" dir="rtl">
-${i === 0 ? `<div style="border-bottom:0.6mm solid #1b2430;padding-bottom:3mm;display:flex;align-items:flex-end;justify-content:space-between"><div style="min-width:0"><div style="${grey}">השוואה בין ${n} גרסאות · ${esc(today)}</div><div dir="auto" style="font-size:22pt;font-weight:800;line-height:1.15;overflow-wrap:anywhere">${name}</div></div></div>${cards}` : ''}
+${i === 0 ? `<div style="border-bottom:0.6mm solid #1b2430;padding-bottom:3mm;display:flex;align-items:flex-end;justify-content:space-between"><div style="min-width:0"><div style="${grey}">השוואה בין ${n} גרסאות · ${esc(today)}</div><div dir="auto" style="font-size:22pt;font-weight:800;line-height:1.15;overflow-wrap:anywhere">${name}</div></div></div>${cards}${picks}` : ''}
 ${tables(page)}
 <div dir="auto" style="position:absolute;bottom:-9mm;inset-inline:0;text-align:center;font-size:8pt;color:#8b95a1;white-space:nowrap;overflow:hidden">${name} · ${i + 1} / ${pages.length}</div>
 </div></section>`,
