@@ -54,6 +54,12 @@ test('comparing the Georgia versions: same width everywhere, honest where a vers
     assert.ok(s.in.some(Boolean) && !s.in.every(Boolean), 'only stops that differ are listed');
   }
   assert.ok(c.days.length >= 7);
+  // The chart data has a row for every version and a place for every day.
+  assert.equal(c.driveByDay.length, 4);
+  for (const d of c.driveByDay) assert.equal(d.length, c.days.length);
+  assert.equal(c.stopMix.length, 4);
+  for (const m of c.stopMix) assert.ok(m.must >= 0 && m.normal >= 0 && m.spare >= 0);
+  assert.equal(c.costParts.length, 4);
   for (const d of c.days) assert.equal(d.cells.length, 4);
   const text = JSON.stringify(c);
   assert.ok(!/NaN|undefined|Infinity/.test(text));

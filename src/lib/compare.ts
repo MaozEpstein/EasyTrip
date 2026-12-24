@@ -1,6 +1,8 @@
 // The comparison of versions: its colours and open/close state, the same thing as A4 pages, and saving it as a file.
 import { create } from 'zustand';
+import { KIND_COLOR, KIND_LABEL } from '../../shared/budget';
 import type { Comparison } from '../../shared/compare';
+import { formatPrice } from '../../shared/lodging';
 import { dayColor } from './meta';
 import { printPages, savePdf } from './tripPdf';
 
@@ -20,6 +22,79 @@ const todayText = () => {
   const d = new Date();
   return `${String(d.getDate()).padStart(2, '0')}.${String(d.getMonth() + 1).padStart(2, '0')}.${d.getFullYear()}`;
 };
+
+
+export interface Chart {
+  title: string;
+  hint?: string;
+  html: string;
+  /** Height on a page, in mm, with its title. */
+  mm: number;
+}
+
+const hoursOf = (m: number) => `${(Math.round(m / 6) / 10).toFixed(1)} ש׳`;
+
+/**
+ * The charts, as plain HTML with inline styles: the window and the file show the same thing.
+ * `h` is the height of the plot (a length), so each place can pick its own unit.
+ */
+export function chartsOf(c: Comparison, h: string): Chart[] {
+  const out: Chart[] = [];
+  const n = c.labels.length;
+  const color = (i: number) => VERSION_COLORS[i % VERSION_COLORS.length];
+  const legend = `<div style="display:flex;flex-wrap:wrap;gap:0.4em 1.1em;margin-bottom:0.7em;font-size:0.85em">${c.labels.map((l, i) => `<span dir="auto" style="display:inline-flex;align-items:center;gap:0.4em;color:#3d4a59"><span style="width:0.8em;height:0.8em;border-radius:50%;background:${color(i)}"></span>${esc(cut(l, 32))}</span>`).join('')}</div>`;
+
+  // Driving, day by day: grouped columns, one for each version.
+  const max = Math.max(0, ...c.driveByDay.flat().map((x) => x ?? 0));
+  if (max > 0) {
+    const days = c.driveByDay[0].length;
+    const top = Math.ceil(max / 60);
+    const group = (d: number) =>
+      `<div style="flex:1;min-width:0;display:flex;align-items:flex-end;justify-content:center;gap:2px;height:100%">${c.driveByDay
+        .map((v, i) => {
+          const m = v[d];
+          if (m === null) return `<span style="flex:1;max-width:1.3em"></span>`;
+          return `<span title="${esc(c.labels[i])}: ${hoursOf(m)}" style="flex:1;max-width:1.3em;height:${Math.max(m > 0 ? 1.5 : 0, (m / (top * 60)) * 100)}%;background:${color(i)};border-radius:3px 3px 0 0"></span>`;
+        })
+        .join('')}</div>`;
+    const grid = [1, 0.5].map((f) => `<div style="position:absolute;inset-inline:0;bottom:${f * 100}%;border-top:1px dashed #e3dccd"><span style="position:absolute;inset-inline-start:0;top:-1.25em;font-size:0.8em;color:#8b95a1">${Math.round(top * f * 10) / 10} ש׳</span></div>`).join('');
+    const labels = Array.from({ length: days }, (_, d) => `<div style="flex:1;text-align:center"><span style="display:inline-block;width:1.6em;height:1.6em;line-height:1.6em;border-radius:50%;background:${dayColor(d + 1)};color:#fff;font-size:0.75em;font-weight:700">${d + 1}</span></div>`).join('');
+    out.push({
+      title: 'נסיעה בכל יום',
+      hint: 'כמה שעות על הכביש בכל יום. עמודה לכל גרסה, בצבע שלה.',
+      mm: 38 + 28,
+      html: `${legend}<div style="position:relative;height:${h};margin-top:1.6em;border-bottom:1.5px solid #cfc7b6"><div style="position:absolute;inset:0;display:block">${grid}</div><div style="position:relative;display:flex;align-items:flex-end;gap:1.5%;height:100%;padding-inline:1%">${Array.from({ length: days }, (_, d) => group(d)).join('')}</div></div><div style="display:flex;gap:1.5%;padding:0.5em 1% 0">${labels}</div>`,
+    });
+  }
+
+  // Stops, by how much they matter.
+  const most = Math.max(0, ...c.stopMix.map((m) => m.must + m.normal + m.spare));
+  if (most > 0) {
+    const row = (i: number) => {
+      const m = c.stopMix[i];
+      const total = m.must + m.normal + m.spare;
+      if (!total) return `<div style="display:flex;align-items:center;gap:0.8em;margin:0.5em 0"><span style="width:28%;font-size:0.9em;font-weight:700;color:${color(i)}" dir="auto">${esc(cut(c.labels[i], 28))}</span><span style="font-size:0.85em;color:#8b95a1">עוד אין תחנות</span></div>`;
+      const seg = (k: number, alpha: string, name: string) => (k ? `<span title="${name}: ${k}" style="width:${(k / most) * 100}%;background:${color(i)}${alpha};height:100%;display:block"></span>` : '');
+      return `<div style="display:flex;align-items:center;gap:0.8em;margin:0.5em 0"><span style="width:28%;font-size:0.9em;font-weight:700;color:${color(i)}" dir="auto">${esc(cut(c.labels[i], 28))}</span><span style="flex:1;display:flex;height:1.5em"><span style="display:flex;width:100%;height:100%;border-radius:0.4em;overflow:hidden">${seg(m.must, '', 'חובה')}${seg(m.normal, '99', 'רגילות')}${seg(m.spare, '40', 'אם נספיק')}</span></span><b style="width:2.2em;font-size:0.9em;text-align:end">${total}</b></div>`;
+    };
+    const key = (a: string, t: string) => `<span style="display:inline-flex;align-items:center;gap:0.4em"><span style="width:1.4em;height:0.8em;border-radius:0.2em;background:#5c6b7a${a}"></span>${t}</span>`;
+    out.push({ title: 'כמה תחנות, ומה מהן חשוב', hint: 'כהה: חובה. בינוני: רגילות. בהיר: "אם נספיק".', mm: 20 + n * 9, html: `<div style="display:flex;gap:1.2em;margin-bottom:0.4em;font-size:0.8em;color:#5c6b7a">${key('', 'חובה')}${key('99', 'רגילות')}${key('40', 'אם נספיק')}</div>${c.labels.map((_, i) => row(i)).join('')}` });
+  }
+
+  // Where the money goes, when at least one version has a price.
+  const totals = c.costParts.map((p) => (p ? p.reduce((t, x) => t + x.amount, 0) : 0));
+  const topCost = Math.max(0, ...totals);
+  if (topCost > 0) {
+    const kinds = [...new Set(c.costParts.flatMap((p) => p?.map((x) => x.kind) ?? []))];
+    const row = (i: number) => {
+      const p = c.costParts[i];
+      if (!p || !totals[i]) return `<div style="display:flex;align-items:center;gap:0.8em;margin:0.5em 0"><span style="width:28%;font-size:0.9em;font-weight:700;color:${color(i)}" dir="auto">${esc(cut(c.labels[i], 28))}</span><span style="font-size:0.85em;color:#8b95a1">עוד אין מחירים</span></div>`;
+      return `<div style="display:flex;align-items:center;gap:0.8em;margin:0.5em 0"><span style="width:28%;font-size:0.9em;font-weight:700;color:${color(i)}" dir="auto">${esc(cut(c.labels[i], 28))}</span><span style="flex:1;display:flex;height:1.5em"><span style="display:flex;width:${(totals[i] / topCost) * 100}%;height:100%;border-radius:0.4em;overflow:hidden">${p.map((x) => `<span title="${KIND_LABEL[x.kind]}: ${esc(formatPrice(x.amount, c.currency))}" style="width:${(x.amount / totals[i]) * 100}%;background:${KIND_COLOR[x.kind]};display:block"></span>`).join('')}</span></span><b style="font-size:0.9em;white-space:nowrap;text-align:end">${esc(formatPrice(totals[i], c.currency))}</b></div>`;
+    };
+    out.push({ title: 'לאן הולך הכסף', hint: 'העלות המשוערת של כל גרסה, לפי חלקים.', mm: 20 + n * 9, html: `<div style="display:flex;flex-wrap:wrap;gap:0.4em 1.1em;margin-bottom:0.4em;font-size:0.8em;color:#5c6b7a">${kinds.map((k) => `<span style="display:inline-flex;align-items:center;gap:0.4em"><span style="width:0.8em;height:0.8em;border-radius:50%;background:${KIND_COLOR[k]}"></span>${KIND_LABEL[k]}</span>`).join('')}</div>${c.labels.map((_, i) => row(i)).join('')}` });
+  }
+  return out;
+}
 
 type Row = { html: string; weight: number; days?: boolean };
 
@@ -52,6 +127,11 @@ export function comparisonPages(c: Comparison, title: string, today: string): st
     });
     rows.push({ weight: 4 + Math.max(...m.values.map((v) => lines(cut(v, 40)) * 4.8), firstLines(m.title) * 4.8), html: `<tr><td style="${cell}${zebra(k)}${grey}font-weight:600">${esc(m.title)}</td>${cells.join('')}</tr>` });
   });
+
+  for (const ch of chartsOf(c, '38mm')) {
+    heading(ch.title, ch.hint);
+    rows.push({ weight: ch.mm, html: `<tr><td colspan="${n + 1}" style="padding:1mm 0 2mm;font-size:9.5pt">${ch.html}</td></tr>` });
+  }
 
   const most = Math.max(0, ...c.bases.map((b) => b.length));
   if (most) {

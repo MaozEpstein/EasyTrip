@@ -1,8 +1,8 @@
 // Versions of one trip side by side: the numbers that decide between them, and what differs.
-import { budgetOf, type RateTable } from './budget';
+import { KIND_ORDER, budgetOf, type RateTable } from './budget';
 import { formatPrice } from './lodging';
 import { dayPlan, lodgingSlots } from './plan';
-import type { Currency, Trip } from './types';
+import type { CostKind, Currency, Trip } from './types';
 
 export interface VersionInput {
   label: string;
@@ -14,6 +14,12 @@ export interface Comparison {
   currency: Currency;
   /** One row per matter; one ready-to-show text per version. */
   metrics: { id: string; title: string; values: string[]; /** Versions with the lowest figure, when the figures differ and can be compared. */ best?: number[] }[];
+  /** Minutes on the road for each day, per version; null where the version has no such day. */
+  driveByDay: (number | null)[][];
+  /** Stops by how much they matter, per version. */
+  stopMix: { must: number; normal: number; spare: number }[];
+  /** What the estimate is made of, per version; null while it has no figure. */
+  costParts: ({ kind: CostKind; amount: number }[] | null)[];
   /** Per version, where it sleeps: "בקוריאני · 4 לילות". */
   bases: string[][];
   /** Stops that are not in every version: which versions have each. */
@@ -43,7 +49,7 @@ export function compareVersions(inputs: VersionInput[], rates: RateTable, curren
     const total = plans.reduce((t, p) => t + p.plan.travelMinutes, 0);
     const view = budgetOf({ ...trip, budget: { ...trip.budget, currency } }, rates);
     const slots = lodgingSlots(trip).filter((s) => s.status !== 'skipped');
-    return { trip, stops, busiest, total, view, slots };
+    return { trip, stops, plans, busiest, total, view, slots };
   });
   const money = (e: (typeof each)[number]) => (e.view.counted === 0 ? 'עוד אין מחירים' : `${formatPrice(e.view.total, currency)}${e.view.partial ? ' (חלקי)' : ''}`);
   // The lowest of the figures that can be compared: only when there are two or more and they are not all the same.
@@ -83,5 +89,9 @@ export function compareVersions(inputs: VersionInput[], rates: RateTable, curren
       return d ? { title: d.title || '', stops: d.stops.filter((id) => e.trip.places[id]).length, base: d.base?.name ?? null } : null;
     }),
   }));
-  return { labels, currency, metrics, bases, stops, stopsInAll, days };
+  const most2 = Math.max(0, ...each.map((e) => e.trip.daysCount));
+  const driveByDay = each.map((e) => Array.from({ length: most2 }, (_, i) => (e.plans.find((p) => p.n === i + 1)?.plan.travelMinutes ?? null)));
+  const stopMix = each.map((e) => ({ must: e.stops.filter((p) => p.priority === 'must').length, spare: e.stops.filter((p) => p.priority === 'spare').length, normal: e.stops.filter((p) => p.priority !== 'must' && p.priority !== 'spare').length }));
+  const costParts = each.map((e) => (e.view.counted === 0 ? null : KIND_ORDER.map((k) => ({ kind: k, amount: e.view.byKind[k].amount })).filter((x) => x.amount > 0)));
+  return { labels, currency, metrics, driveByDay, stopMix, costParts, bases, stops, stopsInAll, days };
 }
