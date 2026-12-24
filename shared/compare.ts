@@ -1,6 +1,7 @@
 // Versions of one trip side by side: the numbers that decide between them, and what differs.
 import { KIND_ORDER, budgetOf, type RateTable } from './budget';
 import { formatPrice } from './lodging';
+import { roughEstimate } from './rough';
 import { dayPlan, lodgingSlots } from './plan';
 import type { CostKind, Currency, Trip } from './types';
 
@@ -20,6 +21,8 @@ export interface Comparison {
   stopMix: { must: number; normal: number; spare: number }[];
   /** What the estimate is made of, per version; null while it has no figure. */
   costParts: ({ kind: CostKind; amount: number }[] | null)[];
+  /** True for a version whose cost is a rough estimate of the app (typical prices of the country), not figures somebody wrote. */
+  rough: boolean[];
   /** Per version, where it sleeps: "בקוריאני · 4 לילות". */
   bases: string[][];
   /** Stops that are not in every version: which versions have each. */
@@ -47,11 +50,13 @@ export function compareVersions(inputs: VersionInput[], rates: RateTable, curren
     const plans = trip.days.map((d) => ({ n: d.number, plan: dayPlan(trip, d.number) }));
     const busiest = plans.reduce<{ n: number; m: number } | null>((best, p) => (p.plan.travelMinutes > (best?.m ?? 0) ? { n: p.n, m: p.plan.travelMinutes } : best), null);
     const total = plans.reduce((t, p) => t + p.plan.travelMinutes, 0);
-    const view = budgetOf({ ...trip, budget: { ...trip.budget, currency } }, rates);
+    // What nobody wrote is estimated from typical prices, and said so: the trip itself is not touched.
+    const guess = roughEstimate(trip);
+    const view = budgetOf({ ...guess.trip, budget: { ...guess.trip.budget, currency } }, rates);
     const slots = lodgingSlots(trip).filter((s) => s.status !== 'skipped');
-    return { trip, stops, plans, busiest, total, view, slots };
+    return { trip, stops, plans, busiest, total, view, slots, rough: guess.filled.length > 0 };
   });
-  const money = (e: (typeof each)[number]) => (e.view.counted === 0 ? 'עוד אין מחירים' : `${formatPrice(e.view.total, currency)}${e.view.partial ? ' (חלקי)' : ''}`);
+  const money = (e: (typeof each)[number]) => (e.view.counted === 0 ? (e.view.unturned.length ? 'אין שערי מטבע' : 'עוד אין מחירים') : `${e.rough ? '≈ ' : ''}${formatPrice(e.view.total, currency)}${!e.rough && e.view.partial ? ' (חלקי)' : ''}`);
   // The lowest of the figures that can be compared: only when there are two or more and they are not all the same.
   const lowest = (raw: (number | null)[]): number[] | undefined => {
     const known = raw.filter((x): x is number => x !== null);
@@ -60,7 +65,8 @@ export function compareVersions(inputs: VersionInput[], rates: RateTable, curren
     return raw.flatMap((x, i) => (x === min ? [i] : []));
   };
   const hasStops = each.map((e) => e.stops.length > 0);
-  const priced = each.map((e) => (e.view.counted > 0 && !e.view.partial ? e.view.total : null));
+  // A rough estimate is comparable with another one; a partial sum is not comparable with anything.
+  const priced = each.map((e) => (e.view.counted > 0 && (!e.view.partial || e.rough) ? e.view.total : null));
   const metrics: Comparison['metrics'] = [
     { id: 'days', title: 'ימים', values: each.map((e) => String(e.trip.daysCount)) },
     { id: 'stops', title: 'תחנות', values: each.map((e, i) => (hasStops[i] ? String(e.stops.length) : 'עוד אין')) },
@@ -69,7 +75,7 @@ export function compareVersions(inputs: VersionInput[], rates: RateTable, curren
     { id: 'drive', title: 'נסיעה בכל הטיול', values: each.map((e, i) => (hasStops[i] ? hours(e.total) : '—')), best: lowest(each.map((e, i) => (hasStops[i] ? e.total : null))) },
     { id: 'busiest', title: 'היום עם הכי הרבה נסיעה', values: each.map((e) => (e.busiest && e.busiest.m > 0 ? `יום ${e.busiest.n}: ${hours(e.busiest.m)}` : '—')), best: lowest(each.map((e, i) => (hasStops[i] && e.busiest ? e.busiest.m : null))) },
     { id: 'bases', title: 'בסיסי לינה', values: each.map((e) => (e.slots.length ? String(new Set(e.slots.map((s) => s.base?.name ?? '?')).size) : '—')) },
-    { id: 'cost', title: 'עלות משוערת', values: each.map(money), best: lowest(priced) },
+    { id: 'cost', title: 'עלות משוערת', values: each.map(money) },  // not marked: groups of different sizes cannot be compared by their total
     { id: 'per', title: 'לאדם', values: each.map((e) => (e.view.counted === 0 ? '—' : formatPrice(e.view.perPerson, currency))), best: lowest(each.map((e, i) => (priced[i] === null ? null : e.view.perPerson))) },
   ];
   const bases = each.map((e) => e.slots.filter((s) => s.base?.name).map((s) => `${s.base!.name} · ${s.nights.length === 1 ? 'לילה אחד' : `${s.nights.length} לילות`}`));
@@ -93,5 +99,5 @@ export function compareVersions(inputs: VersionInput[], rates: RateTable, curren
   const driveByDay = each.map((e) => Array.from({ length: most2 }, (_, i) => (e.plans.find((p) => p.n === i + 1)?.plan.travelMinutes ?? null)));
   const stopMix = each.map((e) => ({ must: e.stops.filter((p) => p.priority === 'must').length, spare: e.stops.filter((p) => p.priority === 'spare').length, normal: e.stops.filter((p) => p.priority !== 'must' && p.priority !== 'spare').length }));
   const costParts = each.map((e) => (e.view.counted === 0 ? null : KIND_ORDER.map((k) => ({ kind: k, amount: e.view.byKind[k].amount })).filter((x) => x.amount > 0)));
-  return { labels, currency, metrics, driveByDay, stopMix, costParts, bases, stops, stopsInAll, days };
+  return { labels, currency, rough: each.map((e) => e.rough), metrics, driveByDay, stopMix, costParts, bases, stops, stopsInAll, days };
 }

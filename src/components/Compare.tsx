@@ -1,7 +1,7 @@
 import { Check, FileDown, LoaderCircle, X } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import type { Comparison } from '../../shared/compare';
-import { VERSION_COLORS, chartsOf, saveComparison, useCompareUi } from '../lib/compare';
+import { ROUGH_NOTE, VERSION_COLORS, chartsOf, saveComparison, useCompareUi } from '../lib/compare';
 import { dayColor } from '../lib/meta';
 import { usePhone } from '../lib/phone';
 
@@ -107,6 +107,8 @@ function Window({ data: c, title }: { data: Comparison; title: string }) {
               </div>
             </div>
           </section>
+
+          {c.rough.some(Boolean) && <p className="-mt-3 rounded-2xl bg-amber-50 px-3.5 py-2.5 text-center text-[12.5px] leading-snug text-amber-900 ring-1 ring-amber-200/70">{ROUGH_NOTE}</p>}
 
           {charts.map((ch) => (
             <section key={ch.title}>

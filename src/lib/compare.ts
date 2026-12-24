@@ -24,6 +24,9 @@ const todayText = () => {
 };
 
 
+/** What the cost figures stand on when some of them are the app's own estimate. */
+export const ROUGH_NOTE = '≈ הערכה גסה של האפליקציה: אוכל, לינה והתניידות לפי מחירים אופייניים במדינה, בלי טיסות ובלי מחירי כניסה. מחיר שתכתבו בעצמכם בטיול יחליף אותה.';
+
 export interface Chart {
   title: string;
   hint?: string;
@@ -91,7 +94,7 @@ export function chartsOf(c: Comparison, h: string): Chart[] {
       if (!p || !totals[i]) return `<div style="display:flex;align-items:center;gap:0.8em;margin:0.5em 0"><span style="width:28%;font-size:0.9em;font-weight:700;color:${color(i)}" dir="auto">${esc(cut(c.labels[i], 28))}</span><span style="font-size:0.85em;color:#8b95a1">עוד אין מחירים</span></div>`;
       return `<div style="display:flex;align-items:center;gap:0.8em;margin:0.5em 0"><span style="width:28%;font-size:0.9em;font-weight:700;color:${color(i)}" dir="auto">${esc(cut(c.labels[i], 28))}</span><span style="flex:1;display:flex;height:1.5em"><span style="display:flex;width:${(totals[i] / topCost) * 100}%;height:100%;border-radius:0.4em;overflow:hidden">${p.map((x) => `<span title="${KIND_LABEL[x.kind]}: ${esc(formatPrice(x.amount, c.currency))}" style="width:${(x.amount / totals[i]) * 100}%;background:${KIND_COLOR[x.kind]};display:block"></span>`).join('')}</span></span><b style="font-size:0.9em;white-space:nowrap;text-align:end">${esc(formatPrice(totals[i], c.currency))}</b></div>`;
     };
-    out.push({ title: 'לאן הולך הכסף', hint: 'העלות המשוערת של כל גרסה, לפי חלקים.', mm: 20 + n * 9, html: `<div style="display:flex;flex-wrap:wrap;gap:0.4em 1.1em;margin-bottom:0.4em;font-size:0.8em;color:#5c6b7a">${kinds.map((k) => `<span style="display:inline-flex;align-items:center;gap:0.4em"><span style="width:0.8em;height:0.8em;border-radius:50%;background:${KIND_COLOR[k]}"></span>${KIND_LABEL[k]}</span>`).join('')}</div>${c.labels.map((_, i) => row(i)).join('')}` });
+    out.push({ title: 'לאן הולך הכסף', hint: c.rough.some(Boolean) ? 'העלות המשוערת של כל גרסה, לפי חלקים. הערכה גסה של האפליקציה.' : 'העלות המשוערת של כל גרסה, לפי חלקים.', mm: 20 + n * 9, html: `<div style="display:flex;flex-wrap:wrap;gap:0.4em 1.1em;margin-bottom:0.4em;font-size:0.8em;color:#5c6b7a">${kinds.map((k) => `<span style="display:inline-flex;align-items:center;gap:0.4em"><span style="width:0.8em;height:0.8em;border-radius:50%;background:${KIND_COLOR[k]}"></span>${KIND_LABEL[k]}</span>`).join('')}</div>${c.labels.map((_, i) => row(i)).join('')}` });
   }
   return out;
 }
@@ -128,6 +131,7 @@ export function comparisonPages(c: Comparison, title: string, today: string): st
     rows.push({ weight: 4 + Math.max(...m.values.map((v) => lines(cut(v, 40)) * 4.8), firstLines(m.title) * 4.8), html: `<tr><td style="${cell}${zebra(k)}${grey}font-weight:600">${esc(m.title)}</td>${cells.join('')}</tr>` });
   });
 
+  if (c.rough.some(Boolean)) rows.push({ weight: 14, html: `<tr><td colspan="${n + 1}" style="padding-top:2mm;${grey}">${esc(ROUGH_NOTE)}</td></tr>` });
   for (const ch of chartsOf(c, '38mm')) {
     heading(ch.title, ch.hint);
     rows.push({ weight: ch.mm, html: `<tr><td colspan="${n + 1}" style="padding:1mm 0 2mm;font-size:9.5pt">${ch.html}</td></tr>` });

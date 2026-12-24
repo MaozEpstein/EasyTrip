@@ -70,3 +70,26 @@ test('comparing the Georgia versions: same width everywhere, honest where a vers
   const same = compareVersions([inputs[1], { label: 'b', trip: inputs[1].trip }], null);
   assert.equal(same.stops.length, 0);
 });
+
+import { roughEstimate } from '../shared/rough';
+
+test('a trip with no prices gets a rough estimate from its country, on a copy, and real figures stay', () => {
+  const trip = load('shira-gefen-full');
+  const before = JSON.stringify(trip);
+  const r = roughEstimate(trip);
+  assert.equal(JSON.stringify(trip), before, 'the trip itself is not touched');
+  assert.ok(r.filled.includes('food') && r.filled.includes('around'));
+  assert.ok(r.trip.budget.figures.food!.amount > 0 && r.trip.budget.figures.food!.currency === 'EUR');
+  // A figure somebody wrote is kept.
+  const typed = applyCommand(trip, { type: 'set_budget_figure', key: 'food', figure: { amount: 7, currency: 'EUR' } });
+  const again = roughEstimate(typed);
+  assert.equal(again.trip.budget.figures.food!.amount, 7);
+  assert.ok(!again.filled.includes('food'));
+  // Georgia is cheaper than Austria.
+  const austria = roughEstimate(load('vienna-hungary-family'));
+  assert.ok(austria.trip.budget.figures.food!.amount > r.trip.budget.figures.food!.amount);
+  // The comparison then has a figure for each version, marked as rough.
+  const c = compareVersions([{ label: 'a', trip }, { label: 'b', trip: load('georgia-family-bakuriani') }], { EUR: 1, USD: 1.1, ILS: 4, GBP: 0.8 }, 'ILS');
+  assert.ok(c.rough.every(Boolean));
+  assert.match(c.metrics.find((m) => m.id === 'cost')!.values[0], /^≈ /);
+});
