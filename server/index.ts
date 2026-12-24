@@ -141,6 +141,25 @@ app.post('/api/fare-scout', async (req, res) => {
   }
 });
 
+/** Booking confirmations in, a list of what they hold out: nothing is changed on the trip here. */
+app.post('/api/bookings/extract', async (req, res) => {
+  const b = req.body as { docs?: unknown; provider?: unknown; tripFrom?: unknown; tripTo?: unknown } | null;
+  const docs = Array.isArray(b?.docs) ? b!.docs.filter((d): d is string => typeof d === 'string' && d.trim().length > 0).map((d) => d.slice(0, 250_000)) : [];
+  if (!docs.length) return void res.status(400).json({ error: 'no-documents' });
+  const iso = (v: unknown) => (typeof v === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(v) ? v : null);
+  const bookings = await import('./bookings');
+  const provider = b?.provider === 'claude' || b?.provider === 'claude_subscription' ? b.provider : 'gemini';
+  if (!providers[provider].ready()) return void res.status(503).json({ error: 'no-provider' });
+  const ask = provider === 'claude' ? bookings.askClaude : provider === 'claude_subscription' ? bookings.askSubscription : (await import('./gemini')).askGemini;
+  const abort = new AbortController();
+  res.on('close', () => abort.abort());
+  try {
+    res.json(await bookings.extractBookings(docs, ask, { tripFrom: iso(b?.tripFrom), tripTo: iso(b?.tripTo) }, abort.signal));
+  } catch (err) {
+    if (!res.writableEnded) res.status(502).json({ error: err instanceof Error ? err.message : 'failed' });
+  }
+});
+
 app.get('/api/examples', (_req, res) => {
   res.json(listExamples());
 });

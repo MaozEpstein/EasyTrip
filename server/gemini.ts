@@ -20,6 +20,12 @@ const getClient = () => {
   return (client ??= new GoogleGenAI({ apiKey: apiKey(), httpOptions: { apiVersion: 'v1beta' } }));
 };
 
+/** One question, one answer in text: no tools, no history. */
+export async function askGemini(system: string, user: string, signal?: AbortSignal): Promise<string> {
+  const res = await getClient().models.generateContent({ model: MODEL, contents: [{ role: 'user', parts: [{ text: user }] }], config: { systemInstruction: system, responseMimeType: 'application/json', temperature: 0, maxOutputTokens: 16000, abortSignal: signal } });
+  return res.text ?? '';
+}
+
 export const hasGeminiCredentials = () => Boolean(apiKey());
 
 const functionDeclarations = toolSpecs.map(({ name, description, schema }) => ({

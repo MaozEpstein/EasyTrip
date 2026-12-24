@@ -1,5 +1,6 @@
 import { BestMonths } from './Weather';
 import {
+  FileInput,
   AlertTriangle,
   ArrowLeft,
   BedDouble,
@@ -48,6 +49,7 @@ import { FlightStage } from './FlightStage';
 import { DiaryPanel, LogisticsPanel } from './Logbook';
 import { useSearchUi } from '../lib/search';
 import { toast } from '../lib/toast';
+import { useImportUi } from './Import';
 import { BudgetButton } from './Budget';
 import { baseBox, searchBox } from '../lib/outline';
 import { EndBadge } from './EndBadge';
@@ -1634,6 +1636,7 @@ function SummaryStage() {
       hint={items.length === 1 ? 'נשאר דבר אחד פתוח' : items.length ? `נשארו ${items.length} דברים פתוחים` : 'הכול סגור'}
       actions={
         <>
+          <ToolButton icon={FileInput} onClick={() => useImportUi.getState().show()}>ייבוא הזמנות</ToolButton>
           {trip.days.length > 0 && (
             <>
               <ToolButton icon={FileDown} onClick={() => setExporting(true)}>ייצוא ל-PDF</ToolButton>

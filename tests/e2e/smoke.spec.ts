@@ -196,3 +196,47 @@ test('a broken screen shows the recovery page, and "restore the trip" brings the
   await expect(page.locator('#root')).toContainText('בודפשט');
   await expect(page.getByRole('alert')).toHaveCount(0);
 });
+
+test('importing booking confirmations: paste two, read them, tick, add, and the trip holds them', async ({ page }) => {
+  const errors = watchErrors(page);
+  const day = (n: number) => new Date(Date.parse('2027-06-14T00:00:00Z') + n * 86400000).toISOString().slice(0, 10);
+  await page.route('**/api/bookings/extract', async (route) => {
+    const body = route.request().postDataJSON() as { docs: string[] };
+    const blank = { status: 'confirmed', end: { date: null, time: null }, from: null, to: null, address: null, reference: null, provider: null, flight: null, travellers: null, price: null, notes: null, doc: 0 };
+    await route.fulfill({
+      json: {
+        items: [
+          { ...blank, kind: 'activity', title: 'שייט על הדנובה', start: { date: day(1), time: '20:00' }, reference: 'CR-77' },
+          { ...blank, kind: 'car', title: 'Hertz, בודפשט', start: { date: day(0), time: '10:00' }, doc: 1 },
+        ],
+        warnings: body.docs.length === 2 ? ['בדיקה: נקראו שני מסמכים.'] : [],
+        removed: [],
+        merged: 0,
+      },
+    });
+  });
+  await openExample(page, 'budapest-friends-packed', {}, (t) => {
+    t.startDate = '2027-06-14';
+    t.stage = 'summary';
+  });
+  await page.getByRole('button', { name: /ייבוא (מאישורי )?הזמנות|ייבוא מאישורי הזמנה/ }).first().click();
+  const dialog = page.getByRole('dialog', { name: 'ייבוא מאישורי הזמנה' });
+  await expect(dialog).toBeVisible();
+  const box = dialog.getByLabel('הדבקת אישור הזמנה');
+  await box.fill('Confirmation one: Danube cruise 15 June 2027 20:00 ref CR-77, long enough text here');
+  await dialog.getByRole('button', { name: 'הוספה כמסמך' }).click();
+  await box.fill('Confirmation two: Hertz pick-up Budapest 14 June 2027 10:00, a second document');
+  await dialog.getByRole('button', { name: 'הוספה כמסמך' }).click();
+  await expect(dialog.getByRole('list', { name: 'מסמכים שנוספו' }).getByRole('listitem')).toHaveCount(2);
+  await dialog.getByRole('button', { name: /קריאת 2 המסמכים/ }).click();
+  await expect(dialog).toContainText('בדיקה: נקראו שני מסמכים.');
+  const list = dialog.getByRole('list', { name: 'מה ייכנס לטיול' });
+  await expect(list.getByRole('listitem')).toHaveCount(2);
+  await dialog.getByRole('checkbox', { name: 'Hertz, בודפשט' }).uncheck();
+  await dialog.getByRole('button', { name: /הוספה לטיול \(1\)/ }).click();
+  await expect(dialog).toHaveCount(0);
+  const saved = await page.evaluate(() => JSON.parse(localStorage.getItem('autoroute-v1')!).state.trip.logistics.map((l: { title: string; day: number | null }) => `${l.title}|${l.day}`));
+  expect(saved).toContain('שייט על הדנובה|2');
+  expect(saved.some((s: string) => s.startsWith('Hertz'))).toBe(false);
+  expect(errors).toEqual([]);
+});

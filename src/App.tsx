@@ -15,6 +15,7 @@ import { WeatherDialog } from './components/Weather';
 import { SearchDialog } from './components/Search';
 import { BudgetDialog } from './components/Budget';
 import { CompareDialog } from './components/Compare';
+import { ImportDialog } from './components/Import';
 import { useEffect, useRef } from 'react';
 import { usePhone, useViewport } from './lib/phone';
 import { PhoneShell } from './components/PhoneShell';
@@ -71,14 +72,14 @@ export default function App() {
   const share = beside ? sizes.mapSide : sizes.mapStack;
 
   if (fresh || home) return <Welcome />;
-  if (onTrip) return <><TodayView /><WeatherDialog /><SearchDialog /><BudgetDialog /><CompareDialog /></>;
-  if (phone) return <><PhoneShell beside={beside} /><WeatherDialog /><SearchDialog /><BudgetDialog /><CompareDialog /></>;
+  if (onTrip) return <><TodayView /><WeatherDialog /><SearchDialog /><BudgetDialog /><CompareDialog /><ImportDialog /></>;
+  if (phone) return <><PhoneShell beside={beside} /><WeatherDialog /><SearchDialog /><BudgetDialog /><CompareDialog /><ImportDialog /></>;
   return (
     <div className="flex h-full">
       <WeatherDialog />
       <SearchDialog />
       <BudgetDialog />
-      <CompareDialog />
+      <CompareDialog /><ImportDialog />
       {/* RTL: the first child sits on the right — the chat. */}
       <ChatPanel />
       {/* A container, so the top bar can tighten when the chat is wide or the window narrow. */}

@@ -1,4 +1,4 @@
-import { CalendarDays, Flame, FolderOpen, House, Library, Menu, Download, Monitor, RotateCcw, Route, Save, Smartphone, CloudDownload, Settings as Gear, MapPinned, Share2, Undo2, Redo2, Users } from 'lucide-react';
+import { FileInput, CalendarDays, Flame, FolderOpen, House, Library, Menu, Download, Monitor, RotateCcw, Route, Save, Smartphone, CloudDownload, Settings as Gear, MapPinned, Share2, Undo2, Redo2, Users } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import { formatTravelers, formatWhen } from '../lib/meta';
 import { useInstall } from '../lib/install';
@@ -14,6 +14,7 @@ import { stepName } from '../store';
 import { todayOf } from '../lib/today';
 import { Stepper } from './Stepper';
 import { VersionChip } from './Versions';
+import { useImportUi } from './Import';
 
 /** One line: which trip this is, where in the plan we are, and one menu for everything else. */
 export function TopBar() {
