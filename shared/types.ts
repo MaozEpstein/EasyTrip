@@ -413,7 +413,16 @@ export interface Observance {
   startWeekday: number | null;
 }
 
+/** Several saved trips that are versions of one trip: they share an id and a name, and each has its own label. */
+export interface TripFamily {
+  id: string;
+  name: string;
+  label: string;
+}
+
 export interface Trip {
+  /** The versions this trip belongs to, if it is one of several. */
+  family?: TripFamily | null;
   destination: string | null;
   title: string | null;
   daysCount: number;
@@ -560,6 +569,7 @@ export type Command =
   | { type: 'set_insurance'; patch: Partial<Insurance> }
   /** What happened on a day. Empty text clears it. */
   | { type: 'set_diary'; day: number; text: string }
+  | { type: 'set_family'; family: TripFamily | null }
   | { type: 'set_budget'; currency?: Currency; ceiling?: number | null; ceilingCurrency?: Currency }
   /** A figure the traveller typed. null: back to the estimate. */
   | { type: 'set_budget_figure'; key: 'flights' | 'food' | 'around' | 'lodging'; /** lodging only: the stretch of open nights that starts on this night. */ slot?: number; figure: { amount: number; currency: Currency } | null }

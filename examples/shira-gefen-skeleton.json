@@ -322,6 +322,11 @@
       }
     ],
     "diary": {},
-    "stage": "attractions"
+    "stage": "attractions",
+    "family": {
+      "id": "georgia",
+      "name": "גאורגיה",
+      "label": "שירה גפן, שלד"
+    }
   }
 }

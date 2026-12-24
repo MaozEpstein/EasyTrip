@@ -77,6 +77,7 @@ const summaryOf = (id: string, t: SavedTrip) => ({
   days: t.trip.daysCount,
   places: Object.keys(t.trip.places).length,
   destination: t.trip.destination,
+  family: t.trip.family ?? null,
   outline: outlineOf(t.trip),
 });
 app.get('/api/my-trips', (_req, res) => {

@@ -13,6 +13,7 @@ import { OfflineDialog } from './OfflineDialog';
 import { stepName } from '../store';
 import { todayOf } from '../lib/today';
 import { Stepper } from './Stepper';
+import { VersionChip } from './Versions';
 
 /** One line: which trip this is, where in the plan we are, and one menu for everything else. */
 export function TopBar() {
@@ -24,6 +25,7 @@ export function TopBar() {
           <HomeButton />
           <div className="min-w-0 flex-1">
             <TripName compact />
+            <VersionChip className="ms-1.5 -mt-0.5 w-fit max-w-full" />
           </div>
           <UndoRedo />
           <MainMenu />
@@ -38,7 +40,10 @@ export function TopBar() {
   return (
     <header className="flex items-center gap-4 px-5 py-3 @max-[1100px]:gap-2 @max-[1100px]:px-4">
       <HomeButton />
-      <TripName />
+      <div className="flex min-w-0 shrink-[99] flex-col items-start">
+        <TripName />
+        <VersionChip className="ms-1 -mt-0.5" />
+      </div>
       <Stepper />
       <UndoRedo />
       <MainMenu />

@@ -1,12 +1,14 @@
 import { Check, ChevronLeft, FolderOpen, MapPin, Route, Save, Search, SlidersHorizontal, Trash2, X } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import { EXAMPLE_STYLES, styleLabel } from '../../shared/examples';
+import type { TripFamily } from '../../shared/types';
 import { dayColor } from '../lib/meta';
 import { useApp } from '../store';
 import { PriorityTag } from './PriorityTag';
 
 interface Example {
   id: string;
+  family?: TripFamily | null;
   title: string;
   description: string;
   countries: string[];
@@ -18,6 +20,7 @@ interface Example {
 
 interface Mine {
   id: string;
+  family?: TripFamily | null;
   title: string;
   savedAt: string;
   days: number;
@@ -32,6 +35,7 @@ export type Tab = 'examples' | 'mine';
 
 interface Item {
   id: string;
+  family?: TripFamily | null;
   title: string;
   /** Short line under the title in the list. */
   meta: string;
@@ -98,7 +102,7 @@ function ExamplesTab({ onClose }: { onClose: () => void }) {
   };
   if (failed) return <div className="p-6 text-[14px] text-coral-600">לא הצלחתי לטעון את הדוגמאות. נסו שוב בעוד רגע.</div>;
   if (!list) return <div className="p-6 text-[14px] text-ink-500">טוען…</div>;
-  const items: Item[] = list.map((e) => ({ id: e.id, title: e.title, meta: `${e.days} ימים · ${e.places} מקומות${e.countries.length ? ` · ${e.countries.join(', ')}` : ''}`, description: e.description, countries: e.countries, styles: e.styles, outline: e.outline }));
+  const items: Item[] = list.map((e) => ({ id: e.id, family: e.family, title: e.title, meta: `${e.days} ימים · ${e.places} מקומות${e.countries.length ? ` · ${e.countries.join(', ')}` : ''}`, description: e.description, countries: e.countries, styles: e.styles, outline: e.outline }));
   return <Browser items={items} empty="עוד אין דוגמאות." filters renderFooter={(i) => <button onClick={() => void load(i.id)} className={PRIMARY}>פתח את הטיול</button>} onClose={onClose} />;
 }
 
@@ -167,7 +171,7 @@ function MineTab({ onClose }: { onClose: () => void }) {
 
   if (failed) return <div className="p-6 text-[14px] text-coral-600">לא הצלחתי לטעון את הטיולים השמורים.</div>;
   if (!list) return <div className="p-6 text-[14px] text-ink-500">טוען…</div>;
-  const items: Item[] = list.map((m) => ({ id: m.id, title: m.title, meta: `${m.days} ימים · ${m.places} מקומות · נשמר ב-${new Date(m.savedAt).toLocaleDateString('he-IL')}`, countries: [], styles: [], outline: m.outline }));
+  const items: Item[] = list.map((m) => ({ id: m.id, family: m.family, title: m.title, meta: `${m.days} ימים · ${m.places} מקומות · נשמר ב-${new Date(m.savedAt).toLocaleDateString('he-IL')}`, countries: [], styles: [], outline: m.outline }));
   return (
     <div className="flex min-h-0 flex-1 flex-col">
       {saveBox}
@@ -219,6 +223,9 @@ function Browser(props: { items: Item[]; empty: string; filters?: boolean; rende
   );
   const filtering = Boolean(q || countries.length || styles.length);
   const current = shown.find((e) => e.id === picked) ?? shown[0] ?? null;
+  // Versions of one trip share a card: it stands for the first of them, and the details show the rest as tabs.
+  const cards = shown.filter((e, i) => !e.family || shown.findIndex((x) => x.family?.id === e.family!.id) === i);
+  const versions = current?.family ? items.filter((x) => x.family?.id === current.family!.id) : [];
   // The chosen trip stays in view: in the phone's strip it slides to the middle.
   // (Before the early return below: the list can go from empty to one trip, and hooks must be the same on every render.)
   useEffect(() => {
@@ -273,13 +280,14 @@ function Browser(props: { items: Item[]; empty: string; filters?: boolean; rende
         </div>
         {shown.length === 0 && <div className="px-1 py-3 text-[13px] text-ink-500">אין טיול שמתאים לסינון הזה.</div>}
         <div className="space-y-2.5 max-md:-mx-3 max-md:flex max-md:gap-2 max-md:space-y-0 max-md:overflow-x-auto max-md:px-3 max-md:pb-1">
-        {shown.map((e) => {
-          const on = current?.id === e.id;
+        {cards.map((e) => {
+          const group = e.family ? shown.filter((x) => x.family?.id === e.family!.id) : [];
+          const on = group.length ? group.some((x) => x.id === current?.id) : current?.id === e.id;
           return (
             <button
               key={e.id}
               ref={on ? chosenCard : undefined}
-              onClick={() => setPicked(e.id)}
+              onClick={() => setPicked(on && group.length ? current!.id : e.id)}
               aria-current={on}
               className={`flex w-full items-center gap-3 rounded-2xl p-2.5 text-start transition max-md:w-[270px] max-md:shrink-0 ${on ? 'bg-brand-50 shadow-card ring-2 ring-brand-500' : 'bg-white/70 ring-1 ring-sand-200 hover:bg-white hover:shadow-card'}`}
             >
@@ -292,8 +300,8 @@ function Browser(props: { items: Item[]; empty: string; filters?: boolean; rende
                 )}
               </span>
               <span className="min-w-0 flex-1">
-                <span className={`line-clamp-2 block text-[14.5px] leading-snug ${on ? 'font-extrabold text-brand-700' : 'font-bold text-ink-900'}`}>{e.title}</span>
-                <span className={`mt-1 block truncate text-[12px] font-medium ${on ? 'text-brand-700/80' : 'text-ink-500'}`}>{e.meta}</span>
+                <span className={`line-clamp-2 block text-[14.5px] leading-snug ${on ? 'font-extrabold text-brand-700' : 'font-bold text-ink-900'}`}>{e.family ? e.family.name : e.title}</span>
+                <span className={`mt-1 block truncate text-[12px] font-medium ${on ? 'text-brand-700/80' : 'text-ink-500'}`}>{e.family ? `${group.length} גרסאות של אותו טיול` : e.meta}</span>
               </span>
               {/* Points at the details it opened. */}
               {on && <ChevronLeft className="h-5 w-5 shrink-0 text-brand-600 max-md:hidden" strokeWidth={2.6} />}
@@ -307,6 +315,16 @@ function Browser(props: { items: Item[]; empty: string; filters?: boolean; rende
         <section className="flex min-h-0 min-w-0 flex-1 flex-col">
           <div className="scroll-soft min-h-0 flex-1 overflow-y-auto px-7 py-6 max-md:px-4">
             <Collage images={spread(imgs, 3)} />
+            {versions.length > 1 && (
+              <div className="mt-4 flex flex-wrap items-center gap-1.5" role="tablist" aria-label="גרסאות של הטיול">
+                <span className="text-[12.5px] font-semibold text-ink-500">גרסאות:</span>
+                {versions.map((v) => (
+                  <button key={v.id} role="tab" aria-selected={v.id === current.id} onClick={() => setPicked(v.id)} className={`rounded-full px-3 py-1 text-[13px] font-semibold transition ${v.id === current.id ? 'bg-brand-600 text-white' : 'bg-white text-ink-700 ring-1 ring-sand-200 hover:ring-ink-300'}`}>
+                    {v.family!.label}
+                  </button>
+                ))}
+              </div>
+            )}
             <h3 className="mt-5 text-[26px] leading-tight font-extrabold text-ink-900 max-md:text-[22px]">{current.title}</h3>
             <div className="mt-3 flex flex-wrap gap-2">
               <Pill strong>{current.outline.length} ימים</Pill>

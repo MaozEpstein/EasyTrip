@@ -2,7 +2,7 @@
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import path from 'node:path';
 import { EXAMPLE_STYLES } from '../shared/examples';
-import { normalizeTrip } from '../shared/reducer';
+import { cleanFamily, normalizeTrip } from '../shared/reducer';
 import type { Trip } from '../shared/types';
 
 export const EXAMPLES_DIR = path.resolve(process.cwd(), 'examples');
@@ -38,7 +38,7 @@ export function listExamples(dir?: string) {
     const stops = e.trip.days.flatMap((d) => d.stops.flatMap((pid) => (e.trip.places[pid] ? [e.trip.places[pid]] : [])));
     const cover = stops.find((p) => p.imageUrl)?.imageUrl ?? null;
     const highlights = [...stops.filter((p) => p.priority === 'must'), ...stops.filter((p) => p.priority !== 'must')].slice(0, 3).map((p) => p.name);
-    return [{ id, cover, highlights, title: e.title, description: e.description, countries: strings(e.countries, 12), styles: strings(e.styles, 12).filter((x) => EXAMPLE_STYLES.some((s) => s.id === x)), days: e.trip.daysCount, places: Object.keys(e.trip.places).length, outline: outlineOf(e.trip) }];
+    return [{ id, family: cleanFamily(e.trip.family), cover, highlights, title: e.title, description: e.description, countries: strings(e.countries, 12), styles: strings(e.styles, 12).filter((x) => EXAMPLE_STYLES.some((s) => s.id === x)), days: e.trip.daysCount, places: Object.keys(e.trip.places).length, outline: outlineOf(e.trip) }];
   });
 }
 

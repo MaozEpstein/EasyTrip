@@ -135,3 +135,18 @@ test('a broken saved budget does not stop the app from opening', async ({ page }
   await expect(page.locator('[role=dialog]')).toBeVisible();
   expect(errors).toEqual([]);
 });
+
+test('versions: the Georgia examples share one card, and an open version lists its siblings', async ({ page }) => {
+  const errors = watchErrors(page);
+  await openExample(page, 'georgia-family-bakuriani');
+  const chip = page.locator('button[title^="גרסאות של"]');
+  await expect(chip).toBeVisible();
+  await chip.click();
+  const menu = page.locator('[role=menu]').filter({ hasText: 'גרסאות של' });
+  await expect(menu).toContainText('שירה גפן, טיול מלא');
+  await expect(menu).toContainText('שירה גפן, שלד');
+  await expect(menu.getByRole('menuitem', { name: /סיכום הטיול האמיתי/ })).toBeVisible();
+  await menu.getByRole('menuitem', { name: /שירה גפן, שלד/ }).click();
+  await expect(chip).toContainText('שירה גפן, שלד');
+  expect(errors).toEqual([]);
+});

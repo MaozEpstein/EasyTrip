@@ -3,7 +3,7 @@ import { DEFAULT_OBSERVANCE, cleanObservance } from './shabbat';
 import { airportByCode, airportLabel, airportOfBase, findAirports } from './airports';
 import { addDaysISO, blankFlights, cleanFlight, flightKnown } from './flights';
 import { BUDGET_LEVELS, INTERESTS, PACES, PARTIES, TRANSPORTS } from './frame';
-import type { AttractionsBrief, Budget, BudgetFigure, Command, CostKind, Currency, Day, DayBase, Expense, Insurance, LogisticsKind, Place, PlacePrice, Preferences, Stay, Travelers, Trip } from './types';
+import type { TripFamily, AttractionsBrief, Budget, BudgetFigure, Command, CostKind, Currency, Day, DayBase, Expense, Insurance, LogisticsKind, Place, PlacePrice, Preferences, Stay, Travelers, Trip } from './types';
 
 export const MAX_DAYS = 30;
 
@@ -169,6 +169,15 @@ function cleanStays(stays: unknown): Trip['stays'] {
 }
 
 /** Trips saved before lodging existed lack the newer fields. */
+/** The versions a trip belongs to: an id of plain characters, and two short names. Anything else is no family. */
+export function cleanFamily(f: unknown): TripFamily | null {
+  const v = f as Partial<TripFamily> | null;
+  if (!v || typeof v !== 'object' || typeof v.id !== 'string' || !/^[\w-]{1,40}$/.test(v.id)) return null;
+  const name = cleanTitle(v.name, 80);
+  const label = cleanTitle(v.label, 60);
+  return name && label ? { id: v.id, name, label } : null;
+}
+
 export function normalizeTrip(trip: Trip): Trip {
   const base = emptyTrip();
   return {
@@ -191,6 +200,7 @@ export function normalizeTrip(trip: Trip): Trip {
     logistics: Array.isArray(trip.logistics) ? trip.logistics.filter((l) => l && typeof l.id === 'string') : [],
     insurance: cleanInsurance(trip.insurance),
     diary: trip.diary && typeof trip.diary === 'object' ? trip.diary : {},
+    family: cleanFamily(trip.family),
     budget: cleanBudget(trip.budget, typeof trip.daysCount === 'number' ? trip.daysCount : 0),
     days: onceEach((trip.days ?? []).map((d) => ({ ...blankDay(d.number), ...d }))),
     stage: trip.stage ?? (Object.keys(trip.places ?? {}).length ? 'attractions' : 'frame'),
@@ -777,6 +787,11 @@ function reduce(trip: Trip, cmd: Command): Trip {
       }
       // Nothing changed: no new trip, so nothing is added to the history.
       return JSON.stringify(budget) === JSON.stringify(trip.budget) ? trip : { ...trip, budget };
+    }
+
+    case 'set_family': {
+      const family = cleanFamily(cmd.family);
+      return JSON.stringify(family) === JSON.stringify(trip.family ?? null) ? trip : { ...trip, family };
     }
 
     case 'set_budget_figure': {

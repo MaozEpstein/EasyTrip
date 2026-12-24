@@ -955,6 +955,11 @@
       }
     ],
     "diary": {},
-    "stage": "summary"
+    "stage": "summary",
+    "family": {
+      "id": "georgia",
+      "name": "גאורגיה",
+      "label": "שירה גפן, טיול מלא"
+    }
   }
 }

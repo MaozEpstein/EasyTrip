@@ -193,6 +193,7 @@ const STEP_NAME: Record<string, string> = {
   remove_logistics: 'הסרה מרשימת ההכנות',
   set_flight: 'שינוי בטיסה',
   set_chapters: 'שינוי פרקים',
+  set_family: 'שינוי בגרסאות הטיול',
   set_budget: 'שינוי בתקציב',
   set_budget_figure: 'שינוי מחיר בתקציב',
   set_place_price: 'שינוי מחיר כניסה',

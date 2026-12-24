@@ -19,7 +19,7 @@ const read = (): Record<string, Stored> => {
     return {};
   }
 };
-const summary = (id: string, s: Stored) => ({ id, title: s.title, savedAt: s.savedAt, days: s.trip.daysCount, places: Object.keys(s.trip.places).length, destination: s.trip.destination, outline: outlineOf(s.trip), local: true });
+const summary = (id: string, s: Stored) => ({ id, title: s.title, savedAt: s.savedAt, days: s.trip.daysCount, places: Object.keys(s.trip.places).length, destination: s.trip.destination, family: s.trip.family ?? null, outline: outlineOf(s.trip), local: true });
 const json = (body: unknown, status = 200) => new Response(JSON.stringify(body), { status, headers: { 'content-type': 'application/json' } });
 
 /** Answers the /api/my-trips calls from the browser's own storage. */
