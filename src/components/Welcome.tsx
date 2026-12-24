@@ -10,6 +10,7 @@ import { FlightLinksWindow } from './FlightLinks';
 import { GeminiKeyDialog } from './GeminiKeyDialog';
 import { MainMenu } from './TopBar';
 import { todayOf } from '../lib/today';
+import { toast } from '../lib/toast';
 
 /** Photos from Wikimedia Commons, kept in public/welcome. Each licence asks for the name of its author. */
 const DESTINATIONS = [
@@ -58,12 +59,15 @@ export function Welcome() {
   const input = useRef<HTMLInputElement>(null);
   const home = useApp((s) => s.home);
   const { send, dispatch, goToStage, loadExample, setChatMode, resetAll } = useApp.getState();
-  // Back here from a trip, the trip is still open: starting something else replaces it, so the user is asked first.
-  const REPLACE = 'להתחיל טיול חדש? הטיול הפתוח יוחלף, וייעלם אם לא שמרתם אותו בתפריט "הטיולים שלי". להמשיך?';
+  // Back here from a trip, the trip is still open: starting something else replaces it. No question: a message with "ביטול" brings it back.
+  const bringBack = () => {
+    useApp.getState().stop();
+    useApp.getState().undoReset();
+  };
   const startNew = () => {
     if (!home) return true;
-    if (!window.confirm(REPLACE)) return false;
     resetAll();
+    toast('הטיול הקודם הוחלף. אם לא שמרתם אותו ב"הטיולים שלי", אפשר להחזיר אותו כאן.', { label: 'ביטול', run: bringBack });
     return true;
   };
 
@@ -102,10 +106,10 @@ export function Welcome() {
     });
   };
   const openExample = async (id: string) => {
-    // An example replaces the open trip but keeps it for undo, so it only needs the question.
-    if (home && !window.confirm(REPLACE)) return;
     const r = await fetch(`/api/examples/${id}`).catch(() => null);
-    if (r?.ok) loadExample((await r.json()).trip);
+    if (!r?.ok) return;
+    loadExample((await r.json()).trip);
+    if (home) toast('הדוגמה נפתחה במקום הטיול הקודם.', { label: 'ביטול', run: bringBack });
   };
 
   return (

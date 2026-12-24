@@ -47,6 +47,7 @@ import { DiscoveryTray } from './DiscoveryTray';
 import { FlightStage } from './FlightStage';
 import { DiaryPanel, LogisticsPanel } from './Logbook';
 import { useSearchUi } from '../lib/search';
+import { toast } from '../lib/toast';
 import { BudgetButton } from './Budget';
 import { baseBox, searchBox } from '../lib/outline';
 import { EndBadge } from './EndBadge';
@@ -299,7 +300,11 @@ function FrameStage() {
         bases && (bases === 1 ? 'הבסיס של יום אחד' : `הבסיסים של ${bases} ימים`),
         nights && (nights === 1 ? 'לילות בלינה אחת' : `לילות ב-${nights} לינות`),
       ].filter(Boolean);
-      if (parts.length && !window.confirm(`לקצר ל-${n === 1 ? 'יום אחד' : `${n} ימים`}? יוסרו מהתוכנית: ${parts.join(', ')}.`)) return;
+      if (parts.length) {
+        dispatch({ type: 'set_trip', daysCount: n });
+        toast(`קוצר ל-${n === 1 ? 'יום אחד' : `${n} ימים`}. הוסרו מהתוכנית: ${parts.join(', ')}.`, { label: 'ביטול', run: () => useApp.getState().undoEdit() });
+        return;
+      }
     }
     dispatch({ type: 'set_trip', daysCount: n });
   };

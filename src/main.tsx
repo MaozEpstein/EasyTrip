@@ -4,6 +4,8 @@ import App from './App';
 import './index.css';
 import { installDemo } from './demo';
 import { IncomingTrip } from './components/IncomingTrip';
+import { Toasts } from './components/Toasts';
+import { ErrorBoundary } from './components/ErrorBoundary';
 import { installKeyHeader } from './lib/geminiKey';
 import { installLocalTrips } from './lib/localTrips';
 import { restoreRoads } from './lib/offline';
@@ -15,7 +17,10 @@ void restoreRoads();
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
-    <App />
+    <ErrorBoundary>
+      <App />
+    </ErrorBoundary>
     <IncomingTrip />
+    <Toasts />
   </StrictMode>,
 );

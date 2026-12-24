@@ -188,3 +188,11 @@ test('"we are late" on the trip day screen: opens, answers for a late hour, appl
   await expect(panel).not.toContainText('ההצעה הוחלה');
   expect(errors).toEqual([]);
 });
+
+test('a broken screen shows the recovery page, and "restore the trip" brings the trip back', async ({ page }) => {
+  await openExample(page, 'budapest-friends-packed', { tripMode: { day: 1, done: 5 } });
+  await expect(page.getByRole('alert')).toContainText('משהו השתבש');
+  await page.getByRole('button', { name: 'שחזר את הטיול' }).click();
+  await expect(page.locator('#root')).toContainText('בודפשט');
+  await expect(page.getByRole('alert')).toHaveCount(0);
+});
