@@ -566,7 +566,7 @@ const offMeal = (at: number) => {
   return Math.min(gap(11.5 * 60, 14.5 * 60), gap(18 * 60, 21.5 * 60), 180) / 60;
 };
 
-function legBetween(a: Point, b: Point, trip: Trip, day: number, walkOnly = false): DayLeg {
+export function legBetween(a: Point, b: Point, trip: Trip, day: number, walkOnly = false): DayLeg {
   const straight = haversineKm(a, b);
   // On Shabbat and holidays there is no riding: every way is on foot.
   if (walkOnly || straight < WALK_KM) {
@@ -789,7 +789,7 @@ export function groupByArea(trip: Trip, moved: { placeId: string; day: number }[
 const orderMemo = new Map<string, string[]>();
 
 /** Hours that are only for winter say nothing about a summer trip. While the month is not known they count. */
-function entryCounts(trip: Trip, p: Place): boolean {
+export function entryCounts(trip: Trip, p: Place): boolean {
   const season = p.entry?.season ? seasonOf(trip, p.lat) : null;
   return !season || season === p.entry!.season;
 }

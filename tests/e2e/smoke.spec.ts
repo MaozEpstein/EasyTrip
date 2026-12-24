@@ -170,3 +170,21 @@ test('versions: the comparison opens on the screen, with the file one button awa
   await expect(win).toHaveCount(0);
   expect(errors).toEqual([]);
 });
+
+test('"we are late" on the trip day screen: opens, answers for a late hour, applies and undoes', async ({ page }) => {
+  test.skip(!test.info().project.use.isMobile, 'trip mode is the phone screen');
+  const errors = watchErrors(page);
+  await openExample(page, 'budapest-friends-packed', { tripMode: { day: 2, done: [] } });
+  const card = page.getByRole('button', { name: /אנחנו מאחרים/ });
+  await card.scrollIntoViewIfNeeded();
+  await card.click();
+  const panel = page.getByRole('region', { name: 'אנחנו מאחרים' });
+  await expect(panel).toBeVisible();
+  await panel.locator('input[type=time]').fill('16:00');
+  await expect(panel).toContainText(/לא הכול נכנס/);
+  await panel.getByRole('button', { name: /להעביר|לסדר מחדש/ }).click();
+  await expect(panel).toContainText('ההצעה הוחלה');
+  await panel.getByRole('button', { name: 'ביטול' }).click();
+  await expect(panel).not.toContainText('ההצעה הוחלה');
+  expect(errors).toEqual([]);
+});

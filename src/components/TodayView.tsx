@@ -13,6 +13,7 @@ import { usePhone } from '../lib/phone';
 import { RainAlert, WeatherNow } from './Weather';
 import { SearchRow } from './Search';
 import { ExpensesCard } from './Budget';
+import { LateCard } from './Late';
 import { useApp } from '../store';
 import { MapView } from './LazyMap';
 import { NearbyPanel } from './NearbyPanel';
@@ -67,6 +68,7 @@ export function TodayView() {
       <SearchRow />
       <RainAlert day={day} />
       <NextStop plan={plan} done={mode.done} day={day} />
+      <LateCard day={day} done={mode.done} />
       <NearbyPanel resting={Boolean(plan.rest?.resting)} />
       <RestBlock plan={plan} />
       <AllStops plan={plan} done={mode.done} color={color} />
