@@ -7,8 +7,8 @@ import { formatDuration } from '../lib/meta';
 import { useApp } from '../store';
 import { PlaceImage } from './PlaceImage';
 
-const PER_HOUR = 76;
-const MIN_STOP = 58;
+const PER_HOUR = 40;
+const MIN_STOP = 84;
 const MODE = { drive: { label: 'נסיעה', icon: Car }, walk: { label: 'הליכה', icon: Footprints }, transit: { label: 'תחבורה ציבורית', icon: Bus }, fly: { label: 'טיסה', icon: Plane } } as const;
 
 /** The switch between the list of a day and the day on a clock. The choice is kept on this device. */
@@ -119,7 +119,7 @@ export function DayTimeline({ trip, day, color, live = false, done = [], onOpen 
                   className={`flex h-full w-full items-stretch gap-2.5 overflow-hidden rounded-2xl p-1.5 text-start transition hover:shadow-card ${spare ? 'border-[1.5px] border-dashed border-[#9bb8d6] bg-white' : 'border border-transparent'} ${was ? 'opacity-55' : ''}`}
                   style={spare ? undefined : { background: `color-mix(in srgb, ${color} 12%, white)`, borderColor: `color-mix(in srgb, ${color} 28%, white)` }}
                 >
-                  <PlaceImage place={p} className={`h-full w-14 shrink-0 rounded-xl ${h < 90 ? 'max-h-[3.4rem] self-center' : ''}`} />
+                  <PlaceImage place={p} className="h-[4.5rem] w-[4.5rem] shrink-0 self-center rounded-xl" />
                   <span className="min-w-0 flex-1 self-center">
                     <span className="flex flex-wrap items-center gap-x-2 gap-y-0.5">
                       {was && <Check className="h-4 w-4 shrink-0 text-brand-600" />}
