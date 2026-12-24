@@ -1,7 +1,7 @@
 import { Check, ChevronDown, FileText, GitBranch, LoaderCircle, Plus } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { compareVersions } from '../../shared/compare';
-import { saveComparison } from '../lib/compare';
+import { useCompareUi } from '../lib/compare';
 import { useRates } from '../lib/rates';
 import { openVersion, saveAsVersion, tripOfVersion, versionsOf, type Version } from '../lib/versions';
 import { useApp } from '../store';
@@ -51,9 +51,9 @@ export function VersionChip({ className = '' }: { className?: string }) {
       return setNote('לא הצלחתי לטעון אחת הגרסאות.');
     }
     const c = compareVersions(trips as { label: string; trip: typeof trip }[], rates?.rates ?? null, trip.budget.currency);
-    const r = await saveComparison(c, family!.name);
     setBusy(false);
-    setNote(r === 'failed' ? 'הקובץ לא נוצר. נסו שוב בעוד רגע.' : r === 'printed' ? 'נפתח חלון הדפסה: שם בוחרים "שמירה כ-PDF".' : 'הקובץ נשמר.');
+    useCompareUi.getState().show(c, family!.name);
+    close();
   };
   const go = async (v: Version) => {
     setBusy(true);
@@ -120,10 +120,10 @@ export function VersionChip({ className = '' }: { className?: string }) {
                     {e.key === 'live' && <span className="shrink-0 text-[11px] text-ink-400">פתוחה עכשיו</span>}
                   </label>
                 ))}
-                <p className="text-[12px] leading-snug text-ink-500">נוצר קובץ PDF: מספרים זה לצד זה, מה שונה בתחנות, ויום אחרי יום.</p>
+                <p className="text-[12px] leading-snug text-ink-500">ההשוואה נפתחת במסך: מספרים זה לצד זה, מה שונה בתחנות, ויום אחרי יום. משם אפשר להוריד אותה כקובץ PDF.</p>
                 <div className="flex items-center gap-2">
                   <button onClick={() => void compare()} disabled={busy || chosen.length < 2} className="flex items-center gap-1.5 rounded-full bg-brand-600 px-4 py-1.5 text-[13px] font-bold text-white disabled:opacity-50">
-                    {busy && <LoaderCircle className="h-3.5 w-3.5 animate-spin" />} הפק קובץ השוואה
+                    {busy && <LoaderCircle className="h-3.5 w-3.5 animate-spin" />} הצג את ההשוואה
                   </button>
                   <button onClick={() => setComparing(false)} className="rounded-full px-3 py-1.5 text-[13px] font-medium text-ink-600 hover:bg-sand-100">
                     חזרה

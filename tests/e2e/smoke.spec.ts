@@ -147,9 +147,25 @@ test('versions: the Georgia examples share one card, and an open version lists i
   await expect(menu).toContainText('שירה גפן, שלד');
   await expect(menu.getByRole('menuitem', { name: /סיכום הטיול האמיתי/ })).toBeVisible();
   await menu.getByRole('menuitem', { name: /השוואה בין הגרסאות/ }).click();
-  await expect(menu.getByRole('button', { name: /הפק קובץ השוואה/ })).toBeEnabled();
+  await expect(menu.getByRole('button', { name: /הצג את ההשוואה/ })).toBeEnabled();
   await menu.getByRole('button', { name: /חזרה/ }).click();
   await menu.getByRole('menuitem', { name: /שירה גפן, שלד/ }).click();
   await expect(chip).toContainText('שירה גפן, שלד');
+  expect(errors).toEqual([]);
+});
+
+test('versions: the comparison opens on the screen, with the file one button away', async ({ page }) => {
+  const errors = watchErrors(page);
+  await openExample(page, 'georgia-family-bakuriani');
+  await page.locator('button[title^="גרסאות של"]').click();
+  await page.getByRole('menuitem', { name: /השוואה בין הגרסאות/ }).click();
+  await page.getByRole('button', { name: /הצג את ההשוואה/ }).click();
+  const win = page.locator('[role=dialog][aria-label="השוואה בין גרסאות"]');
+  await expect(win).toBeVisible();
+  await expect(win).toContainText('במספרים');
+  await expect(win).toContainText('יום אחרי יום');
+  await expect(win.locator('button:has-text("PDF")')).toBeVisible();
+  await page.keyboard.press('Escape');
+  await expect(win).toHaveCount(0);
   expect(errors).toEqual([]);
 });

@@ -1,5 +1,5 @@
 // Versions of one trip side by side: the numbers that decide between them, and what differs.
-import { budgetOf, peopleOf, type RateTable } from './budget';
+import { budgetOf, type RateTable } from './budget';
 import { formatPrice } from './lodging';
 import { dayPlan, lodgingSlots } from './plan';
 import type { Currency, Trip } from './types';
@@ -13,7 +13,7 @@ export interface Comparison {
   labels: string[];
   currency: Currency;
   /** One row per matter; one ready-to-show text per version. */
-  metrics: { title: string; values: string[] }[];
+  metrics: { id: string; title: string; values: string[]; /** Versions with the lowest figure, when the figures differ and can be compared. */ best?: number[] }[];
   /** Per version, where it sleeps: "בקוריאני · 4 לילות". */
   bases: string[][];
   /** Stops that are not in every version: which versions have each. */
@@ -46,16 +46,25 @@ export function compareVersions(inputs: VersionInput[], rates: RateTable, curren
     return { trip, stops, busiest, total, view, slots };
   });
   const money = (e: (typeof each)[number]) => (e.view.counted === 0 ? 'עוד אין מחירים' : `${formatPrice(e.view.total, currency)}${e.view.partial ? ' (חלקי)' : ''}`);
+  // The lowest of the figures that can be compared: only when there are two or more and they are not all the same.
+  const lowest = (raw: (number | null)[]): number[] | undefined => {
+    const known = raw.filter((x): x is number => x !== null);
+    if (known.length < 2 || new Set(known).size < 2) return undefined;
+    const min = Math.min(...known);
+    return raw.flatMap((x, i) => (x === min ? [i] : []));
+  };
+  const hasStops = each.map((e) => e.stops.length > 0);
+  const priced = each.map((e) => (e.view.counted > 0 && !e.view.partial ? e.view.total : null));
   const metrics: Comparison['metrics'] = [
-    { title: 'ימים', values: each.map((e) => String(e.trip.daysCount)) },
-    { title: 'תחנות', values: each.map((e) => (e.stops.length ? String(e.stops.length) : 'עוד אין')) },
-    { title: 'מזה "חובה"', values: each.map((e) => (e.stops.length ? String(e.stops.filter((p) => p.priority === 'must').length) : '—')) },
-    { title: 'מזה "אם נספיק"', values: each.map((e) => (e.stops.length ? String(e.stops.filter((p) => p.priority === 'spare').length) : '—')) },
-    { title: 'נסיעה בכל הטיול', values: each.map((e) => (e.stops.length ? hours(e.total) : '—')) },
-    { title: 'היום עם הכי הרבה נסיעה', values: each.map((e) => (e.busiest && e.busiest.m > 0 ? `יום ${e.busiest.n}: ${hours(e.busiest.m)}` : '—')) },
-    { title: 'בסיסי לינה', values: each.map((e) => (e.slots.length ? String(new Set(e.slots.map((s) => s.base?.name ?? '?')).size) : '—')) },
-    { title: 'עלות משוערת', values: each.map(money) },
-    { title: 'לאדם', values: each.map((e) => (e.view.counted === 0 || peopleOf(e.trip) < 1 ? '—' : formatPrice(e.view.perPerson, currency))) },
+    { id: 'days', title: 'ימים', values: each.map((e) => String(e.trip.daysCount)) },
+    { id: 'stops', title: 'תחנות', values: each.map((e, i) => (hasStops[i] ? String(e.stops.length) : 'עוד אין')) },
+    { id: 'must', title: 'מזה "חובה"', values: each.map((e, i) => (hasStops[i] ? String(e.stops.filter((p) => p.priority === 'must').length) : '—')) },
+    { id: 'spare', title: 'מזה "אם נספיק"', values: each.map((e, i) => (hasStops[i] ? String(e.stops.filter((p) => p.priority === 'spare').length) : '—')) },
+    { id: 'drive', title: 'נסיעה בכל הטיול', values: each.map((e, i) => (hasStops[i] ? hours(e.total) : '—')), best: lowest(each.map((e, i) => (hasStops[i] ? e.total : null))) },
+    { id: 'busiest', title: 'היום עם הכי הרבה נסיעה', values: each.map((e) => (e.busiest && e.busiest.m > 0 ? `יום ${e.busiest.n}: ${hours(e.busiest.m)}` : '—')), best: lowest(each.map((e, i) => (hasStops[i] && e.busiest ? e.busiest.m : null))) },
+    { id: 'bases', title: 'בסיסי לינה', values: each.map((e) => (e.slots.length ? String(new Set(e.slots.map((s) => s.base?.name ?? '?')).size) : '—')) },
+    { id: 'cost', title: 'עלות משוערת', values: each.map(money), best: lowest(priced) },
+    { id: 'per', title: 'לאדם', values: each.map((e) => (e.view.counted === 0 ? '—' : formatPrice(e.view.perPerson, currency))), best: lowest(each.map((e, i) => (priced[i] === null ? null : e.view.perPerson))) },
   ];
   const bases = each.map((e) => e.slots.filter((s) => s.base?.name).map((s) => `${s.base!.name} · ${s.nights.length === 1 ? 'לילה אחד' : `${s.nights.length} לילות`}`));
 
