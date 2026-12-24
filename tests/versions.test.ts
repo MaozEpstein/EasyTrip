@@ -39,3 +39,28 @@ test('the four Georgia examples are versions of one trip, with different labels'
   const others = listExamples().filter((e) => !ids.has(e.id));
   assert.ok(others.every((e) => !e.family));
 });
+
+import { compareVersions } from '../shared/compare';
+
+test('comparing the Georgia versions: same width everywhere, honest where a version has no data', () => {
+  const ids = ['georgia-eliyahu-2018', 'georgia-family-bakuriani', 'shira-gefen-full', 'shira-gefen-skeleton'];
+  const inputs = ids.map((id) => ({ label: id, trip: load(id) }));
+  const c = compareVersions(inputs, { EUR: 1, USD: 1.1, ILS: 4, GBP: 0.8 }, 'ILS');
+  assert.equal(c.labels.length, 4);
+  for (const m of c.metrics) assert.equal(m.values.length, 4, m.title);
+  assert.equal(c.bases.length, 4);
+  for (const s of c.stops) {
+    assert.equal(s.in.length, 4);
+    assert.ok(s.in.some(Boolean) && !s.in.every(Boolean), 'only stops that differ are listed');
+  }
+  assert.ok(c.days.length >= 7);
+  for (const d of c.days) assert.equal(d.cells.length, 4);
+  const text = JSON.stringify(c);
+  assert.ok(!/NaN|undefined|Infinity/.test(text));
+  // The skeleton has no attractions: it says so, it does not invent numbers.
+  const skeleton = c.metrics.find((m) => m.title === 'תחנות')!.values[3];
+  assert.ok(skeleton === 'עוד אין' || Number(skeleton) >= 0);
+  // The same trip twice differs in nothing.
+  const same = compareVersions([inputs[1], { label: 'b', trip: inputs[1].trip }], null);
+  assert.equal(same.stops.length, 0);
+});

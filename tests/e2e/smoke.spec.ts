@@ -146,6 +146,9 @@ test('versions: the Georgia examples share one card, and an open version lists i
   await expect(menu).toContainText('שירה גפן, טיול מלא');
   await expect(menu).toContainText('שירה גפן, שלד');
   await expect(menu.getByRole('menuitem', { name: /סיכום הטיול האמיתי/ })).toBeVisible();
+  await menu.getByRole('menuitem', { name: /השוואה בין הגרסאות/ }).click();
+  await expect(menu.getByRole('button', { name: /הפק קובץ השוואה/ })).toBeEnabled();
+  await menu.getByRole('button', { name: /חזרה/ }).click();
   await menu.getByRole('menuitem', { name: /שירה גפן, שלד/ }).click();
   await expect(chip).toContainText('שירה גפן, שלד');
   expect(errors).toEqual([]);

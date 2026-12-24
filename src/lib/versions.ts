@@ -68,3 +68,13 @@ export async function saveAsVersion(label: string): Promise<'ok' | 'full' | 'fai
     return e instanceof Error && e.message === 'full' ? 'full' : 'failed';
   }
 }
+
+/** The trip of a version without opening it. */
+export async function tripOfVersion(v: Version): Promise<Trip | null> {
+  try {
+    const r = await fetch(v.kind === 'example' ? `/api/examples/${v.id}` : `/api/my-trips/${v.id}`);
+    return r.ok ? ((await r.json()).trip as Trip) : null;
+  } catch {
+    return null;
+  }
+}
