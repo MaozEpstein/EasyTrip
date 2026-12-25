@@ -1,4 +1,4 @@
-import { Backpack, BedDouble, CalendarDays, Camera, Car, CheckSquare, Clock, Image as ImageIcon, Lightbulb, Map as MapIcon, NotebookPen, Plane, PlaneLanding, PlaneTakeoff, QrCode, Route, Siren, type LucideIcon } from 'lucide-react';
+import { Backpack, BedDouble, CalendarDays, Camera, Car, CheckSquare, Clock, Image as ImageIcon, LayoutGrid, Lightbulb, Map as MapIcon, NotebookPen, Plane, PlaneLanding, PlaneTakeoff, QrCode, Route, Siren, type LucideIcon } from 'lucide-react';
 import type { ReactNode } from 'react';
 import { careIn, lifeLine, SITUATION_ROOM, SITUATION_WHATSAPP, missionPhones, missionUrl, tripCountries, type Country } from '../../shared/emergency';
 import { tripEnds, type TripEnd } from '../../shared/ends';
@@ -10,6 +10,7 @@ import { packingList } from '../../shared/packing';
 import { dayLook, dayWeather, deg } from '../../shared/weather';
 import { backupsOf, baseLegs, clock, dayPlan, exactClock, hoursText, lodgingSlots } from '../../shared/plan';
 import { dayDate, dayRestOf } from '../../shared/shabbat';
+import { dayTimeline, type TimelineStop } from '../../shared/timeline';
 import type { Day, FlightLeg, Hospital, Place, Stay, Trip } from '../../shared/types';
 import { chapterColor } from '../lib/meta';
 import { CATEGORY, STAY_COLOR, STAY_STYLE, STAY_TINT, dayColor, formatDuration, formatNights, formatTravelers, formatWhen, mapsMode, mapsUrl, stayByNight } from '../lib/meta';
@@ -20,7 +21,7 @@ import { EndBadge } from './EndBadge';
 import { FoodMarks } from './FoodMarks';
 import { PriorityTag } from './PriorityTag';
 
-export type ChapterId = 'cover' | 'overview' | 'flights' | 'lodging' | 'logistics' | 'schedule' | 'maps' | 'qr' | 'emergency' | 'photos' | 'hours' | 'ideas' | 'packing' | 'notes';
+export type ChapterId = 'cover' | 'overview' | 'flights' | 'lodging' | 'logistics' | 'schedule' | 'week' | 'maps' | 'qr' | 'emergency' | 'photos' | 'hours' | 'ideas' | 'packing' | 'notes';
 
 interface Chapter {
   id: ChapterId;
@@ -46,6 +47,7 @@ export const CHAPTERS: Chapter[] = [
   { id: 'lodging', label: 'מקומות לינה', hint: 'כל לילה, עם כתובת בשפה המקומית', icon: BedDouble, color: STAY_COLOR, on: true, missing: (t) => (Object.values(t.stays).some((s) => s.status === 'in_trip') ? null : 'עוד לא נבחרה לינה') },
   { id: 'logistics', label: 'סידורים והזמנות', hint: 'מה להזמין ומה לסדר, עם קישורים', icon: CheckSquare, color: '#d95a34', on: true, missing: (t) => (t.logistics.length ? null : 'אין סידורים רשומים') },
   { id: 'schedule', label: 'לו״ז', hint: 'יום אחרי יום: שעות, תחנות והערות', icon: CalendarDays, color: '#0f766e', on: true, missing: () => null },
+  { id: 'week', label: 'לו״ז שבועי', hint: 'כמה ימים זה לצד זה על ציר שעות אחד, במבט אחד', icon: LayoutGrid, color: '#0f766e', on: true, missing: noStops },
   { id: 'maps', label: 'מפות המסלול', hint: 'מפה לכל יום, עם התחנות לפי הסדר', icon: MapIcon, color: '#3b5bdb', on: true, missing: noStops },
   { id: 'qr', label: 'קודי QR', hint: 'סורקים, והמסלול של היום נפתח בטלפון', icon: QrCode, color: '#334155', on: true, missing: noStops },
   { id: 'emergency', label: 'דף חירום', hint: 'מה עושים, למי מתקשרים וביטוח', icon: Siren, color: '#c2262e', on: true, missing: () => null },
@@ -124,6 +126,7 @@ const BUILD: Record<ChapterId, (trip: Trip, pics: Pictures) => Block[]> = {
     }),
     { key: 'schedule-foot', chapter: 'schedule', node: <p className="pb-5 text-[8.5pt] text-ink-500">השעות וזמני הנסיעה משוערים. שעות פתיחה ומחירים כדאי לבדוק מול המקום.</p> },
   ],
+  week: (trip) => weekBlocks(trip),
   maps: (trip, pics) => [
     heading('maps', true),
     ...trip.days.filter((d) => d.stops.some((id) => trip.places[id])).map((d): Block => ({ key: `map-${d.number}`, chapter: 'maps', node: <DayMap trip={trip} day={d} picture={pics.maps[`day-${d.number}`]} /> })),
@@ -1007,4 +1010,81 @@ function packing(trip: Trip): Block[] {
       ),
     })),
   ];
+}
+
+/** The days side by side on one clock: a week (or half a long trip) per page, so the whole trip is seen at once. */
+function weekBlocks(trip: Trip): Block[] {
+  const days = trip.days;
+  const pages = Math.max(1, Math.ceil(days.length / 7));
+  const size = Math.ceil(days.length / pages);
+  return [
+    heading('week', true),
+    ...Array.from({ length: pages }, (_, k) => days.slice(k * size, k * size + size)).map((chunk, k): Block => ({
+      key: `week-${k}`,
+      chapter: 'week',
+      group: 'week',
+      node: <WeekGrid trip={trip} days={chunk} />,
+    })),
+    { key: 'week-foot', chapter: 'week', node: <p className="pt-2 text-[8pt] text-ink-500">השעות הן הערכה כללית, לא לוח זמנים. מקווקו: אם נספיק. הקו הכתום: שקיעה. לפרטים ולסדר המלא, ראו את הלו״ז.</p> },
+  ];
+}
+
+function WeekGrid({ trip, days }: { trip: Trip; days: Day[] }) {
+  const lines = days.map((d) => ({ day: d, tl: dayTimeline(trip, d.number) }));
+  const known = lines.flatMap((x) => (x.tl ? [x.tl] : []));
+  const from = Math.floor(Math.min(...known.map((t) => t.from), 24 * 60) / 60) * 60;
+  const until = Math.ceil(Math.max(...known.map((t) => t.until), from + 60) / 60) * 60;
+  const hours = (until - from) / 60;
+  const GRID = 800;
+  const per = Math.min(70, GRID / hours);
+  const height = hours * per;
+  const y = (m: number) => (m - from) * (per / 60);
+  const rail = Array.from({ length: hours + 1 }, (_, i) => from / 60 + i);
+  return (
+    <div className="flex gap-1" dir="rtl">
+      <div className="relative w-[7mm] shrink-0" style={{ marginTop: '12mm', height }} aria-hidden>
+        {rail.map((h) => (
+          <span key={h} className="absolute -translate-y-1/2 text-[6.5pt] text-ink-400 tabular-nums" style={{ top: (h * 60 - from) * (per / 60) }}>{String(h % 24).padStart(2, '0')}</span>
+        ))}
+      </div>
+      {lines.map(({ day, tl }) => {
+        const color = dayColor(day.number);
+        return (
+          <div key={day.number} className="min-w-0 flex-1">
+            <div className="mb-1 flex h-[11mm] flex-col items-center justify-center overflow-hidden rounded-lg px-0.5 text-center leading-tight text-white" style={{ background: color }}>
+              <span className="text-[9pt] font-extrabold">{day.number}</span>
+              <span className="text-[6.5pt] opacity-95">{whenOf(trip, day.number) ?? ''}</span>
+            </div>
+            <div className="relative overflow-hidden rounded-md border" style={{ height, borderColor: soft(color, 30), backgroundImage: `repeating-linear-gradient(to bottom, transparent 0, transparent ${per - 1}px, ${soft(color, 16)} ${per - 1}px, ${soft(color, 16)} ${per}px)` }}>
+              {!tl && <span className="block pt-3 text-center text-[7pt] text-ink-400">יום פתוח</span>}
+              {tl?.sunset != null && (
+                <div className="absolute inset-x-0 z-[1] border-t border-dashed border-amber-500" style={{ top: y(tl.sunset) }} />
+              )}
+              {tl?.items.map((it, i) => {
+                if (it.kind !== 'stop') return null;
+                const st: TimelineStop = it;
+                const spare = st.place.priority === 'spare';
+                const bad = st.problem?.level === 'closed';
+                return (
+                  <div
+                    key={i}
+                    className="absolute inset-x-[1px] overflow-hidden rounded-[3px] px-[2px] py-[1px] leading-[1.15]"
+                    style={{
+                      top: y(st.s),
+                      height: Math.max(y(st.e) - y(st.s) - 1, 10),
+                      background: spare ? '#fff' : soft(color, 16),
+                      border: spare ? `1px dashed ${color}` : bad ? '1px solid #d9342b' : `1px solid ${soft(color, 45)}`,
+                    }}
+                  >
+                    <span className="block text-[6.8pt] font-bold">{st.place.name}</span>
+                    <span className="block text-[5.8pt] text-ink-500 tabular-nums" dir="ltr">{clock(st.s)}–{clock(st.e)}</span>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+        );
+      })}
+    </div>
+  );
 }

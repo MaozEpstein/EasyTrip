@@ -253,3 +253,15 @@ test('the day can be shown as a timeline and back to a list (trip mode)', async 
   await expect(page.getByTestId('day-timeline')).toHaveCount(0);
   expect(errors).toEqual([]);
 });
+
+test('the PDF offers a weekly view chapter that draws the days side by side', async ({ page, isMobile }) => {
+  test.skip(!!isMobile, 'the export window is checked on the computer screen');
+  const errors = watchErrors(page);
+  await openExample(page, 'budapest-friends-packed');
+  await page.getByRole('button', { name: /^\d* ?סיכום$/ }).first().click();
+  await page.getByRole('button', { name: 'ייצוא ל-PDF' }).click();
+  const dlg = page.getByRole('dialog', { name: 'ייצוא ל-PDF' });
+  await expect(dlg.getByRole('switch', { name: 'לו״ז שבועי בקובץ' })).toBeChecked();
+  await expect(dlg.getByText('לו״ז שבועי').first()).toBeVisible();
+  expect(errors).toEqual([]);
+});
