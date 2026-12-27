@@ -10,7 +10,7 @@ import { packingList } from '../../shared/packing';
 import { dayLook, dayWeather, deg } from '../../shared/weather';
 import { backupsOf, baseLegs, clock, dayPlan, exactClock, hoursText, lodgingSlots } from '../../shared/plan';
 import { dayDate, dayRestOf } from '../../shared/shabbat';
-import { dayTimeline, type TimelineStop } from '../../shared/timeline';
+import { calendarWeeks, dayTimeline, type TimelineStop } from '../../shared/timeline';
 import type { Day, FlightLeg, Hospital, Place, Stay, Trip } from '../../shared/types';
 import { chapterColor } from '../lib/meta';
 import { CATEGORY, STAY_COLOR, STAY_STYLE, STAY_TINT, dayColor, formatDuration, formatNights, formatTravelers, formatWhen, mapsMode, mapsUrl, stayByNight } from '../lib/meta';
@@ -1014,23 +1014,8 @@ function packing(trip: Trip): Block[] {
 
 /** The days side by side on one clock: a week (or half a long trip) per page, so the whole trip is seen at once. */
 function weekBlocks(trip: Trip): Block[] {
-  const days = trip.days;
-  // With dates: one page per calendar week, Sunday to Saturday (a trip that starts on Tuesday shows Tuesday to Saturday, and Sunday opens a new page).
-  // Without dates there are no weekdays: seven days to a page, in equal parts.
-  const dated = days.every((d) => dayDate(trip, d.number));
-  let chunks: Day[][];
-  if (dated) {
-    chunks = [];
-    for (const d of days) {
-      const weekday = new Date(`${dayDate(trip, d.number)}T00:00:00Z`).getUTCDay();
-      if (!chunks.length || weekday === 0) chunks.push([]);
-      chunks[chunks.length - 1].push(d);
-    }
-  } else {
-    const pages = Math.max(1, Math.ceil(days.length / 7));
-    const size = Math.ceil(days.length / pages);
-    chunks = Array.from({ length: pages }, (_, k) => days.slice(k * size, k * size + size));
-  }
+  // One page per calendar week, Sunday to Saturday: a trip that starts on Tuesday shows Tuesday to Saturday, and Sunday opens a new page.
+  const chunks = calendarWeeks(trip).map((week) => trip.days.filter((d) => week.includes(d.number)));
   return [
     heading('week', true),
     ...chunks.map((chunk, k): Block => ({

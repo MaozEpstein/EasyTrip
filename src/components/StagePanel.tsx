@@ -1,5 +1,6 @@
 import { BestMonths } from './Weather';
 import {
+  CalendarRange,
   FileInput,
   AlertTriangle,
   ArrowLeft,
@@ -56,6 +57,7 @@ import { EndBadge } from './EndBadge';
 import { findLodging } from '../lib/resolve';
 import { PriceField, StaySuggestionCard } from './Stays';
 import { SummaryOverview } from './SummaryOverview';
+import { useWeekUi } from './WeekBoard';
 const PdfExport = lazy(() => import('./PdfExport').then((m) => ({ default: m.PdfExport })));
 import { fileName } from '../lib/fileName';
 import { calendarFile } from '../../shared/export';
@@ -1639,6 +1641,7 @@ function SummaryStage() {
           <ToolButton icon={FileInput} onClick={() => useImportUi.getState().show()}>ייבוא הזמנות</ToolButton>
           {trip.days.length > 0 && (
             <>
+              <ToolButton icon={CalendarRange} onClick={() => useWeekUi.getState().show()}>לוח שבועי</ToolButton>
               <ToolButton icon={FileDown} onClick={() => setExporting(true)}>ייצוא ל-PDF</ToolButton>
               <span title={trip.startDate ? 'קובץ לוח שנה (ICS) שנפתח ב-Google Calendar, ב-Apple וב-Outlook: טיסות, לינות, הימים וזמני שבת' : 'כדי לייצא ללוח השנה צריך תאריך מדויק לטיול'}>
                 <ToolButton icon={CalendarPlus} disabled={!trip.startDate} onClick={() => saveCalendar(trip)}>ללוח השנה</ToolButton>

@@ -265,3 +265,57 @@ test('the PDF offers a weekly view chapter that draws the days side by side', as
   await expect(dlg.getByText('לו״ז שבועי').first()).toBeVisible();
   expect(errors).toEqual([]);
 });
+
+test('the weekly board: a stop is dragged to another day, its visit is lengthened, and both can be undone', async ({ page, isMobile }) => {
+  test.skip(!!isMobile, 'dragging with the mouse is checked on the computer screen');
+  const errors = watchErrors(page);
+  await openExample(page, 'budapest-friends-packed');
+  await page.getByRole('button', { name: /לוח שבועי/ }).first().click();
+  const board = page.getByRole('dialog', { name: 'לוח שבועי' });
+  await expect(board).toBeVisible();
+  const first = board.getByTestId('week-col-1').locator('[data-testid^="week-stop-"]').first();
+  const testid = (await first.getAttribute('data-testid'))!;
+  const box = (await first.boundingBox())!;
+  const col2 = (await board.getByTestId('week-col-2').boundingBox())!;
+  await page.mouse.move(box.x + box.width / 2, box.y + 10);
+  await page.mouse.down();
+  await page.mouse.move(col2.x + col2.width / 2, box.y + 40, { steps: 8 });
+  await page.mouse.up();
+  await expect(board.getByTestId('week-col-2').getByTestId(testid)).toBeVisible();
+  await expect(page.getByRole('status').getByText(/יום 2, מקום/)).toBeVisible();
+  await page.getByRole('status').getByRole('button', { name: 'ביטול' }).click();
+  await expect(board.getByTestId('week-col-1').getByTestId(testid)).toBeVisible();
+  // Lengthening a visit: the bottom edge pulled down by an hour.
+  const handle = board.getByTestId(testid.replace('week-stop-', 'week-resize-'));
+  const h = (await handle.boundingBox())!;
+  const before = (await board.getByTestId(testid).boundingBox())!.height;
+  await page.mouse.move(h.x + h.width / 2, h.y + h.height / 2);
+  await page.mouse.down();
+  await page.mouse.move(h.x + h.width / 2, h.y + h.height / 2 + 54, { steps: 6 });
+  await page.mouse.up();
+  await expect.poll(async () => (await board.getByTestId(testid).boundingBox())!.height).toBeGreaterThan(before + 20);
+  expect(errors).toEqual([]);
+});
+
+test('the weekly board on the phone: a long press and a pull moves a stop to another day', async ({ page, isMobile }) => {
+  test.skip(!isMobile, 'touch dragging is the phone screen');
+  const errors = watchErrors(page);
+  await openExample(page, 'budapest-friends-packed');
+  await page.getByRole('button', { name: /^\d* ?אטרקציות$/ }).last().click();
+  await page.getByRole('button', { name: /לוח שבועי/ }).first().click();
+  const stop = page.getByTestId('week-col-1').locator('[data-testid^="week-stop-"]').first();
+  const id = (await stop.getAttribute('data-testid'))!;
+  await stop.scrollIntoViewIfNeeded();
+  const b = (await stop.boundingBox())!;
+  const c2 = (await page.getByTestId('week-col-2').boundingBox())!;
+  const cdp = await page.context().newCDPSession(page);
+  const x0 = b.x + b.width / 2;
+  const y0 = b.y + 14;
+  const x1 = Math.min(c2.x + c2.width / 2, 380);
+  await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x: x0, y: y0 }] });
+  await page.waitForTimeout(450);
+  for (let i = 1; i <= 8; i++) await cdp.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: [{ x: x0 + ((x1 - x0) * i) / 8, y: y0 + 6 * i }] });
+  await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
+  await expect(page.getByTestId('week-col-2').getByTestId(id)).toBeVisible();
+  expect(errors).toEqual([]);
+});

@@ -15,6 +15,7 @@ import { WeatherDialog } from './components/Weather';
 import { SearchDialog } from './components/Search';
 import { BudgetDialog } from './components/Budget';
 import { CompareDialog } from './components/Compare';
+import { WeekBoardDialog } from './components/WeekBoard';
 import { ImportDialog } from './components/Import';
 import { useEffect, useRef } from 'react';
 import { usePhone, useViewport } from './lib/phone';
@@ -72,14 +73,14 @@ export default function App() {
   const share = beside ? sizes.mapSide : sizes.mapStack;
 
   if (fresh || home) return <Welcome />;
-  if (onTrip) return <><TodayView /><WeatherDialog /><SearchDialog /><BudgetDialog /><CompareDialog /><ImportDialog /></>;
-  if (phone) return <><PhoneShell beside={beside} /><WeatherDialog /><SearchDialog /><BudgetDialog /><CompareDialog /><ImportDialog /></>;
+  if (onTrip) return <><TodayView /><WeatherDialog /><SearchDialog /><BudgetDialog /><CompareDialog /><WeekBoardDialog /><ImportDialog /></>;
+  if (phone) return <><PhoneShell beside={beside} /><WeatherDialog /><SearchDialog /><BudgetDialog /><CompareDialog /><WeekBoardDialog /><ImportDialog /></>;
   return (
     <div className="flex h-full">
       <WeatherDialog />
       <SearchDialog />
       <BudgetDialog />
-      <CompareDialog /><ImportDialog />
+      <CompareDialog /><WeekBoardDialog /><ImportDialog />
       {/* RTL: the first child sits on the right — the chat. */}
       <ChatPanel />
       {/* A container, so the top bar can tighten when the chat is wide or the window narrow. */}

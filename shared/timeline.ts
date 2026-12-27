@@ -137,3 +137,23 @@ export function layoutTimeline(tl: Timeline, perHour: number, min: number): { pl
   };
   return { placed, total: y, y: at };
 }
+
+/**
+ * The days of a trip split into calendar weeks, Sunday to Saturday: a trip that starts on a Tuesday has a first week of Tuesday to Saturday,
+ * and Sunday opens the next. A trip without dates has no weekdays, so its days go seven to a part, in equal parts.
+ */
+export function calendarWeeks(trip: Trip): number[][] {
+  const numbers = trip.days.map((d) => d.number);
+  if (numbers.length && numbers.every((n) => dayDate(trip, n))) {
+    const weeks: number[][] = [];
+    for (const n of numbers) {
+      const weekday = new Date(`${dayDate(trip, n)}T00:00:00Z`).getUTCDay();
+      if (!weeks.length || weekday === 0) weeks.push([]);
+      weeks[weeks.length - 1].push(n);
+    }
+    return weeks;
+  }
+  const parts = Math.max(1, Math.ceil(numbers.length / 7));
+  const size = Math.ceil(numbers.length / parts);
+  return Array.from({ length: parts }, (_, k) => numbers.slice(k * size, k * size + size)).filter((w) => w.length);
+}

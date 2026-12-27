@@ -1,0 +1,45 @@
+import { dayTimeline } from './timeline';
+import type { Command, Trip } from './types';
+
+/**
+ * What dropping a stop on the weekly board means.
+ * A stop has no appointment of its own: its hour comes from the order of the day, how long each visit takes and when the day sets out.
+ * So a drop does what that allows: it moves the stop to another day or place in the order, and pulling the first stop of a day sooner or later moves the start of the day.
+ */
+export interface Drop {
+  /** What to do; null when the drop changes nothing. */
+  command: Command | null;
+  /** In words, for the message after it and for the hint while dragging. */
+  text: string;
+}
+
+const snap = (minutes: number, to = 15) => Math.round(minutes / to) * to;
+const hhmm = (m: number) => `${String(Math.floor(m / 60)).padStart(2, '0')}:${String(m % 60).padStart(2, '0')}`;
+export const DEFAULT_START = 9 * 60;
+
+/** `centre`: the clock minute the middle of the dragged block was dropped at, `delta`: how many minutes the block was pulled (sooner is negative). */
+export function planDrop(trip: Trip, placeId: string, fromDay: number, toDay: number, centre: number, delta: number): Drop {
+  const place = trip.places[placeId];
+  const target = trip.days.find((d) => d.number === toDay);
+  const source = trip.days.find((d) => d.number === fromDay);
+  if (!place || !target || !source) return { command: null, text: '' };
+  const tl = dayTimeline(trip, toDay);
+  const middle = new Map<string, number>();
+  if (tl) for (const it of tl.items) if (it.kind === 'stop') middle.set(it.place.id, (it.s + it.e) / 2);
+  const others = target.stops.filter((id) => id !== placeId);
+  const index = others.filter((id) => (middle.get(id) ?? Infinity) < centre).length;
+  const order = [...others.slice(0, index), placeId, ...others.slice(index)];
+  if (toDay !== fromDay) return { command: { type: 'assign', placeId, day: toDay, position: index + 1 }, text: `${place.name}: יום ${toDay}, מקום ${index + 1}` };
+  if (order.some((id, i) => id !== source.stops[i])) return { command: { type: 'order_day', day: toDay, placeIds: order }, text: `${place.name}: מקום ${index + 1} ביום ${toDay}` };
+  // Same place in the order: only the first stop can say something about the time, by moving the start of the day.
+  if (index === 0 && tl) {
+    if (Math.abs(delta) >= 8) {
+      const start = Math.max(3 * 60, Math.min(16 * 60, snap(tl.from + delta)));
+      if (start !== snap(tl.from)) return { command: { type: 'set_day_start', day: toDay, time: start === DEFAULT_START ? null : hhmm(start) }, text: `יום ${toDay} יוצא ב-${hhmm(start)}` };
+    }
+  }
+  return { command: null, text: '' };
+}
+
+/** How long a visit lasts after its bottom edge is pulled `delta` minutes (in quarters of an hour, not under a quarter). */
+export const resizedDuration = (minutes: number, delta: number) => Math.max(15, Math.min(600, snap(minutes + delta)));

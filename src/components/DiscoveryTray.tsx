@@ -1,4 +1,4 @@
-import { Check, ChevronDown, Clock, Loader2, MapPin, Plus, SlidersHorizontal, Sparkles, Undo2, X } from 'lucide-react';
+import { CalendarRange, Check, ChevronDown, Clock, Loader2, MapPin, Plus, SlidersHorizontal, Sparkles, Undo2, X } from 'lucide-react';
 import { useEffect, useMemo, useState } from 'react';
 import { useSearchUi } from '../lib/search';
 import { fitReasons } from '../../shared/fit';
@@ -11,6 +11,7 @@ import { chapterOfDays } from '../../shared/chapters';
 import { DayPicker } from './DayPicker';
 import { DietPicker, FoodMarks, FoodSeals } from './FoodMarks';
 import { CategoryTag, PlaceImage } from './PlaceImage';
+import { useWeekUi } from './WeekBoard';
 
 const ASK = 'הצע לי מקומות לימים שעוד ריקים, כל יום סביב הבסיס שלו.';
 const ASK_MORE = 'הימים כבר מלאים ואני רוצה עוד אפשרויות לבחור מהן: הצע לי על הלוח 6 עד 8 מקומות שונים שעוד לא הצעת, כחלופות למה שיש. רק כרטיסים לבחירה, בלי לשבץ לימים ובלי להוציא כלום.';
@@ -103,6 +104,17 @@ export function DiscoveryTray() {
             title="מקום שאתם כבר מכירים: כותבים שם, והוא נכנס למפה"
           >
             <Plus className="h-3.5 w-3.5" /> מקום משלי
+          </button>
+        )}
+        {trip.days.some((d) => d.stops.length > 0) && (
+          <button
+            onClick={() => useWeekUi.getState().show()}
+            className="flex items-center gap-1.5 rounded-full px-2.5 py-1.5 text-[13px] font-medium text-ink-500 transition hover:bg-white hover:text-ink-900"
+            title="כל הימים זה לצד זה, וגוררים תחנות כדי לשנות יום, סדר ומשך"
+            aria-label="לוח שבועי"
+          >
+            <CalendarRange className="h-3.5 w-3.5" />
+            <span className="@max-[1280px]:hidden max-md:!inline">לוח שבועי</span>
           </button>
         )}
         <button
