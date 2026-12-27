@@ -1015,14 +1015,29 @@ function packing(trip: Trip): Block[] {
 /** The days side by side on one clock: a week (or half a long trip) per page, so the whole trip is seen at once. */
 function weekBlocks(trip: Trip): Block[] {
   const days = trip.days;
-  const pages = Math.max(1, Math.ceil(days.length / 7));
-  const size = Math.ceil(days.length / pages);
+  // With dates: one page per calendar week, Sunday to Saturday (a trip that starts on Tuesday shows Tuesday to Saturday, and Sunday opens a new page).
+  // Without dates there are no weekdays: seven days to a page, in equal parts.
+  const dated = days.every((d) => dayDate(trip, d.number));
+  let chunks: Day[][];
+  if (dated) {
+    chunks = [];
+    for (const d of days) {
+      const weekday = new Date(`${dayDate(trip, d.number)}T00:00:00Z`).getUTCDay();
+      if (!chunks.length || weekday === 0) chunks.push([]);
+      chunks[chunks.length - 1].push(d);
+    }
+  } else {
+    const pages = Math.max(1, Math.ceil(days.length / 7));
+    const size = Math.ceil(days.length / pages);
+    chunks = Array.from({ length: pages }, (_, k) => days.slice(k * size, k * size + size));
+  }
   return [
     heading('week', true),
-    ...Array.from({ length: pages }, (_, k) => days.slice(k * size, k * size + size)).map((chunk, k): Block => ({
+    ...chunks.map((chunk, k): Block => ({
       key: `week-${k}`,
       chapter: 'week',
-      group: 'week',
+      newPage: k > 0,
+      keepNext: k === chunks.length - 1,
       node: <WeekGrid trip={trip} days={chunk} />,
     })),
     { key: 'week-foot', chapter: 'week', node: <p className="pt-2 text-[8pt] text-ink-500">השעות הן הערכה כללית, לא לוח זמנים. מקווקו: אם נספיק. הקו הכתום: שקיעה. לפרטים ולסדר המלא, ראו את הלו״ז.</p> },
@@ -1031,9 +1046,10 @@ function weekBlocks(trip: Trip): Block[] {
 
 function WeekGrid({ trip, days }: { trip: Trip; days: Day[] }) {
   const lines = days.map((d) => ({ day: d, tl: dayTimeline(trip, d.number) }));
-  const known = lines.flatMap((x) => (x.tl ? [x.tl] : []));
-  const from = Math.floor(Math.min(...known.map((t) => t.from), 24 * 60) / 60) * 60;
-  const until = Math.ceil(Math.max(...known.map((t) => t.until), from + 60) / 60) * 60;
+  // The clock runs from the first stop to the last one (a day's own window can reach past midnight and would stretch every column).
+  const edges = lines.flatMap((x) => (x.tl ? x.tl.items.filter((i) => i.kind === 'stop').flatMap((i) => [i.s, i.e]) : []));
+  const from = Math.floor(Math.min(...edges, 12 * 60) / 60) * 60;
+  const until = Math.min(Math.ceil(Math.max(...edges, from + 60) / 60) * 60, from + 20 * 60);
   const hours = (until - from) / 60;
   const GRID = 800;
   const per = Math.min(70, GRID / hours);
@@ -1050,7 +1066,7 @@ function WeekGrid({ trip, days }: { trip: Trip; days: Day[] }) {
       {lines.map(({ day, tl }) => {
         const color = dayColor(day.number);
         return (
-          <div key={day.number} className="min-w-0 flex-1">
+          <div key={day.number} className="min-w-0" style={{ flex: '0 0 calc((100% - 7mm - 28px) / 7)' }}>
             <div className="mb-1 flex h-[11mm] flex-col items-center justify-center overflow-hidden rounded-lg px-0.5 text-center leading-tight text-white" style={{ background: color }}>
               <span className="text-[9pt] font-extrabold">{day.number}</span>
               <span className="text-[6.5pt] opacity-95">{whenOf(trip, day.number) ?? ''}</span>
