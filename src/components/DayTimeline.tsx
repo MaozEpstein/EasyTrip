@@ -9,7 +9,7 @@ import { PlaceImage } from './PlaceImage';
 
 const PER_HOUR = 40;
 const MIN_STOP = 84;
-const MODE = { drive: { label: 'נסיעה', icon: Car }, walk: { label: 'הליכה', icon: Footprints }, transit: { label: 'תחבורה ציבורית', icon: Bus }, fly: { label: 'טיסה', icon: Plane } } as const;
+export const MODE = { drive: { label: 'נסיעה', icon: Car }, walk: { label: 'הליכה', icon: Footprints }, transit: { label: 'תחבורה ציבורית', icon: Bus }, fly: { label: 'טיסה', icon: Plane } } as const;
 
 /** The switch between the list of a day and the day on a clock. The choice is kept on this device. */
 export function DayViewSwitch({ className = '' }: { className?: string }) {

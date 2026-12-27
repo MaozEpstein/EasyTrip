@@ -27,9 +27,14 @@ export function planDrop(trip: Trip, placeId: string, fromDay: number, toDay: nu
   const middle = new Map<string, number>();
   if (tl) for (const it of tl.items) if (it.kind === 'stop') middle.set(it.place.id, (it.s + it.e) / 2);
   const others = target.stops.filter((id) => id !== placeId);
-  const index = others.filter((id) => (middle.get(id) ?? Infinity) < centre).length;
+  // Pulled later, it is the bottom edge of the block that has to pass a neighbour's middle; pulled sooner, its top edge: a short pull is enough to change places with the next stop.
+  const own = (dayTimeline(trip, fromDay)?.items ?? []).find((i) => i.kind === 'stop' && i.place.id === placeId);
+  const half = own ? (own.e - own.s) / 2 : 0;
+  const probe = toDay === fromDay && own ? centre + Math.sign(delta) * half : centre;
+  const index = others.filter((id) => (middle.get(id) ?? Infinity) < probe).length;
   const order = [...others.slice(0, index), placeId, ...others.slice(index)];
-  if (toDay !== fromDay) return { command: { type: 'assign', placeId, day: toDay, position: index + 1 }, text: `${place.name}: יום ${toDay}, מקום ${index + 1}` };
+  // A backup card is on no day yet: dropping it on its own day too puts it in.
+  if (toDay !== fromDay || !source.stops.includes(placeId)) return { command: { type: 'assign', placeId, day: toDay, position: index + 1 }, text: `${place.name}: יום ${toDay}, מקום ${index + 1}` };
   if (order.some((id, i) => id !== source.stops[i])) return { command: { type: 'order_day', day: toDay, placeIds: order }, text: `${place.name}: מקום ${index + 1} ביום ${toDay}` };
   // Same place in the order: only the first stop can say something about the time, by moving the start of the day.
   if (index === 0 && tl) {

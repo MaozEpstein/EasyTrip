@@ -1,14 +1,16 @@
-import { CalendarRange, ChevronLeft, ChevronRight, Moon, X } from 'lucide-react';
+import { CalendarRange, ChevronLeft, ChevronRight, Moon, Sparkles, X } from 'lucide-react';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { create } from 'zustand';
 import { fmt } from '../../shared/flights';
-import { clock, exactClock } from '../../shared/plan';
+import { backupsOf, clock, exactClock } from '../../shared/plan';
+import type { Place } from '../../shared/types';
 import { dayDate, dayRestOf } from '../../shared/shabbat';
 import { calendarWeeks, dayTimeline, type TimelineStop } from '../../shared/timeline';
-import { planDrop, resizedDuration } from '../../shared/weekdrop';
+import { planDrop, resizedDuration, type Drop } from '../../shared/weekdrop';
 import { toast } from '../lib/toast';
 import { dayColor, formatDuration } from '../lib/meta';
 import { useApp } from '../store';
+import { MODE } from './DayTimeline';
 import { PlaceImage } from './PlaceImage';
 
 interface WeekUi {
@@ -38,6 +40,8 @@ interface Gesture {
   e: number;
   touch: boolean;
   started: boolean;
+  /** A backup card (not on any day): dragged by where the pointer is, not by a block on the clock. */
+  card?: boolean;
   timer?: number;
 }
 interface Live {
@@ -103,21 +107,36 @@ function Board() {
   function noScroll(e: TouchEvent) {
     if (gesture.current?.started) e.preventDefault();
   }
-  function preview(g: Gesture, clientX: number, dx: number, dy: number): Live {
-    const toDay = g.mode === 'move' ? columnAt(clientX, g.day) : g.day;
+  /** What dropping here would do. Column 0 is the one of the optional places. */
+  function decide(g: Gesture, clientX: number, clientY: number, dy: number): { toDay: number; drop: Drop } {
+    const t = tripRef.current;
+    const toDay = columnAt(clientX, g.day);
+    const name = t.places[g.id]?.name ?? '';
+    if (toDay === 0) {
+      return g.card
+        ? { toDay, drop: { command: null, text: `${name}: גוררים ליום כדי להכניס אותו` } }
+        : { toDay, drop: { command: { type: 'update_place', placeId: g.id, patch: { backupDay: g.day } }, text: `${name}: אופציונלי ליום ${g.day}` } };
+    }
+    if (g.card) {
+      const top = cols.current.get(toDay)?.getBoundingClientRect().top ?? clientY;
+      return { toDay, drop: planDrop(t, g.id, g.day, toDay, from + ((clientY - top) * 60) / PER_HOUR, 0) };
+    }
     const delta = (dy * 60) / PER_HOUR;
+    return { toDay, drop: planDrop(t, g.id, g.day, toDay, (g.s + g.e) / 2 + delta, delta) };
+  }
+  function preview(g: Gesture, clientX: number, clientY: number, dx: number, dy: number): Live {
     if (g.mode === 'resize') {
       const place = tripRef.current.places[g.id];
-      const dur = resizedDuration(g.e - g.s, delta);
-      return { id: g.id, mode: 'resize', dx: 0, dy, toDay, hint: `${place?.name ?? ''}: ${formatDuration(dur) ?? ''}` };
+      const dur = resizedDuration(g.e - g.s, (dy * 60) / PER_HOUR);
+      return { id: g.id, mode: 'resize', dx: 0, dy, toDay: g.day, hint: `${place?.name ?? ''}: ${formatDuration(dur) ?? ''}` };
     }
-    const drop = planDrop(tripRef.current, g.id, g.day, toDay, (g.s + g.e) / 2 + delta, delta);
+    const { toDay, drop } = decide(g, clientX, clientY, dy);
     return { id: g.id, mode: 'move', dx, dy, toDay, hint: drop.text || 'ללא שינוי: השעה נגזרת מהסדר ומהמשך הביקורים' };
   }
   function begin(g: Gesture, clientX: number, clientY: number) {
     g.started = true;
     if (g.touch) navigator.vibrate?.(10);
-    setLive(preview(g, clientX, clientX - g.x, clientY - g.y));
+    setLive(preview(g, clientX, clientY, clientX - g.x, clientY - g.y));
   }
   function onMove(ev: PointerEvent) {
     const g = gesture.current;
@@ -131,7 +150,7 @@ function Board() {
       } else if (far > 4) begin(g, ev.clientX, ev.clientY);
       return;
     }
-    setLive(preview(g, ev.clientX, dx, dy));
+    setLive(preview(g, ev.clientX, ev.clientY, dx, dy));
   }
   function onUp(ev: PointerEvent) {
     const g = gesture.current;
@@ -139,7 +158,7 @@ function Board() {
     const started = g.started;
     const dx = ev.clientX - g.x;
     const dy = ev.clientY - g.y;
-    const l = started ? preview(g, ev.clientX, dx, dy) : null;
+    const l = started ? preview(g, ev.clientX, ev.clientY, dx, dy) : null;
     stop();
     if (!l) return;
     const t = tripRef.current;
@@ -153,10 +172,9 @@ function Board() {
       toast(`${place.name}: ${formatDuration(dur)}`, undo);
       return;
     }
-    const delta = (dy * 60) / PER_HOUR;
-    const drop = planDrop(t, g.id, g.day, l.toDay, (g.s + g.e) / 2 + delta, delta);
+    const { drop } = decide(g, ev.clientX, ev.clientY, dy);
     if (!drop.command) {
-      toast('השעה של תחנה נגזרת מהסדר ביום, ממשך הביקורים ומשעת היציאה. כדי לשנות אותה גררו את התחנה לסדר אחר, למשוך את הקצה התחתון שלה, או לשנות את שעת היציאה בראש העמודה.');
+      if (!g.card && l.toDay !== 0) toast('השעה של תחנה נגזרת מהסדר ביום, ממשך הביקורים ומשעת היציאה. כדי לשנות אותה גררו את התחנה לסדר אחר, למשוך את הקצה התחתון שלה, או לשנות את שעת היציאה בראש העמודה.');
       return;
     }
     dispatch(drop.command);
@@ -177,6 +195,18 @@ function Board() {
     window.addEventListener('touchmove', stable.still, { passive: false });
   };
 
+  const pressCard = (ev: React.PointerEvent, p: Place) => {
+    if (ev.button !== 0 || !p.backupDay) return;
+    const g: Gesture = { id: p.id, day: p.backupDay, mode: 'move', card: true, x: ev.clientX, y: ev.clientY, s: 0, e: 0, touch: ev.pointerType === 'touch', started: false };
+    gesture.current = g;
+    if (g.touch) g.timer = window.setTimeout(() => gesture.current === g && begin(g, g.x, g.y), 260);
+    window.addEventListener('pointermove', stable.move);
+    window.addEventListener('pointerup', stable.up);
+    window.addEventListener('pointercancel', stable.cancel);
+    window.addEventListener('touchmove', stable.still, { passive: false });
+  };
+  // What the traveller keeps as "if there is time": every card says which day it belongs to.
+  const optional = week.map((n) => ({ n, places: backupsOf(trip, n) })).filter((x) => x.places.length);
   const setStart = (day: number, value: string) => useApp.getState().dispatch({ type: 'set_day_start', day, time: value && value !== '09:00' ? value : null });
   const rail = Array.from({ length: hours + 1 }, (_, i) => from / 60 + i);
   const range = (n: number[]) => (n.length > 1 ? `${fmt(dayDate(trip, n[0]) ?? '') || `יום ${n[0]}`} – ${fmt(dayDate(trip, n[n.length - 1]) ?? '') || `יום ${n[n.length - 1]}`}` : `יום ${n[0]}`);
@@ -202,7 +232,7 @@ function Board() {
         </div>
         <div className="relative min-h-0 flex-1 overflow-auto px-3 pb-6" style={{ touchAction: live ? 'none' : 'auto' }}>
           {live && <div className="sticky top-2 z-[60] mx-auto -mb-9 w-fit max-w-full rounded-full bg-ink-900 px-4 py-1.5 text-[12.5px] font-semibold text-white shadow-float">{live.hint}</div>}
-          <div className="flex gap-1.5 pt-3" style={{ minWidth: week.length * 132 + 40 }}>
+          <div className="flex gap-1.5 pt-3" style={{ minWidth: week.length * 132 + 40 + 196 }}>
             <div className="relative w-8 shrink-0" style={{ marginTop: 78 }} aria-hidden>
               <div className="relative" style={{ height }}>
                 {rail.map((h) => (
@@ -250,11 +280,15 @@ function Board() {
                     {tl?.items.map((it, i) => {
                       if (it.kind === 'travel') {
                         const gap = y(it.e) - y(it.s);
-                        return gap >= 13 ? (
-                          <div key={i} className="pointer-events-none absolute inset-x-0 flex items-center justify-center text-[10px] text-ink-400" style={{ top: y(it.s), height: gap }}>
-                            {it.leg.minutes} דק׳
+                        const m = MODE[it.leg.mode];
+                        return (
+                          <div key={i} className={`pointer-events-none absolute inset-x-0 z-[2] flex items-center ${gap < 20 ? 'justify-end pe-1.5' : 'justify-center'}`} style={{ top: y(it.s), height: Math.max(gap, 18) }} aria-label={`${m.label} ${it.leg.minutes} דקות`}>
+                            {gap >= 30 && <span className="absolute inset-y-1 border-s-2 border-dotted border-ink-300" aria-hidden />}
+                            <span className="relative flex items-center gap-1 rounded-full border border-sand-300 bg-white px-2 py-px text-[10.5px] font-semibold whitespace-nowrap text-ink-600 shadow-sm">
+                              <m.icon className="h-3 w-3" /> {it.leg.mode === 'transit' ? 'תח״צ' : m.label} {it.leg.minutes} דק׳
+                            </span>
                           </div>
-                        ) : null;
+                        );
                       }
                       if (it.kind !== 'stop') return null;
                       const p = it.place;
@@ -317,6 +351,56 @@ function Board() {
                 </div>
               );
             })}
+            <div className="w-[188px] shrink-0">
+              <div className="mb-1.5 flex h-[72px] flex-col justify-between rounded-xl bg-ink-700 px-2.5 py-1.5 text-white">
+                <div className="flex items-center gap-1.5 text-[13px] font-extrabold"><Sparkles className="h-4 w-4" /> אופציונליים</div>
+                <p className="text-[11px] leading-snug opacity-90">אם יהיה זמן. כל כרטיס מסומן ביום שהוא מתאים לו.</p>
+              </div>
+              <div
+                ref={(el) => {
+                  if (el) cols.current.set(0, el);
+                  else cols.current.delete(0);
+                }}
+                data-testid="week-optional"
+                className={`overflow-y-auto rounded-xl border border-dashed border-sand-300 bg-white/70 p-1.5 transition ${live?.toDay === 0 && live.dx !== 0 ? 'ring-2 ring-ink-500 ring-offset-1' : ''}`}
+                style={{ height }}
+              >
+                {optional.length === 0 && <p className="px-2 pt-6 text-center text-[11.5px] leading-snug text-ink-400">אין עדיין. גוררים לכאן תחנה כדי להפוך אותה לאופציונלית, והיא נשארת קשורה ליום שלה.</p>}
+                {optional.map(({ n, places }) => {
+                  const color = dayColor(n);
+                  const date = dayDate(trip, n);
+                  return (
+                    <div key={n} className="mb-2">
+                      <div className="mb-1 flex items-center gap-1.5 rounded-full px-1.5 py-0.5 text-[11.5px] font-bold" style={{ background: `color-mix(in srgb, ${color} 16%, white)`, color }}>
+                        <span className="grid h-5 w-5 place-items-center rounded-full text-[11px] leading-none text-white" style={{ background: color }}>{n}</span>
+                        ל{date ? `${weekday.format(new Date(`${date}T00:00:00Z`))} ${fmt(date)}` : `יום ${n}`}
+                      </div>
+                      {places.map((p) => {
+                        const mine = live?.id === p.id;
+                        return (
+                          <div
+                            key={p.id}
+                            role="button"
+                            tabIndex={0}
+                            aria-label={`${p.name}, אופציונלי ליום ${n}. גוררים ליום כדי להכניס.`}
+                            data-testid={`week-card-${p.id}`}
+                            onPointerDown={(e) => pressCard(e, p)}
+                            className={`mb-1 flex select-none gap-1.5 rounded-lg border border-dashed bg-white p-1.5 ${mine ? 'relative z-[70] cursor-grabbing shadow-float' : 'cursor-grab hover:shadow-card'}`}
+                            style={{ borderColor: color, transform: mine ? `translate(${live!.dx}px, ${live!.dy}px)` : undefined, touchAction: 'pan-x pan-y' }}
+                          >
+                            <PlaceImage place={p} className="h-10 w-10 shrink-0 rounded-md" />
+                            <div className="min-w-0 flex-1">
+                              <div className="line-clamp-2 text-[12px] leading-tight font-extrabold">{p.name}</div>
+                              {p.durationMinutes ? <div className="text-[10.5px] text-ink-500">{formatDuration(p.durationMinutes)}</div> : null}
+                            </div>
+                          </div>
+                        );
+                      })}
+                    </div>
+                  );
+                })}
+              </div>
+            </div>
           </div>
         </div>
       </div>

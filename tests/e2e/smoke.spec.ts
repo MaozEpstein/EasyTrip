@@ -319,3 +319,24 @@ test('the weekly board on the phone: a long press and a pull moves a stop to ano
   await expect(page.getByTestId('week-col-2').getByTestId(id)).toBeVisible();
   expect(errors).toEqual([]);
 });
+
+test('the weekly board: optional places sit in their own column, marked with their day, and a card is dragged into a day', async ({ page, isMobile }) => {
+  test.skip(!!isMobile, 'dragging with the mouse is checked on the computer screen');
+  const errors = watchErrors(page);
+  await openExample(page, 'georgia-family-bakuriani');
+  await page.getByRole('button', { name: /לוח שבועי/ }).first().click();
+  const optional = page.getByTestId('week-optional');
+  await expect(optional).toContainText('ליום');
+  const card = optional.locator('[data-testid^="week-card-"]').first();
+  const id = (await card.getAttribute('data-testid'))!;
+  const cb = (await card.boundingBox())!;
+  const col = (await page.getByTestId('week-col-1').boundingBox())!;
+  await page.mouse.move(cb.x + cb.width / 2, cb.y + 10);
+  await page.mouse.down();
+  await page.mouse.move(col.x + col.width / 2, col.y + 150, { steps: 10 });
+  await page.mouse.up();
+  await expect(page.getByTestId('week-col-1').getByTestId(id.replace('week-card-', 'week-stop-'))).toBeVisible();
+  await page.getByRole('status').getByRole('button', { name: 'ביטול' }).click();
+  await expect(optional.getByTestId(id)).toBeVisible();
+  expect(errors).toEqual([]);
+});

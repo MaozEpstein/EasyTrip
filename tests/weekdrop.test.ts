@@ -54,3 +54,26 @@ test('the length of a visit follows the pulled edge in quarters of an hour, neve
   assert.equal(resizedDuration(60, -300), 15);
   assert.equal(resizedDuration(90, 7), 90);
 });
+
+test('a short pull is enough to change places with the next stop, later or sooner', () => {
+  const trip = load('budapest-friends-packed');
+  const stops = trip.days[1].stops;
+  const items = dayTimeline(trip, 2)!.items.filter((i) => i.kind === 'stop');
+  const [a, b] = items;
+  const later = (b.s + b.e) / 2 - a.e + 4; // the bottom edge just past the middle of the next one
+  const down = planDrop(trip, stops[0], 2, 2, (a.s + a.e) / 2 + later, later);
+  assert.equal(down.command?.type, 'order_day');
+  assert.deepEqual((down.command as { placeIds: string[] }).placeIds.slice(0, 2), [stops[1], stops[0]]);
+  const pull = (b.s - a.s) - (a.e - a.s) / 2 + 4; // the top edge of the second just above the middle of the first
+  const up = planDrop(trip, stops[1], 2, 2, (b.s + b.e) / 2 - pull, -pull);
+  assert.deepEqual((up.command as { placeIds: string[] }).placeIds.slice(0, 2), [stops[1], stops[0]]);
+});
+
+test('a backup card dropped on a day (even its own) comes into that day', () => {
+  const trip = load('budapest-friends-packed');
+  const card = Object.values(trip.places).find((p) => p.status === 'suggested' && p.backupDay);
+  if (!card) return; // this example has no backups: nothing to check
+  const drop = planDrop(trip, card.id, card.backupDay!, card.backupDay!, 12 * 60, 0);
+  assert.equal(drop.command?.type, 'assign');
+  assert.ok(applyCommand(trip, drop.command!).days[card.backupDay! - 1].stops.includes(card.id));
+});
