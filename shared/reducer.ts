@@ -693,6 +693,8 @@ function reduce(trip: Trip, cmd: Command): Trip {
       if (p.evening === true) next.evening = true;
       else if (p.evening === false) delete next.evening;
       if (p.light === 'sunrise' || p.light === 'day' || p.light === 'sunset' || p.light === 'any') next.light = p.light;
+      if (p.gapBefore === null || p.gapBefore === 0) delete next.gapBefore;
+      else if (Number.isFinite(p.gapBefore) && p.gapBefore! > 0 && p.gapBefore! <= 600) next.gapBefore = Math.round(p.gapBefore!);
       if (p.lightLead === null) delete next.lightLead;
       else if (Number.isFinite(p.lightLead) && p.lightLead! >= 0 && p.lightLead! <= 300) next.lightLead = Math.round(p.lightLead!);
       if (p.entry === null) delete next.entry;

@@ -43,8 +43,49 @@ export function planDrop(trip: Trip, placeId: string, fromDay: number, toDay: nu
       if (start !== snap(tl.from)) return { command: { type: 'set_day_start', day: toDay, time: start === DEFAULT_START ? null : hhmm(start) }, text: `יום ${toDay} יוצא ב-${hhmm(start)}` };
     }
   }
+  // A later stop pulled later leaves free time before it; pulled sooner it takes back the free time it had.
+  if (index > 0 && Math.abs(delta) >= 8) {
+    const gap = place.gapBefore ?? 0;
+    const next = Math.max(0, Math.min(600, gap + snap(delta, 5)));
+    if (next !== gap) return { command: { type: 'update_place', placeId, patch: { gapBefore: next || null } }, text: next ? `${place.name}: מרווח של ${next} דק׳ לפניה` : `${place.name}: בלי מרווח לפניה` };
+  }
   return { command: null, text: '' };
 }
 
 /** How long a visit lasts after its bottom edge is pulled `delta` minutes (in quarters of an hour, not under a quarter). */
 export const resizedDuration = (minutes: number, delta: number) => Math.max(15, Math.min(600, snap(minutes + delta)));
+
+/**
+ * Typing a start or an end for a stop. The end sets the visit's length. The start moves the stop by changing what is before it:
+ * the first stop of a day moves the day's start, any other one lengthens or shortens the stop before it (everything after follows).
+ */
+export function planRetime(trip: Trip, day: number, placeId: string, which: 'start' | 'end', minutes: number): Drop {
+  const tl = dayTimeline(trip, day);
+  const stops = tl ? tl.items.filter((i): i is Extract<typeof i, { kind: 'stop' }> => i.kind === 'stop') : [];
+  const at = stops.findIndex((s) => s.place.id === placeId);
+  if (!tl || at < 0) return { command: null, text: '' };
+  const stop = stops[at];
+  if (which === 'end') {
+    const dur = Math.max(15, Math.min(600, snap(minutes - stop.s, 5)));
+    if (dur === stop.e - stop.s) return { command: null, text: '' };
+    return { command: { type: 'update_place', placeId, patch: { durationMinutes: dur } }, text: `${stop.place.name}: עד ${hhmm(stop.s + dur)}` };
+  }
+  const delta = snap(minutes - stop.s, 5);
+  if (delta === 0) return { command: null, text: '' };
+  if (at === 0) {
+    const start = Math.max(3 * 60, Math.min(16 * 60, tl.from + delta));
+    return { command: { type: 'set_day_start', day, time: start === DEFAULT_START ? null : hhmm(start) }, text: `יום ${day} יוצא ב-${hhmm(start)}` };
+  }
+  const gap = stop.place.gapBefore ?? 0;
+  // Later: free time before the stop. Sooner: first the free time it has is taken back.
+  if (delta > 0 || gap > 0) {
+    const next = Math.max(0, Math.min(600, gap + delta));
+    if (next === gap) return { command: null, text: '' };
+    return { command: { type: 'update_place', placeId, patch: { gapBefore: next || null } }, text: next ? `${stop.place.name}: מרווח של ${next} דק׳ לפניה` : `${stop.place.name}: בלי מרווח לפניה` };
+  }
+  const prev = stops[at - 1];
+  const dur = prev.e - prev.s + delta;
+  if (dur < 15) return { command: null, text: `אי אפשר להקדים עוד: ${prev.place.name} כבר קצרה, אפשר להזיז את התחנה בסדר` };
+  if (dur > 600) return { command: null, text: 'ארוך מדי' };
+  return { command: { type: 'update_place', placeId: prev.place.id, patch: { durationMinutes: dur } }, text: `${stop.place.name}: מתחילה ב-${hhmm(stop.s + delta)} (${prev.place.name} ${delta > 0 ? 'ארוכה' : 'קצרה'} ב-${Math.abs(delta)} דק׳)` };
+}

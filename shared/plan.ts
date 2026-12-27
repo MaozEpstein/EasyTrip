@@ -912,6 +912,8 @@ export function dayPlan(trip: Trip, dayNumber: number, alone = false): DayPlan {
     let lunchAfter: number | null = null;
     const free: DaySchedule['free'] = [];
     stops.forEach((p, i) => {
+      // Free time the traveller asked for before this stop.
+      if (p.gapBefore) t += p.gapBefore;
       const hold = holdFor(p);
       if (hold && t < hold.from) {
         if (hold.from - t >= 30) free.push({ before: i, minutes: hold.from - t, until: hold.until });

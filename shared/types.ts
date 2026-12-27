@@ -31,6 +31,8 @@ export interface Place {
   light?: 'sunrise' | 'day' | 'sunset' | 'any';
   /** For a sunrise place: how many minutes before sunrise to arrive (a climb in the dark takes longer than a viewpoint). */
   lightLead?: number;
+  /** Minutes the traveller left free before this stop, with nothing in them: the stop is pushed later by them. */
+  gapBefore?: number;
   /** Until when one can go in, and when it closes: typed by the user or read on a page, with where it was read. */
   entry?: PlaceEntry;
   /** Photo sources were asked and have none: not asked again. Absent while they did not answer. */
@@ -558,7 +560,7 @@ export type Command =
   /** Opens the attractions form in the chat. Changes nothing in the trip. */
   | { type: 'attractions_form' }
   /** Corrects what is known about a place: its name, its photo, how long a visit takes. */
-  | { type: 'update_place'; placeId: string; patch: Partial<Pick<Place, 'name' | 'imageUrl' | 'durationMinutes' | 'anchor' | 'details' | 'evening' | 'noPhoto' | 'eats' | 'readers'>> & { light?: Place['light']; lightLead?: number | null; entry?: PlaceEntry | null } & { priority?: 'must' | 'normal' | 'spare'; note?: string; /** null: an ordinary card again. A stop that becomes a backup leaves its day. */ backupDay?: number | null } }
+  | { type: 'update_place'; placeId: string; patch: Partial<Pick<Place, 'name' | 'imageUrl' | 'durationMinutes' | 'anchor' | 'details' | 'evening' | 'noPhoto' | 'eats' | 'readers'>> & { light?: Place['light']; lightLead?: number | null; entry?: PlaceEntry | null } & { priority?: 'must' | 'normal' | 'spare'; note?: string; /** null: an ordinary card again. A stop that becomes a backup leaves its day. */ backupDay?: number | null; /** Minutes of free time before the stop; null or 0: none. */ gapBefore?: number | null } }
   /** HH:MM, or null to clear. */
   /** null clears it. */
   | { type: 'set_search_area'; shape: number[][] | null }

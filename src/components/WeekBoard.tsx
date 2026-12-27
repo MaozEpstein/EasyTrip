@@ -134,7 +134,7 @@ function Board() {
       return { id: g.id, mode: 'resize', dx: 0, dy, toDay: g.day, hint: `${place?.name ?? ''}: ${formatDuration(dur) ?? ''}` };
     }
     const { toDay, drop } = decide(g, clientX, clientY, dy);
-    return { id: g.id, mode: 'move', dx, dy, toDay, hint: drop.text || 'ללא שינוי: השעה נגזרת מהסדר ומהמשך הביקורים' };
+    return { id: g.id, mode: 'move', dx, dy, toDay, hint: drop.text || 'ללא שינוי: אין מרווח להקדים' };
   }
   function begin(g: Gesture, clientX: number, clientY: number) {
     g.started = true;
@@ -186,7 +186,7 @@ function Board() {
     }
     const { drop } = decide(g, ev.clientX, ev.clientY, dy);
     if (!drop.command) {
-      if (!g.card && l.toDay !== 0) toast('השעה של תחנה נגזרת מהסדר ביום, ממשך הביקורים ומשעת היציאה. כדי לשנות אותה גררו את התחנה לסדר אחר, למשוך את הקצה התחתון שלה, או לשנות את שעת היציאה בראש העמודה.');
+      if (!g.card && l.toDay !== 0) toast('אין מרווח להקדים: השעה של תחנה נגזרת מהסדר ביום, ממשך הביקורים ומשעת היציאה. אפשר לגרור אותה לסדר אחר, למשוך את הקצה התחתון של התחנה שלפניה, או לשנות את שעת היציאה בראש העמודה.');
       return;
     }
     dispatch(drop.command);
@@ -230,7 +230,7 @@ function Board() {
           <span className="grid h-9 w-9 place-items-center rounded-full bg-brand-50 text-brand-700"><CalendarRange className="h-5 w-5" /></span>
           <div className="min-w-0 flex-1 basis-40">
             <h2 className="text-[16px] leading-tight font-extrabold">לוח שבועי</h2>
-            <p className="text-[12px] leading-snug text-ink-500 max-md:hidden">גוררים תחנה ליום אחר או למקום אחר ביום. לחיצה כפולה על תחנה: פרטים ועריכת זמנים. מושכים את הקצה התחתון שלה כדי לשנות את משך הביקור. במסך מגע לוחצים ממושכות וגוררים.</p>
+            <p className="text-[12px] leading-snug text-ink-500 max-md:hidden">גוררים תחנה ליום אחר או למקום אחר ביום, ולמטה באותו מקום כדי להשאיר מרווח לפניה. לחיצה כפולה על תחנה: פרטים ועריכת זמנים. מושכים את הקצה התחתון שלה כדי לשנות את משך הביקור. במסך מגע לוחצים ממושכות וגוררים.</p>
             <p className="text-[11.5px] leading-snug text-ink-500 md:hidden">לחיצה ממושכת על תחנה וגרירה: ליום אחר או למקום אחר. הקצה התחתון: משך הביקור.</p>
           </div>
           {weeks.length > 1 && (

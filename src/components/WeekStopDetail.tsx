@@ -4,6 +4,7 @@ import { fmt } from '../../shared/flights';
 import { clock } from '../../shared/plan';
 import { dayDate } from '../../shared/shabbat';
 import { dayTimeline, type TimelineItem, type TimelineStop } from '../../shared/timeline';
+import { planRetime } from '../../shared/weekdrop';
 import { toast } from '../lib/toast';
 import { dayColor, formatDuration } from '../lib/meta';
 import { useApp } from '../store';
@@ -26,6 +27,12 @@ export function WeekStopDetail({ id, day, onClose }: { id: string; day: number; 
   const length = place?.durationMinutes ?? (stop ? stop.e - stop.s : 60);
   const [text, setText] = useState(String(length));
   useEffect(() => setText(String(length)), [length]);
+  const startNow = stop ? hhmm(stop.s) : '';
+  const endNow = stop ? hhmm(stop.e) : '';
+  const [from, setFrom] = useState(startNow);
+  const [to, setTo] = useState(endNow);
+  useEffect(() => setFrom(startNow), [startNow]);
+  useEffect(() => setTo(endNow), [endNow]);
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -51,6 +58,20 @@ export function WeekStopDetail({ id, day, onClose }: { id: string; day: number; 
     toast(`${place.name}: ${formatDuration(next)}`, undo);
   };
   const setStart = (value: string) => dispatch({ type: 'set_day_start', day, time: value && value !== '09:00' ? value : null });
+  /** The typed start or end: the visit and the stops around it follow. */
+  const retime = (which: 'start' | 'end', value: string) => {
+    const m = /^(\d{1,2}):(\d{2})$/.exec(value);
+    if (!m || !stop) return;
+    const drop = planRetime(trip, day, id, which, Number(m[1]) * 60 + Number(m[2]));
+    if (drop.command) {
+      dispatch(drop.command);
+      toast(drop.text, undo);
+    } else {
+      setFrom(hhmm(stop.s));
+      setTo(hhmm(stop.e));
+      if (drop.text) toast(drop.text);
+    }
+  };
   const makeOptional = () => {
     dispatch({ type: 'update_place', placeId: id, patch: { backupDay: day } });
     toast(`${place.name}: אופציונלי ליום ${day}`, undo);
@@ -107,6 +128,12 @@ export function WeekStopDetail({ id, day, onClose }: { id: string; day: number; 
 
           <div className="space-y-2 border-t border-sand-200 pt-3">
             <div className="text-[12px] font-extrabold text-ink-500">עריכת זמנים</div>
+            {stop && (
+              <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+                <label className="flex items-center gap-2"><span className="w-24 shrink-0 font-semibold">התחלה</span><input type="time" value={from} onChange={(e) => setFrom(e.target.value)} onBlur={(e) => retime('start', e.target.value)} onKeyDown={(e) => e.key === 'Enter' && (e.target as HTMLInputElement).blur()} aria-label="שעת התחלה" className="h-8 rounded-lg border border-sand-300 px-2 font-bold tabular-nums" /></label>
+                <label className="flex items-center gap-2"><span className="font-semibold">סיום</span><input type="time" value={to} onChange={(e) => setTo(e.target.value)} onBlur={(e) => retime('end', e.target.value)} onKeyDown={(e) => e.key === 'Enter' && (e.target as HTMLInputElement).blur()} aria-label="שעת סיום" className="h-8 rounded-lg border border-sand-300 px-2 font-bold tabular-nums" /></label>
+              </div>
+            )}
             <div className="flex items-center gap-2">
               <span className="w-24 shrink-0 font-semibold">משך הביקור</span>
               <button onClick={() => setLength(length - 15)} aria-label="פחות רבע שעה" className="grid h-8 w-8 place-items-center rounded-full border border-sand-300 hover:bg-sand-50"><Minus className="h-4 w-4" /></button>
@@ -131,7 +158,7 @@ export function WeekStopDetail({ id, day, onClose }: { id: string; day: number; 
                 <input type="time" value={hhmm(tl?.from ?? 540)} onChange={(e) => setStart(e.target.value)} aria-label={`שעת יציאה ביום ${day}`} className="h-8 rounded-lg border border-sand-300 px-2 font-bold tabular-nums" />
               </div>
             )}
-            {stop && <p className="text-[11.5px] leading-snug text-ink-500">{first ? 'זו התחנה הראשונה, אז שעת היציאה היא גם שעת ההתחלה שלה.' : 'שעת ההתחלה נגזרת מהתחנות שלפניה. כדי להקדים אותה: מקצרים תחנה קודמת, מזיזים אותה בסדר, או מקדימים את היציאה (כל היום זז).'}</p>}
+            {stop && <p className="text-[11.5px] leading-snug text-ink-500">{first ? 'זו התחנה הראשונה: שינוי ההתחלה מזיז את שעת היציאה של כל היום. שינוי הסיום משנה את משך הביקור.' : 'התחלה מאוחרת יותר משאירה מרווח ריק לפני התחנה, וכל מה שאחריה זז איתו. התחלה מוקדמת יותר קודם מחזירה את המרווח, ואחר כך מקצרת את התחנה שלפניה. שינוי הסיום משנה את משך הביקור, והתחנות הבאות זזות.'}</p>}
           </div>
         </div>
         <div className="flex flex-wrap justify-end gap-2 border-t border-sand-200 p-3">

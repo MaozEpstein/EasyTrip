@@ -360,5 +360,15 @@ test('the weekly board: a double click opens a cell with its details, and its vi
   await page.keyboard.press('Escape');
   await expect(detail).toBeHidden();
   await expect(board).toBeVisible();
+  // A later start leaves free time before the stop, nothing else is needed.
+  await board.getByTestId('week-col-2').locator('[data-testid^="week-stop-"]').nth(1).dblclick();
+  const start = detail.getByLabel('שעת התחלה');
+  const [h, m] = (await start.inputValue()).split(':').map(Number);
+  const later = h * 60 + m + 30;
+  await start.fill(`${String(Math.floor(later / 60)).padStart(2, '0')}:${String(later % 60).padStart(2, '0')}`);
+  await start.blur();
+  await expect(page.getByRole('status').getByText(/מרווח של 30 דק/)).toBeVisible();
+  await expect(start).toHaveValue(`${String(Math.floor(later / 60)).padStart(2, '0')}:${String(later % 60).padStart(2, '0')}`);
+  await page.keyboard.press('Escape');
   expect(errors).toEqual([]);
 });

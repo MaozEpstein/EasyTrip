@@ -4,7 +4,7 @@ import test from 'node:test';
 import { applyCommand, normalizeTrip } from '../shared/reducer';
 import { calendarWeeks, dayTimeline } from '../shared/timeline';
 import type { Trip } from '../shared/types';
-import { planDrop, resizedDuration } from '../shared/weekdrop';
+import { planDrop, planRetime, resizedDuration } from '../shared/weekdrop';
 
 const load = (id: string, startDate: string | null = '2027-04-22'): Trip => {
   const t = normalizeTrip(JSON.parse(readFileSync(`examples/${id}.json`, 'utf8')).trip);
@@ -44,9 +44,10 @@ test('dropping in the same day reorders; pulling the first stop sooner moves the
   assert.deepEqual(earlier.command, { type: 'set_day_start', day: 2, time: '08:00' });
   assert.equal(applyCommand(trip, earlier.command!).days[1].startTime, '08:00');
   assert.equal(planDrop(trip, stops[0], 2, 2, (first.s + first.e) / 2, 3).command, null);
-  // Not the first stop, same place in the order: its hour is not its own to set.
+  // Not the first stop, same place in the order: pulled later it leaves free time before it; pulled sooner with none to take back, nothing changes.
   const middle = items[1];
-  assert.equal(planDrop(trip, stops[1], 2, 2, (middle.s + middle.e) / 2 + 10, 10).command, null);
+  assert.deepEqual(planDrop(trip, stops[1], 2, 2, (middle.s + middle.e) / 2 + 10, 10).command, { type: 'update_place', placeId: stops[1], patch: { gapBefore: 10 } });
+  assert.equal(planDrop(trip, stops[1], 2, 2, (middle.s + middle.e) / 2 - 10, -10).command, null);
 });
 
 test('the length of a visit follows the pulled edge in quarters of an hour, never under a quarter', () => {
@@ -76,4 +77,25 @@ test('a backup card dropped on a day (even its own) comes into that day', () => 
   const drop = planDrop(trip, card.id, card.backupDay!, card.backupDay!, 12 * 60, 0);
   assert.equal(drop.command?.type, 'assign');
   assert.ok(applyCommand(trip, drop.command!).days[card.backupDay! - 1].stops.includes(card.id));
+});
+
+test('a stop typed later leaves free time before it, everything after follows, and earlier takes it back', () => {
+  const trip = load('budapest-friends-packed');
+  const stops = () => dayTimeline(trip, 2)!.items.filter((i) => i.kind === 'stop');
+  const before = stops();
+  const second = before[1];
+  const drop = planRetime(trip, 2, second.place.id, 'start', second.s + 60);
+  assert.equal(drop.command?.type, 'update_place');
+  const later = applyCommand(trip, drop.command!);
+  const after = dayTimeline(later, 2)!.items.filter((i) => i.kind === 'stop');
+  assert.equal(after[1].s, second.s + 60);
+  assert.equal(after[0].s, before[0].s);
+  if (after[2]) assert.equal(after[2].s, before[2].s + 60);
+  // Typing the old hour again takes the free time back.
+  const back = planRetime(later, 2, second.place.id, 'start', second.s);
+  const restored = applyCommand(later, back.command!);
+  assert.equal(restored.places[second.place.id].gapBefore, undefined);
+  // The end sets the visit's length.
+  const end = planRetime(trip, 2, second.place.id, 'end', second.s + 90);
+  assert.deepEqual(end.command, { type: 'update_place', placeId: second.place.id, patch: { durationMinutes: 90 } });
 });
