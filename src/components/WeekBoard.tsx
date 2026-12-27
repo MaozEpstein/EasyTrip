@@ -12,6 +12,7 @@ import { dayColor, formatDuration } from '../lib/meta';
 import { useApp } from '../store';
 import { MODE } from './DayTimeline';
 import { PlaceImage } from './PlaceImage';
+import { WeekStopDetail } from './WeekStopDetail';
 
 interface WeekUi {
   open: boolean;
@@ -60,6 +61,8 @@ function Board() {
   const [w, setW] = useState(0);
   const week = weeks[Math.min(w, weeks.length - 1)] ?? [];
   const [live, setLive] = useState<Live | null>(null);
+  const [detail, setDetail] = useState<{ id: string; day: number } | null>(null);
+  const lastTap = useRef<{ id: string; at: number } | null>(null);
   const cols = useRef(new Map<number, HTMLElement>());
   const gesture = useRef<Gesture | null>(null);
   const tripRef = useRef(trip);
@@ -160,6 +163,15 @@ function Board() {
     const dy = ev.clientY - g.y;
     const l = started ? preview(g, ev.clientX, ev.clientY, dx, dy) : null;
     stop();
+    // Two quick presses on the same cell, with no drag: its details open (a double click, or a double tap on touch).
+    if (!started && g.mode === 'move') {
+      const prev = lastTap.current;
+      if (prev && prev.id === g.id && Date.now() - prev.at < 450) {
+        lastTap.current = null;
+        setDetail({ id: g.id, day: g.day });
+      } else lastTap.current = { id: g.id, at: Date.now() };
+      return;
+    }
     if (!l) return;
     const t = tripRef.current;
     const { dispatch, undoEdit } = useApp.getState();
@@ -218,7 +230,7 @@ function Board() {
           <span className="grid h-9 w-9 place-items-center rounded-full bg-brand-50 text-brand-700"><CalendarRange className="h-5 w-5" /></span>
           <div className="min-w-0 flex-1 basis-40">
             <h2 className="text-[16px] leading-tight font-extrabold">לוח שבועי</h2>
-            <p className="text-[12px] leading-snug text-ink-500 max-md:hidden">גוררים תחנה ליום אחר או למקום אחר ביום. מושכים את הקצה התחתון שלה כדי לשנות את משך הביקור. במסך מגע לוחצים ממושכות וגוררים.</p>
+            <p className="text-[12px] leading-snug text-ink-500 max-md:hidden">גוררים תחנה ליום אחר או למקום אחר ביום. לחיצה כפולה על תחנה: פרטים ועריכת זמנים. מושכים את הקצה התחתון שלה כדי לשנות את משך הביקור. במסך מגע לוחצים ממושכות וגוררים.</p>
             <p className="text-[11.5px] leading-snug text-ink-500 md:hidden">לחיצה ממושכת על תחנה וגרירה: ליום אחר או למקום אחר. הקצה התחתון: משך הביקור.</p>
           </div>
           {weeks.length > 1 && (
@@ -303,9 +315,10 @@ function Board() {
                           key={p.id}
                           role="button"
                           tabIndex={0}
-                          aria-label={`${p.name}, ${clock(it.s)} עד ${clock(it.e)}. גוררים כדי להזיז.`}
+                          aria-label={`${p.name}, ${clock(it.s)} עד ${clock(it.e)}. גוררים כדי להזיז, לחיצה כפולה לפרטים ולעריכת זמנים.`}
                           data-testid={`week-stop-${p.id}`}
                           onPointerDown={(e) => press(e, it, n, 'move')}
+                          onKeyDown={(e) => e.key === 'Enter' && setDetail({ id: p.id, day: n })}
                           className={`absolute inset-x-1 select-none overflow-hidden rounded-lg px-1.5 py-1 text-start leading-tight ${mine ? 'z-[70] cursor-grabbing shadow-float' : 'cursor-grab hover:shadow-card'} ${spare ? 'border-[1.5px] border-dashed bg-white' : 'border'}`}
                           style={{
                             top: y(it.s) + 1,
@@ -385,6 +398,7 @@ function Board() {
                             aria-label={`${p.name}, אופציונלי ליום ${n}. גוררים ליום כדי להכניס.`}
                             data-testid={`week-card-${p.id}`}
                             onPointerDown={(e) => pressCard(e, p)}
+                            onKeyDown={(e) => e.key === 'Enter' && setDetail({ id: p.id, day: n })}
                             className={`mb-1 flex select-none gap-1.5 rounded-lg border border-dashed bg-white p-1.5 ${mine ? 'relative z-[70] cursor-grabbing shadow-float' : 'cursor-grab hover:shadow-card'}`}
                             style={{ borderColor: color, transform: mine ? `translate(${live!.dx}px, ${live!.dy}px)` : undefined, touchAction: 'pan-x pan-y' }}
                           >
@@ -404,6 +418,7 @@ function Board() {
           </div>
         </div>
       </div>
+      {detail && <WeekStopDetail id={detail.id} day={detail.day} onClose={() => setDetail(null)} />}
     </div>
   );
 }

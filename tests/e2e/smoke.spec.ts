@@ -340,3 +340,25 @@ test('the weekly board: optional places sit in their own column, marked with the
   await expect(optional.getByTestId(id)).toBeVisible();
   expect(errors).toEqual([]);
 });
+
+test('the weekly board: a double click opens a cell with its details, and its visit can be edited there', async ({ page, isMobile }) => {
+  test.skip(!!isMobile, 'a double click is checked on the computer screen');
+  const errors = watchErrors(page);
+  await openExample(page, 'budapest-friends-packed');
+  await page.getByRole('button', { name: /לוח שבועי/ }).first().click();
+  const board = page.getByRole('dialog', { name: 'לוח שבועי' });
+  const first = board.getByTestId('week-col-1').locator('[data-testid^="week-stop-"]').first();
+  await first.dblclick();
+  const detail = page.getByTestId('week-detail');
+  await expect(detail).toBeVisible();
+  await expect(detail.getByText('עריכת זמנים')).toBeVisible();
+  const input = detail.getByLabel('משך הביקור בדקות');
+  const before = Number(await input.inputValue());
+  await detail.getByRole('button', { name: 'יותר רבע שעה' }).click();
+  await expect(input).toHaveValue(String(before + 15));
+  await page.screenshot({ path: 'C:/Users/MaozEpstein/AppData/Local/Temp/claude/s/977735150482/scratchpad/tl/detail.png' });
+  await page.keyboard.press('Escape');
+  await expect(detail).toBeHidden();
+  await expect(board).toBeVisible();
+  expect(errors).toEqual([]);
+});
