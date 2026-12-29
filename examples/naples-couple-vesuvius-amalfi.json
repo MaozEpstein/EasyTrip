@@ -1,0 +1,882 @@
+{
+ "title": "נאפולי, הוזוב וחוף אמלפי: חמישה ימים בחורף",
+ "description": "זוג שומר שבת שאוהב מקומות חדשים, בחורף: נחיתה בחמישי אחה״צ, שבת ליד חב״ד בסנטה לוצ׳יה, יום ברכב לוזוב ופומפיי ויום נוסף לחוף אמלפי. אוכלים רק כשר מאושר או מוצרים מהסופר, בלי מסעדות. נבנה ב-28.12.2026 מתוך מקורות רשמיים ומדריכים; השעות בחורף משתנות ויש לוודא אותן לפני הנסיעה.",
+ "builtAt": "2026-12-28",
+ "countries": [
+  "איטליה"
+ ],
+ "styles": [
+  "couple",
+  "city",
+  "culture",
+  "nature",
+  "food",
+  "car",
+  "packed",
+  "shabbat"
+ ],
+ "trip": {
+  "destination": "נאפולי והסביבה",
+  "title": "נאפולי, הוזוב וחוף אמלפי: חמישה ימים בחורף",
+  "daysCount": 6,
+  "preferences": {
+   "party": "couple",
+   "pace": "packed",
+   "transport": "mixed",
+   "carDays": [
+    4,
+    5
+   ],
+   "interests": [
+    "city",
+    "culture",
+    "nature",
+    "hiking",
+    "food"
+   ],
+   "diet": "kosher",
+   "budget": "mid"
+  },
+  "days": [
+   {
+    "number": 1,
+    "title": "נוחתים בנאפולי",
+    "stops": [
+     "n_plebiscito",
+     "n_borbonica",
+     "n_brandi"
+    ],
+    "base": {
+     "name": "קיאיה, נאפולי",
+     "searchArea": "Chiaia, Naples, Italy",
+     "lat": 40.8355,
+     "lng": 14.2418
+    },
+    "nightSeparate": false,
+    "nightSkipped": false,
+    "startTime": null
+   },
+   {
+    "number": 2,
+    "title": "העיר העתיקה לפני שבת",
+    "stops": [
+     "n_sansevero",
+     "n_spaccanapoli",
+     "n_pio",
+     "n_sorbillo",
+     "n_toledo"
+    ],
+    "base": {
+     "name": "קיאיה, נאפולי",
+     "searchArea": "Chiaia, Naples, Italy",
+     "lat": 40.8355,
+     "lng": 14.2418
+    },
+    "nightSeparate": false,
+    "nightSkipped": false,
+    "startTime": "08:45"
+   },
+   {
+    "number": 3,
+    "title": "שבת בקיאיה",
+    "stops": [
+     "n_chabad",
+     "n_ovo",
+     "n_lungomare",
+     "n_chiaia",
+     "n_michele"
+    ],
+    "base": {
+     "name": "קיאיה, נאפולי",
+     "searchArea": "Chiaia, Naples, Italy",
+     "lat": 40.8355,
+     "lng": 14.2418
+    },
+    "nightSeparate": false,
+    "nightSkipped": false,
+    "startTime": "09:00"
+   },
+   {
+    "number": 4,
+    "title": "הוזוב ופומפיי",
+    "stops": [
+     "n_vesuvio",
+     "n_pompei"
+    ],
+    "base": {
+     "name": "קיאיה, נאפולי",
+     "searchArea": "Chiaia, Naples, Italy",
+     "lat": 40.8355,
+     "lng": 14.2418
+    },
+    "nightSeparate": false,
+    "nightSkipped": false,
+    "startTime": "08:00"
+   },
+   {
+    "number": 5,
+    "title": "חוף אמלפי",
+    "stops": [
+     "n_positano",
+     "n_amalfi",
+     "n_amalfi_lunch",
+     "n_ravello",
+     "n_rufolo"
+    ],
+    "base": {
+     "name": "קיאיה, נאפולי",
+     "searchArea": "Chiaia, Naples, Italy",
+     "lat": 40.8355,
+     "lng": 14.2418
+    },
+    "nightSeparate": false,
+    "nightSkipped": false,
+    "startTime": "08:00"
+   },
+   {
+    "number": 6,
+    "title": "המראה בבוקר",
+    "stops": [],
+    "base": {
+     "name": "קיאיה, נאפולי",
+     "searchArea": "Chiaia, Naples, Italy",
+     "lat": 40.8355,
+     "lng": 14.2418
+    },
+    "nightSeparate": false,
+    "nightSkipped": false,
+    "startTime": null
+   }
+  ],
+  "places": {
+   "n_plebiscito": {
+    "sourceUrl": null,
+    "imageUrl": null,
+    "status": "in_trip",
+    "id": "n_plebiscito",
+    "name": "כיכר פלביסציטו וגלריה אומברטו",
+    "area": "מרכז נאפולי",
+    "category": "city",
+    "description": "הכיכר הגדולה של העיר מול הארמון המלכותי והכנסייה בצורת כיפה, ואחריה הגלריה בכיפת הזכוכית. ביום הראשון מספיק סיבוב קצר בערב, בדרך מהדירה, כדי להיכנס לאווירה.",
+    "durationMinutes": 40,
+    "lat": 40.8359,
+    "lng": 14.2488,
+    "lookup": "Piazza del Plebiscito, Naples",
+    "priority": "must"
+   },
+   "n_brandi": {
+    "sourceUrl": null,
+    "imageUrl": null,
+    "status": "in_trip",
+    "id": "n_brandi",
+    "name": "קניות בסופרמרקט וארוחת ערב בדירה",
+    "area": "קיאיה",
+    "category": "food",
+    "description": "קונים בסופר שליד הדירה מוצרים עם סימון כשרות מוכר, פירות, ירקות ולחם, ואוכלים בדירה. ליל הנחיתה בלי לחפש מסעדה.",
+    "durationMinutes": 75,
+    "lat": 40.8352,
+    "lng": 14.2408,
+    "approximate": true,
+    "lookup": "supermercato Chiaia Napoli",
+    "priority": "must",
+    "evening": true,
+    "eats": {
+     "kosher": true
+    },
+    "note": "הסופר הספציפי לא נבחר: למצוא אחד קרוב לדירה. הקהילה מפרסמת רשימת מוצרים כשרים בסופרים רגילים (ARI): myjewishitaly.it/elenco-prodotti-ari. לפיה כל הפסטה והשוקולד כשרים, וגם טונה Callipo, ויש גבינות (חלב נוכרי). להיזהר מ-strutto (שומן חזיר) ומאלכוהול וחומץ בלחם תעשייתי. להביא מהארץ את העיקר, ולקנות כאן פירות, ירקות ושמן זית"
+   },
+   "n_borgo": {
+    "sourceUrl": null,
+    "imageUrl": null,
+    "status": "suggested",
+    "id": "n_borgo",
+    "name": "בורגו מרינארי וטיילת הים בלילה",
+    "area": "סנטה לוצ׳יה",
+    "category": "city",
+    "description": "כפר דייגים קטן ומוארים מתחת לטירה על הים. הליכה של רבע שעה חזרה לדירה לאורך המים, עם הוזוב מוארך מעבר למפרץ.",
+    "durationMinutes": 45,
+    "lat": 40.8277,
+    "lng": 14.249,
+    "lookup": "Borgo Marinari, Naples",
+    "priority": "spare",
+    "backupDay": 1
+   },
+   "n_sansevero": {
+    "sourceUrl": null,
+    "imageUrl": null,
+    "status": "in_trip",
+    "id": "n_sansevero",
+    "name": "קפלת סנסוורו: המשיח המכוסה",
+    "area": "העיר העתיקה",
+    "category": "culture",
+    "description": "פסל השיש של \"המשיח המכוסה\", שנראה שהסדין הדק עליו נארג ולא נחצב. קפלה קטנה, נחשבת לאחד הפסלים הנפלאים באירופה.",
+    "durationMinutes": 60,
+    "lat": 40.8485,
+    "lng": 14.2551,
+    "lookup": "Cappella Sansevero, Naples",
+    "priority": "must",
+    "anchor": true,
+    "entry": {
+     "last": "18:30",
+     "closes": "19:00",
+     "season": null,
+     "source": "cultura.gov.it ומדריכים (השעות סותרות במקצת)",
+     "confirmed": false
+    },
+    "note": "הכניסה בכרטיס מוקדם בלבד באתר museosansevero.it: להזמין עכשיו, אחרת אין. סגור בימי שלישי. 12 יורו בערך"
+   },
+   "n_spaccanapoli": {
+    "sourceUrl": null,
+    "imageUrl": null,
+    "status": "in_trip",
+    "id": "n_spaccanapoli",
+    "name": "ספאקנאפולי וסן גרגוריו ארמנו",
+    "area": "העיר העתיקה",
+    "category": "city",
+    "description": "הרחוב הישר שחוצה את העיר העתיקה, ובצדו סמטת סן גרגוריו ארמנו: דוכני פסלוני המולד כל השנה. כביסה תלויה, ווספות, סמטאות ומדרגות. הליכה איטית עם הרבה עצירות.",
+    "durationMinutes": 75,
+    "lat": 40.8512,
+    "lng": 14.2566,
+    "lookup": "Via San Gregorio Armeno, Naples",
+    "priority": "must"
+   },
+   "n_sorbillo": {
+    "sourceUrl": null,
+    "imageUrl": null,
+    "status": "in_trip",
+    "id": "n_sorbillo",
+    "name": "ארוחת צהריים: פיקניק בכיכר סן דומניקו",
+    "area": "העיר העתיקה",
+    "category": "food",
+    "description": "אוכלים את מה שהכנו מהדירה על ספסל בכיכר סן דומניקו מג׳ורה, בין הסמטאות של העיר העתיקה, אחרי ספאקנאפולי.",
+    "durationMinutes": 45,
+    "lat": 40.8483,
+    "lng": 14.253,
+    "lookup": "Piazza San Domenico Maggiore, Naples",
+    "priority": "must",
+    "eats": {
+     "kosher": true
+    },
+    "note": "מכינים כריכים ופירות בדירה בבוקר ולוקחים בתיק"
+   },
+   "n_duomo": {
+    "sourceUrl": null,
+    "imageUrl": null,
+    "status": "suggested",
+    "id": "n_duomo",
+    "name": "הדואומו וקפלת סן ג׳נארו",
+    "area": "העיר העתיקה",
+    "category": "culture",
+    "description": "הקתדרלה של נאפולי, ובה קפלת האוצר של הקדוש הפטרון. מבפנים מרשימה מאוד, ולא דורשת הרבה זמן.",
+    "durationMinutes": 40,
+    "lat": 40.8528,
+    "lng": 14.2594,
+    "lookup": "Duomo di Napoli",
+    "priority": "spare",
+    "backupDay": 2
+   },
+   "n_toledo": {
+    "sourceUrl": null,
+    "imageUrl": null,
+    "status": "in_trip",
+    "id": "n_toledo",
+    "name": "ויה טולדו בדרך הביתה, וקניות לשבת",
+    "area": "מרכז נאפולי",
+    "category": "city",
+    "description": "הרחוב הראשי המסחרי של העיר. הולכים בו דרומה עד הים, ועוצרים בסופרמרקט לקניות לשבת: פירות, ירקות, לחם, שימורים ומה שאין בסעודות חב״ד.",
+    "durationMinutes": 60,
+    "lat": 40.8395,
+    "lng": 14.249,
+    "lookup": "Via Toledo, Naples",
+    "priority": "must",
+    "note": "מכאן ועד הדירה כשעה וחצי להגיע לפני כניסת שבת. לא להישאר עד הרגע האחרון"
+   },
+   "n_chabad": {
+    "sourceUrl": null,
+    "imageUrl": null,
+    "status": "in_trip",
+    "id": "n_chabad",
+    "name": "שבת: תפילה בבית הכנסת וסעודות מחב״ד",
+    "area": "קיאיה",
+    "category": "culture",
+    "description": "בית הכנסת של הקהילה בארמון Sessa, ברחוב Cappella Vecchia 31, בקיאיה: תפילת שבת בהרשמה מראש. את סעודות השבת מזמינים מחב״ד נאפולי ודרום איטליה (הרב ישראל פיחה).",
+    "durationMinutes": 150,
+    "lat": 40.8352,
+    "lng": 14.2413,
+    "lookup": "Via Cappella Vecchia 31, Naples",
+    "priority": "must",
+    "note": "תפילה: הרשמה בטופס באתר הקהילה (jewishnaplesitaly.org, הטופס wkf.ms/4r8TNCA), טלפון המזכירות ‎+39 081 764 3480 (ב׳, ד׳, ו׳ 10:00-13:00; המשרד סגור 24.12-6.1 ועובד מרחוק, אז לכתוב בדוא״ל). סעודות שבת מחב״ד: ‎+39 329 565 1175 או ‎+39 392 814 0659 (וואטסאפ), 68 יורו לאדם, חלה ויין כלולים, הזמנה שבוע מראש ותשלום מראש. האתר של הקהילה כותב שאין בנאפולי מרכז חב״ד, והאתר של הרב פיחה כותב שיש: לא ברור איפה הסעודות נערכות, לשאול בטלפון"
+   },
+   "n_lungomare": {
+    "sourceUrl": null,
+    "imageUrl": null,
+    "status": "in_trip",
+    "id": "n_lungomare",
+    "name": "טיילת הים והווילה קומונלה",
+    "area": "קיאיה",
+    "category": "nature",
+    "description": "שלושה קילומטרים של טיילת על המים מול הוזוב, ולצידה גן עירוני ארוך עם עצי דקל. ההליכה היפה ביותר בעיר, ושטוחה.",
+    "durationMinutes": 90,
+    "lat": 40.831,
+    "lng": 14.242,
+    "lookup": "Lungomare Caracciolo, Naples",
+    "priority": "must",
+    "light": "day"
+   },
+   "n_ovo": {
+    "sourceUrl": null,
+    "imageUrl": null,
+    "status": "in_trip",
+    "id": "n_ovo",
+    "name": "טירת הביצה (Castel dell'Ovo)",
+    "area": "סנטה לוצ׳יה",
+    "category": "culture",
+    "description": "הטירה העתיקה ביותר בעיר, על אי קטן מחובר ליבשה. עולים למעלה ורואים את המפרץ, את הוזוב ואת קפרי. הכניסה חינם, בלי תשלום בשבת.",
+    "durationMinutes": 75,
+    "lat": 40.8281,
+    "lng": 14.2476,
+    "lookup": "Castel dell'Ovo, Naples",
+    "priority": "must",
+    "light": "day",
+    "note": "כניסה חינם. שעות החורף משתנות: לבדוק בטלפון ‎+39 081 7956180 או ב-ingressi.comune.napoli.it"
+   },
+   "n_chiaia": {
+    "sourceUrl": null,
+    "imageUrl": null,
+    "status": "in_trip",
+    "id": "n_chiaia",
+    "name": "ויה קיאיה וכיכר המרטירים",
+    "area": "קיאיה",
+    "category": "city",
+    "description": "הרחוב האלגנטי של העיר: חנויות, בתי קפה וארמונות. מתחילים בפיאצה דיי מרטירי, מוכרת, ומשם הולכים ברגל.",
+    "durationMinutes": 45,
+    "lat": 40.8366,
+    "lng": 14.2432,
+    "lookup": "Piazza dei Martiri, Naples",
+    "priority": "spare"
+   },
+   "n_michele": {
+    "sourceUrl": null,
+    "imageUrl": null,
+    "status": "in_trip",
+    "id": "n_michele",
+    "name": "ארוחה במוצאי שבת בדירה",
+    "area": "קיאיה",
+    "category": "food",
+    "description": "אחרי הבדלה אוכלים בדירה ממה שנשאר או ממה שהוכן מראש. לא נוסעים לפיצריה ואין מסעדה כשרה בעיר.",
+    "durationMinutes": 60,
+    "lat": 40.8355,
+    "lng": 14.2418,
+    "lookup": "Chiaia, Naples",
+    "priority": "must",
+    "evening": true,
+    "eats": {
+     "kosher": true
+    },
+    "note": "אפשר להזמין מחב״ד ארוחת חול (48 יורו לאדם, 48 שעות מראש), לקבל בדירה (משלוח בנאפולי 54 יורו לאדם, מינימום הזמנה 250 יורו) או לאכול ממה שנשאר"
+   },
+   "n_bellini": {
+    "sourceUrl": null,
+    "imageUrl": null,
+    "status": "suggested",
+    "id": "n_bellini",
+    "name": "פיאצה בליני: ערב בצל",
+    "area": "העיר העתיקה",
+    "category": "city",
+    "description": "כיכר סטודנטים עם ברים ושולחנות בחוץ, כל ערב מלאה. מקום לקנות משקה ולשבת בין חומות רומיות עתיקות.",
+    "durationMinutes": 90,
+    "lat": 40.8512,
+    "lng": 14.2522,
+    "lookup": "Piazza Bellini, Naples",
+    "priority": "spare",
+    "evening": true,
+    "backupDay": 3
+   },
+   "n_vesuvio": {
+    "sourceUrl": null,
+    "imageUrl": null,
+    "status": "in_trip",
+    "id": "n_vesuvio",
+    "name": "הר הוזוב: הליכה לשפת המכתש",
+    "area": "הפארק הלאומי של הוזוב",
+    "category": "nature",
+    "description": "נוסעים עד גובה 1,000 מ׳ והולכים נתיב של כ-800 מ׳ עולה, 25-30 דקות, לשפת המכתש. מביטים לתוך הלוע ובתצפית מעל המפרץ כולו.",
+    "durationMinutes": 165,
+    "lat": 40.8219,
+    "lng": 14.4263,
+    "lookup": "Vesuvius National Park Gran Cono trail",
+    "priority": "must",
+    "anchor": true,
+    "light": "day",
+    "note": "כרטיס מוגבל בשעת כניסה, רק באינטרנט (vesuviopark.vivaticket.it), כ-10 יורו. חניה לפי הזמנה. בחורף הנתיב נסגר הרבה לפי מזג אוויר: לבדוק את הסטטוס בבוקר. אם סגור, ללכת מיד להרקולנאום. נעליים סגורות ושכבה חמה, בשיפוע יש רוח"
+   },
+   "n_pompei": {
+    "sourceUrl": null,
+    "imageUrl": null,
+    "status": "in_trip",
+    "id": "n_pompei",
+    "name": "פומפיי: העיר שקפאה",
+    "area": "פומפיי",
+    "category": "culture",
+    "description": "עיר רומית שלמה שכוסתה באפר בשנת 79. רחובות, מרחצאות, בתים עם ציורי קיר ופורום. ביקור של שלוש וחצי שעות מכסה את העיקר: הפורום, בית הפאון, ויה דל אבונדנצה ואמפיתיאטרון.",
+    "durationMinutes": 210,
+    "lat": 40.7509,
+    "lng": 14.4869,
+    "lookup": "Pompeii Archaeological Park",
+    "priority": "must",
+    "anchor": true,
+    "entry": {
+     "last": "15:30",
+     "closes": "17:00",
+     "season": "winter",
+     "source": "pompeiisites.org ומדריכים (תאריכי החורף מתחילים ב-15.10 או ב-1.11)",
+     "confirmed": false
+    },
+    "note": "כרטיס מוקדם באינטרנט. פותח ב-9:00, כניסה אחרונה 15:30. אין אוכל טוב בפנים: לקחת כריכים. נעליים נוחות, אין צל וגשם מרטיב"
+   },
+   "n_herculaneum": {
+    "sourceUrl": null,
+    "imageUrl": null,
+    "status": "suggested",
+    "id": "n_herculaneum",
+    "name": "הרקולנאום",
+    "area": "אירקולאנו",
+    "category": "culture",
+    "description": "עיר רומית קטנה ושמורה יותר מפומפיי: קירות שלמים, קומה שנייה, פסיפסים ועץ שנשמר. החלופה אם הוזוב סגור בבוקר: מתחילים כאן ב-8:30 ואז הולכים לפומפיי.",
+    "durationMinutes": 150,
+    "lat": 40.806,
+    "lng": 14.3479,
+    "lookup": "Herculaneum Archaeological Park",
+    "entry": {
+     "last": "15:30",
+     "closes": "17:00",
+     "season": "winter",
+     "source": "ercolano.cultura.gov.it",
+     "confirmed": true
+    },
+    "note": "פותח ב-8:30. אם הוזוב סגור בבוקר: מתחילים כאן ב-8:30, ואז לפומפיי",
+    "backupDay": 4
+   },
+   "n_martino": {
+    "sourceUrl": null,
+    "imageUrl": null,
+    "status": "suggested",
+    "id": "n_martino",
+    "name": "תצפית סן מרטינו בלילה",
+    "area": "וומרו",
+    "category": "nature",
+    "description": "מרפסת ענקית בגבעת וומרו, מעל נאפולי המוארת עד הוזוב. מגיעים במונית אחרי החזרת הרכב, ושווה לערב אחרון של שבוע של הליכה.",
+    "durationMinutes": 45,
+    "lat": 40.8441,
+    "lng": 14.2397,
+    "lookup": "Largo San Martino Naples belvedere",
+    "priority": "spare",
+    "evening": true,
+    "backupDay": 4
+   },
+   "n_borbonica": {
+    "sourceUrl": null,
+    "imageUrl": null,
+    "status": "in_trip",
+    "id": "n_borbonica",
+    "name": "מנהרת בורבון (Galleria Borbonica): נאפולי מתחת לאדמה",
+    "area": "קיאיה",
+    "category": "culture",
+    "description": "מנהרה ומערכת מנהרות מהמאה ה-19 שנחצבו מתחת לגבעה, ובמלחמת העולם השנייה שימשו מקלט. בפנים נשארו רכבים ישנים, פסלים ופריטים מהתקופה. סיור מודרך של כשעה וחצי, ממש ליד הדירה.",
+    "durationMinutes": 80,
+    "lat": 40.8363,
+    "lng": 14.2448,
+    "lookup": "Galleria Borbonica, Via Domenico Morelli 61, Naples",
+    "priority": "must",
+    "anchor": true,
+    "entry": {
+     "last": "17:30",
+     "closes": "19:00",
+     "season": null,
+     "source": "עמודי כרטיסים צד שלישי (ביום שישי סיורים ב-10:00, 12:00, 15:30, 17:30); מקור אחד כותב פתוח רק חמישי עד ראשון",
+     "confirmed": false
+    },
+    "note": "הכניסה בחניון Morelli, Via Domenico Morelli 61. כ-10 יורו. לא מצאתי את שעות יום חמישי באתר הרשמי: לבדוק ולהזמין את סיור 17:30 מראש. אם אין סיור מתאים, להשאיר לבוקר יום שישי או להוריד"
+   },
+   "n_pio": {
+    "sourceUrl": null,
+    "imageUrl": null,
+    "status": "in_trip",
+    "id": "n_pio",
+    "name": "פיו מונטה דלה מיזריקורדיה: הקאראווג׳ו של נאפולי",
+    "area": "העיר העתיקה",
+    "category": "culture",
+    "description": "כנסייה קטנה ובה הציור \"שבע מעשי הרחמים\" של קאראווג׳ו (1607), אחד מציורי המזבח המרגשים בעולם. בקומה למעלה אוסף ציורים נאפוליטני. ביקור קצר ובלי המון.",
+    "durationMinutes": 40,
+    "lat": 40.8505,
+    "lng": 14.2584,
+    "lookup": "Pio Monte della Misericordia, Via dei Tribunali 253, Naples",
+    "entry": {
+     "last": "17:30",
+     "closes": "18:00",
+     "season": null,
+     "source": "italia.it ומדריכים (שני עד שבת 10:00-18:00)",
+     "confirmed": false
+    },
+    "note": "לכסות ברכיים וכתפיים. 7-10 יורו, השעות והמחיר לא אומתו באתר הרשמי piomontedellamisericordia.it"
+   },
+   "n_pignasecca": {
+    "sourceUrl": null,
+    "imageUrl": null,
+    "status": "suggested",
+    "id": "n_pignasecca",
+    "name": "שוק פיניאסקה: שוק האוכל של נאפולי",
+    "area": "מרכז נאפולי",
+    "category": "city",
+    "description": "סוג השוק: שוק אוכל, דומה למחנה יהודה (לא שוק פשפשים). פירות וירקות, דגים על קרח, גבינות, נקניקים ותבלינים, ומסביב דוכני רחוב עם ביגוד זול, כלי בית ותקליטים. צפוף ואמיתי, מאחורי ויה טולדו. הכי טוב בבוקר, בין 9:00 ל־11:00.",
+    "durationMinutes": 45,
+    "lat": 40.8444,
+    "lng": 14.2488,
+    "lookup": "Via Pignasecca, Naples",
+    "note": "מתאים לקנות פירות וירקות לשבת במקום בסופר. פעיל בעיקר עד הצהריים. לא לקנות אוכל מוכן: אין שם כשר",
+    "backupDay": 2
+   },
+   "n_certosa": {
+    "sourceUrl": null,
+    "imageUrl": null,
+    "status": "suggested",
+    "id": "n_certosa",
+    "name": "מנזר סן מרטינו וטירת סנט אלמו: הנוף הגדול",
+    "area": "וומרו",
+    "category": "culture",
+    "description": "מנזר מהמאה ה-14 על הגבעה, עם חצרות שיש, מוזיאון ופסלי מולד נאפוליטניים, ומתחתיו טירה בצורת כוכב. מהמרפסת רואים את כל העיר, המפרץ והוזוב. עולים בפוניקולר (Centrale) מוויה טולדו ב-5 דקות.",
+    "durationMinutes": 120,
+    "lat": 40.8441,
+    "lng": 14.2396,
+    "lookup": "Certosa e Museo di San Martino, Naples",
+    "entry": {
+     "last": "16:00",
+     "closes": "17:00",
+     "season": "winter",
+     "source": "cultura.gov.it (מקורות סותרים: סגור בשלישי או ברביעי, סגירה 17:00 או 18:30)",
+     "confirmed": false
+    },
+    "note": "כרטיס בערך 6 יורו. סגור יום אחד בשבוע (שלישי או רביעי: לא מאומת, שישי פתוח). השעות לא אומתו ל-15.1: לבדוק באתר. טירת סנט אלמו: לא מצאתי שעות, לבדוק בנפרד. לחזור הביתה לפני 15:15",
+    "backupDay": 2
+   },
+   "n_positano": {
+    "sourceUrl": null,
+    "imageUrl": null,
+    "status": "in_trip",
+    "id": "n_positano",
+    "name": "פוזיטאנו",
+    "area": "חוף אמלפי",
+    "category": "city",
+    "description": "העיירה האייקונית: בתים צבעוניים נערמים במדרון אל הים. יורדים ברגל לחוף ולכנסיית סנטה מריה אסונטה, ובחורף כמעט בלי תיירים.",
+    "durationMinutes": 90,
+    "lat": 40.6281,
+    "lng": 14.485,
+    "lookup": "Positano",
+    "priority": "must",
+    "light": "day"
+   },
+   "n_amalfi": {
+    "sourceUrl": null,
+    "imageUrl": null,
+    "status": "in_trip",
+    "id": "n_amalfi",
+    "name": "אמלפי: הדואומו ומנזר גן העדן",
+    "area": "חוף אמלפי",
+    "category": "culture",
+    "description": "כנסייה בחזית שחורה-זהובה בראש גרם מדרגות רחב, ומנזר מוסלמי-נורמני קטן ושקט לצידה.",
+    "durationMinutes": 75,
+    "lat": 40.634,
+    "lng": 14.6027,
+    "lookup": "Amalfi Cathedral",
+    "priority": "must"
+   },
+   "n_amalfi_lunch": {
+    "sourceUrl": null,
+    "imageUrl": null,
+    "status": "in_trip",
+    "id": "n_amalfi_lunch",
+    "name": "ארוחת צהריים: פיקניק בחוף אמלפי",
+    "area": "חוף אמלפי",
+    "category": "food",
+    "description": "ארוחה שהכנו בבוקר, על ספסל מול הים או על החוף, בלי שולחן במסעדה. בחורף השמש עדיין מחממת ועם מעיל זה נעים.",
+    "durationMinutes": 45,
+    "lat": 40.6336,
+    "lng": 14.6003,
+    "lookup": "Spiaggia di Amalfi",
+    "priority": "must",
+    "eats": {
+     "kosher": true
+    },
+    "note": "לקנות ולהכין בדירה מראש. את הרכב אוספים בבוקר"
+   },
+   "n_ravello": {
+    "sourceUrl": null,
+    "imageUrl": null,
+    "status": "in_trip",
+    "id": "n_ravello",
+    "name": "ראוולו: וילה צ׳ימברונה ומרפסת האינסוף",
+    "area": "חוף אמלפי",
+    "category": "nature",
+    "description": "כפר על ראש הצוק, ובקצה גן מרהיב עם מרפסת \"האינסוף\": מעקה שיש וקו האופק מעל הים ב-350 מ׳. נקודת התצפית היפה בחוף, ובחורף שקטה.",
+    "durationMinutes": 90,
+    "lat": 40.6491,
+    "lng": 14.612,
+    "lookup": "Villa Cimbrone, Ravello",
+    "priority": "must",
+    "anchor": true,
+    "light": "day",
+    "entry": {
+     "last": null,
+     "closes": "17:00",
+     "season": "winter",
+     "source": "מדריכים סותרים: עד השקיעה, עד 17:00 או עד 18:00",
+     "confirmed": false
+    },
+    "note": "שעות החורף לא ברורות: להתקשר ל-‎+39 089 857459 לפני היציאה. מגיעים עד 15:30 כדי לא להיתקע, והדרך חזרה לנאפולי כשעה ורבע"
+   },
+   "n_rufolo": {
+    "sourceUrl": null,
+    "imageUrl": null,
+    "status": "in_trip",
+    "id": "n_rufolo",
+    "name": "וילה רופולו",
+    "area": "חוף אמלפי",
+    "category": "culture",
+    "description": "גנים ומגדל מימי הביניים ברחבת ראוולו, במרחק הליכה מוילה צ׳ימברונה. כאן הוצגה ההשראה לוואגנר.",
+    "durationMinutes": 60,
+    "lat": 40.6498,
+    "lng": 14.6123,
+    "lookup": "Villa Rufolo, Ravello",
+    "priority": "spare",
+    "light": "day",
+    "note": "שעות החורף לא אומתו: לבדוק באתר villarufolo.com"
+   },
+   "n_path": {
+    "sourceUrl": null,
+    "imageUrl": null,
+    "status": "suggested",
+    "id": "n_path",
+    "name": "שביל האלים: ביזיגנו אל נוצ׳לה (במקום ראוולו)",
+    "area": "חוף אמלפי",
+    "category": "nature",
+    "description": "הליכה של כ-8 ק״מ, שלוש שעות, על קו הצוק גבוה מעל הים. נופים שאין בכביש. מתאים רק ביום צלול ולא אחרי גשם.",
+    "durationMinutes": 210,
+    "lat": 40.6208,
+    "lng": 14.5373,
+    "lookup": "Sentiero degli Dei Bomerano",
+    "light": "day",
+    "note": "ההליכה חד-כיוונית: מביזיגנו (Bomerano) לנוצ׳לה (Nocelle) ורדת באוטובוס. את הרכב צריך להשאיר ולהסדיר חזרה באוטובוס SITA או במונית: לבדוק לוח חורף",
+    "backupDay": 5
+   }
+  },
+  "destinationSpots": [
+   {
+    "name": "נאפולי",
+    "lat": 40.8518,
+    "lng": 14.2681
+   },
+   {
+    "name": "פומפיי",
+    "lat": 40.7462,
+    "lng": 14.4989
+   },
+   {
+    "name": "חוף אמלפי",
+    "lat": 40.634,
+    "lng": 14.6027
+   }
+  ],
+  "origin": null,
+  "startDate": "2027-01-14",
+  "startMonth": null,
+  "datesOpen": false,
+  "travelers": {
+   "adults": 2,
+   "children": 0,
+   "childAges": []
+  },
+  "arrival": {
+   "name": "נאפולי (NAP)",
+   "searchArea": "Naples International Airport, Italy",
+   "lat": 40.886,
+   "lng": 14.2908
+  },
+  "departure": {
+   "name": "נאפולי (NAP)",
+   "searchArea": "Naples International Airport, Italy",
+   "lat": 40.886,
+   "lng": 14.2908
+  },
+  "landingTime": "14:35",
+  "takeoffTime": "07:00",
+  "searchArea": null,
+  "stays": {
+   "st_santalucia": {
+    "id": "st_santalucia",
+    "name": "דירה בקיאיה, ליד בית הכנסת",
+    "searchArea": "Chiaia, Piazza dei Martiri, Naples, Italy",
+    "style": "apartment",
+    "budget": null,
+    "description": "חמש לילות באותה דירה, בקיאיה: בית הכנסת (Via Cappella Vecchia 31) ברחוב סמוך, וגם הטיילת, כיכר המרטירים ופלביסציטו בהליכה. (הכתובת Via Santa Lucia 80 שמצאתי בהתחלה לחב״ד לא מאומתת, ולכן בחרתי לפי בית הכנסת.) לחפש דירה עם מעלית, עם מפתח רגיל או קוד לשבת ועם חניה קרובה לימי הרכב (גראז׳ בכ-25-30 יורו ליום).",
+    "nights": [
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "lat": 40.8355,
+    "lng": 14.2418,
+    "approximate": true,
+    "imageUrl": null,
+    "status": "in_trip",
+    "custom": true,
+    "price": null
+   }
+  },
+  "lodgingBrief": {
+   "budget": "any",
+   "styles": [
+    "apartment"
+   ],
+   "needs": [
+    "parking",
+    "kitchen"
+   ],
+   "customNeeds": [],
+   "location": "any"
+  },
+  "attractionsBrief": {
+   "stopsPerDay": 4,
+   "reach": 90,
+   "walking": "active",
+   "food": true,
+   "mustSee": [],
+   "notes": "זוג שאוהב לראות מקומות חדשים: הליכות, נסיעות, נופים וחוויות. שמירת שבת, ואוכלים רק מקום כשר מאושר, או מוצרים עם סימון כשרות מסופרמרקט ומהארץ."
+  },
+  "slotBriefs": {},
+  "observance": {
+   "shabbat": true,
+   "holidays": true,
+   "arriveHoursBefore": 2,
+   "outMinutes": 40,
+   "walkKm": 2,
+   "manualCandle": null,
+   "manualEnds": null,
+   "startWeekday": null
+  },
+  "flights": {
+   "out": {
+    "date": "2027-01-14",
+    "fromName": "",
+    "fromCode": null,
+    "toName": "נאפולי (NAP)",
+    "toCode": "NAP",
+    "departTime": null,
+    "arriveTime": "14:35",
+    "arriveDayOffset": 0,
+    "airline": "",
+    "number": "",
+    "booked": false
+   },
+   "back": {
+    "date": "2027-01-19",
+    "fromName": "נאפולי (NAP)",
+    "fromCode": "NAP",
+    "toName": "",
+    "toCode": null,
+    "departTime": "07:00",
+    "arriveTime": null,
+    "arriveDayOffset": 0,
+    "airline": "",
+    "number": "",
+    "booked": false
+   }
+  },
+  "logistics": [
+   {
+    "id": "lg_in",
+    "kind": "transfer",
+    "title": "מהשדה לדירה: Alibus או מונית",
+    "detail": "אוטובוס Alibus מהשדה לפיאצה גאריבלדי ולנמל (Molo Beverello, ליד פיאצה מוניצ׳יפיו): כ-30-35 דקות, בערך 5 יורו, כל 20-30 דקות (לבדוק לוח עדכני). משם הליכה של 10-15 דקות לסנטה לוצ׳יה. מונית מהשדה לפיאצה מוניצ׳יפיו בתעריף קבוע של כ-19 יורו כולל מזוודות (לאשר לפני).",
+    "link": null,
+    "day": 1
+   },
+   {
+    "id": "lg_food",
+    "kind": "other",
+    "title": "אוכל כשר: אין מסעדה פתוחה לזוג, יש ארוחות בהזמנה וסופר",
+    "detail": "אין בנאפולי מסעדה כשרה פתוחה לציבור שמצאתי. (1) מסעדה כשרה ראשונה נפתחה במאי 2026 בשטח הקהילה, אבל לפי אתר הקהילה רק לקבוצות של 10-100 איש, בימי חול, בהזמנה 15 יום מראש, ואין לה שם בלי כתובת באתר: jewishnaples@gmail.com. (2) Hana's Kosher של חב״ד: ארוחות מוכנות בהזמנה, ארוחת חול 48 יורו ושבת 68 יורו לאדם, 20% הנחה לילדים, הזמנה 48 שעות מראש, משלוח בנאפולי 54 יורו לאדם עם מינימום 250 יורו, כשר למהדרין בלי שם של גוף השגחה בדף (לשאול). (3) מלון Grand Hotel Parker's (Corso Vittorio Emanuele 135, ‎+39 081 612474): מסעדת George קיבלה תעודה מהקהילה ב-2016, אין מידע עדכני ואין אישור שפתוחה לאורחים מבחוץ: להתקשר. (4) חנות ומסעדה Mazon Ivri ברחוב Carlo de Cesare 29 ורשימת TheFork של I Gerolomini: רשומות באתרים כלליים, לא אומתו. (5) Avigail Kosher Catering מראוולו: מגישים ארוחות כשרות טריות עד דירות ומלונות בנאפולי, חוף אמלפי, סורנטו וקאפרי, כולל סעודות שבת וסיורים כשרים (נאפולי היהודית, פומפיי) עם ארוחות כלולות. הזמנה בוואטסאפ ‎+39 377 095 0304 או events.kosher@gmail.com. באתר אין מחירים, זמן הזמנה מראש וגוף השגחה: לשאול לפני שמזמינים, ולבקש תעודה. (6) מסעדת Capri Kosher (Piazzetta Cerio 11, קאפרי): סגורה מ-3.9.2026 עד עונת 2027, אין תאריך פתיחה, אז לא לתכנן עליה בינואר; לשאול ‎+39 081 235 4093. (7) סופר: מוצרים לפי רשימת ARI באתר הקהילה (myjewishitaly.it/elenco-prodotti-ari). המלצה: להביא מהארץ ולהזמין ארוחות מחב״ד לשישי בערב, שבת ומוצאי שבת.",
+    "link": "https://www.kosherinnapoli.com/hana-s-kosher/",
+    "day": null
+   },
+   {
+    "id": "lg_sansevero",
+    "kind": "booking",
+    "title": "להזמין: קפלת סנסוורו, יום 2 ב-9:00",
+    "detail": "כרטיסים באינטרנט בלבד באתר museosansevero.it, לפי הדיווחים נפתחים 60 יום מראש. ללא כרטיס אי אפשר להיכנס.",
+    "link": "https://www.museosansevero.it/acquista-il-ticket",
+    "day": 2
+   },
+   {
+    "id": "lg_shabbat",
+    "kind": "contact",
+    "title": "שבת: בית הכנסת, וסעודות מחב״ד",
+    "detail": "בית הכנסת של הקהילה: Via Cappella Vecchia 31 (קיאיה), טלפון ‎+39 081 764 3480. תפילות שבת בהרשמה בטופס באתר jewishnaplesitaly.org (wkf.ms/4r8TNCA). חלות לשבת בהזמנה מהקהילה, ואיסוף ביום שישי 13:30-15:00. סעודות: חב״ד נאפולי ודרום איטליה, הרב ישראל פיחה, ‎+39 329 565 1175 או ‎+39 392 814 0659 (וואטסאפ), ארוחת שבת 68 יורו לאדם, חלה ויין כלולים, הזמנה לפחות שבוע מראש, תשלום מראש ובלי החזר. לא נכתבה שם כתובת: לשאול איפה אוכלים. אתר הקהילה כותב שאין בנאפולי בית חב״ד, ואתר הרב כותב שיש לו שירות: ההרשמה לכל תפילה ולסעודה היא בטלפון או בדוא״ל, לפני שמגיעים.",
+    "link": "https://jewishnaplesitaly.org/",
+    "day": 3
+   },
+   {
+    "id": "lg_car",
+    "kind": "car",
+    "title": "רכב שכור ליומיים: ראשון ושני",
+    "detail": "לאסוף בבוקר יום 4 ולהחזיר בערב יום 5, אחרי החוף. אוטומט וקטן: הכבישים צרים. לבדוק שעות פתיחה של הסניף בראשון בבוקר: אם סגור, לאסוף בשדה. להשאיר את הרכב בחניון, לא ברחוב: אזורי ZTL בעיר קונסים בכ-83-110 יורו. בחוזה לבדוק שמותר לנסוע בכביש SS163 של חוף אמלפי.",
+    "link": null,
+    "day": 4
+   },
+   {
+    "id": "lg_vesuvio",
+    "kind": "booking",
+    "title": "הוזוב: כרטיס לשעה וחניה, ובדיקה בבוקר",
+    "detail": "כרטיס כניסה לנתיב 5 (Gran Cono) רק ב-vesuviopark.vivaticket.it, בערך 10 יורו, וחניה מוזמנת בנפרד. בחורף הנתיב נסגר הרבה ובזמנים שונים בגלל מזג אוויר: לבדוק בבוקר. אם סגור, הרקולנאום ב-8:30.",
+    "link": "https://www.parconazionaledelvesuvio.it/",
+    "day": 4
+   },
+   {
+    "id": "lg_pompei",
+    "kind": "booking",
+    "title": "פומפיי: כרטיס באינטרנט",
+    "detail": "באתר pompeiisites.org. החורף: פותח ב-9:00, כניסה אחרונה 15:30, סוגר ב-17:00 (תאריכי החורף לא זהים בכל המקורות). סגור ב-25.12 וב-1.1.",
+    "link": "https://pompeiisites.org/en/",
+    "day": 4
+   },
+   {
+    "id": "lg_ideas",
+    "kind": "other",
+    "title": "עוד רעיונות להחלפת יום או חצי יום (לא שובצו)",
+    "detail": "כל הטיול כבר מלא, ולכן אלה החלפות ולא תוספות. (1) Paestum: שלושה מקדשים יווניים שמורים, כשעה וחצי מנאפולי ברכבת לתחנת Capaccio-Paestum. לפי הודעות המשרד לתרבות השטח פתוח 8:30-19:30 עם כניסה אחרונה 18:30, אבל אלה הודעות חג ולא לוח חורף: לבדוק ב-museopaestum.cultura.gov.it. (2) Pozzuoli: הר הגעש סולפטרה (Solfatara), אמפיתיאטרון פלאבי וה-Rione Terra, ברכבת Cumana או Linea 2. שעות סולפטרה לא נמצאו: לבדוק לפני. (3) ארמון קסרטה (Reggia di Caserta): כ-40 דקות, סגור בשלישי. (4) Procida: אי צבעוני, מעבורת מהנמל, בחורף שקט וחלק מהמסעדות סגורות. (5) מדורות סנט אנטוניו (17.1): ספונטניות, ללא לוח זמנים, לעיתים אלימות. לראות רק מרחוק.",
+    "link": null,
+    "day": null
+   },
+   {
+    "id": "lg_out",
+    "kind": "transfer",
+    "title": "להמראה ב-7:00: מונית מוזמנת ל-3:45",
+    "detail": "להיות בשדה בסביבות 4:00. אין Alibus בשעה הזו: להזמין מונית מראש מהדירה. תעריף קבוע מהמרכז לשדה בערך 25 יורו (לאשר). את הרכב מחזירים כבר בערב יום 5.",
+    "link": null,
+    "day": 6
+   }
+  ],
+  "insurance": null,
+  "diary": {},
+  "budget": {
+   "currency": "ILS",
+   "ceiling": null,
+   "figures": {},
+   "expenses": []
+  },
+  "stage": "summary",
+  "chapterPlan": null,
+  "family": null
+ }
+}
